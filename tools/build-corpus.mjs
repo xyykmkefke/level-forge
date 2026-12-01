@@ -1,0 +1,189 @@
+// 生成基准语料包：候选生成 → 四步判定 → 去重 → 排序 → 写包 → 跑门禁。
+// 用法：node tools/build-corpus.mjs nonogram --count 100 --pack 01
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildPack, makeLevelId, readIndex, writeIndex } from '../src/core/manifest.mjs';
+import { judge } from '../src/core/oracle.mjs';
+import { checkPack } from '../src/core/gate.mjs';
+import { difficultyScore } from '../src/core/difficulty.mjs';
+import { adapter as nonogram, fromPattern } from '../src/types/nonogram.mjs';
+import { FAMILY_IDS as NONOGRAM_FAMILIES, samplePattern } from '../src/types/nonogram-patterns.mjs';
+import { mulberry32 } from '../src/core/rng.mjs';
+import { adapter as sudoku } from '../src/types/sudoku.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+function parseArgs(argv) {
+  const out = { type: argv[0], count: 100, pack: '01', sizes: [15] };
+  for (let i = 1; i < argv.length; i++) {
+    const k = argv[i];
+    const v = argv[i + 1];
+    if (k === '--count') out.count = Number(v);
+    if (k === '--pack') out.pack = v;
+    if (k === '--sizes') out.sizes = v.split(',').map(Number);
+    if (k === '--family') out.family = v;
+  }
+  return out;
+}
+
+function similarity(a, b) {
+  if (a.length !== b.length) return 0;
+  let same = 0;
+  for (let i = 0; i < a.length; i++) if (a[i] === b[i]) same++;
+  return same / a.length;
+}
+
+function buildNonogram({ count, pack, sizes }) {
+  const candidates = [];
+  const prints = [];
+  const stats = { patterns: 0, unsolvable: 0, duplicates: 0, byFamily: {}, bySize: {}, removedClues: 0 };
+  let seed = 0;
+  const maxSeeds = 30000;
+  while (candidates.length < count && seed < maxSeeds) {
+    const i = seed++;
+    // 85% 走块状马赛克（当前唯一高产的纯行传播图案族），15% 试其他族
+    const family = i % 20 < 17 ? 'mosaic' : NONOGRAM_FAMILIES[(i + 1) % NONOGRAM_FAMILIES.length];
+    const rows = sizes[i % sizes.length];
+    const pattern = samplePattern(mulberry32(100000 + i), { rows, cols: rows, family });
+    if (!pattern) continue;
+    stats.patterns++;
+    if (pattern.fillRatio < 0.12 || pattern.fillRatio > 0.8) continue;
+    const g = fromPattern(pattern, { rows, cols: rows });
+    if (!g) {
+      stats.unsolvable++;
+      continue;
+    }
+    const j = judge(nonogram, { puzzle: g.puzzle, solution: g.solution, minimize: false });
+    if (!j.ok) {
+      stats.unsolvable++;
+      continue;
+    }
+    const fp = nonogram.fingerprint(g.solution);
+    if (prints.some((p) => similarity(p.fp, fp) >= 0.8)) {
+      stats.duplicates++;
+      continue;
+    }
+    prints.push({ fp });
+    candidates.push({
+      size: { rows, cols: rows },
+      puzzle: j.puzzle,
+      solution: g.solution,
+      metrics: j.metrics,
+      tier: j.tier,
+      solutionHash: j.solutionHash,
+      family: g.pattern.family,
+    });
+    stats.byFamily[g.pattern.family] = (stats.byFamily[g.pattern.family] || 0) + 1;
+    stats.bySize[`${rows}x${rows}`] = (stats.bySize[`${rows}x${rows}`] || 0) + 1;
+    stats.removedClues += g.removedClues;
+  }
+  return { candidates, stats, seedsUsed: seed };
+}
+
+const TYPE_MAP = {
+  nonogram: { adapter: nonogram, build: buildNonogram },
+  sudoku: {
+    adapter: sudoku,
+    build: ({ count, sizes }) => {
+      const candidates = [];
+      const prints = [];
+      const stats = { tried: 0, duplicates: 0, byFamily: {} };
+      let seed = 0;
+      while (candidates.length < count && seed < 2000) {
+        const g = sudoku.generate({ seed, targetClues: 24 });
+        seed++;
+        stats.tried++;
+        const j = judge(sudoku, { puzzle: g.puzzle, solution: g.solution });
+        if (!j.ok) continue;
+        const fp = sudoku.fingerprint(g.solution);
+        if (prints.some((p) => similarity(p.fp, fp) >= 0.9)) {
+          stats.duplicates++;
+          continue;
+        }
+        prints.push({ fp });
+        candidates.push({
+          size: { rows: 9, cols: 9 },
+          puzzle: j.puzzle,
+          solution: g.solution,
+          metrics: j.metrics,
+          tier: j.tier,
+          solutionHash: j.solutionHash,
+        });
+        stats.byFamily.d = (stats.byFamily.d || 0) + 1;
+      }
+      return { candidates, stats, seedsUsed: seed };
+    },
+  },
+};
+
+function main() {
+  const args = parseArgs(process.argv.slice(2));
+  const entry = TYPE_MAP[args.type];
+  if (!entry) {
+    console.error(`未知类型：${args.type}（可用：${Object.keys(TYPE_MAP).join(' / ')}）`);
+    process.exit(2);
+  }
+  const adapter = entry.adapter;
+  const { candidates, stats, seedsUsed } = entry.build(args);
+  if (!candidates.length) {
+    console.error('零候选，未写包');
+    process.exit(1);
+  }
+
+  const sorted = candidates
+    .slice()
+    .sort((a, b) => difficultyScore(a.metrics) - difficultyScore(b.metrics) || a.solutionHash.localeCompare(b.solutionHash));
+  const levels = sorted.map((lv, i) => ({ ...lv, level_id: makeLevelId(args.type, Number(args.pack), i + 1) }));
+
+  const packId = `${args.type}-pack-${args.pack}`;
+  const outDir = path.join(ROOT, 'levels', args.type, `pack-${args.pack}`);
+  const answersDir = path.join(ROOT, 'answers', args.type);
+  const indexPath = path.join(ROOT, 'index', 'solution-hashes.json');
+  const globalIndex = readIndex(indexPath);
+
+  const { puzzles, manifest } = buildPack({
+    outDir,
+    packId,
+    type: args.type,
+    adapter,
+    levels,
+    generatorVersion: 'level-forge/0.1.0',
+  });
+
+  const answers = {};
+  for (const lv of levels) answers[lv.level_id] = lv.solution;
+  fs.mkdirSync(answersDir, { recursive: true });
+  fs.writeFileSync(path.join(answersDir, `pack-${args.pack}.json`), JSON.stringify(answers) + '\n', 'utf8');
+
+  const report = checkPack({ manifest, puzzlesJson: puzzles, answers, adapter, globalIndex });
+  fs.writeFileSync(path.join(outDir, 'report.json'), JSON.stringify(report, null, 2) + '\n', 'utf8');
+
+  for (const lv of levels) {
+    globalIndex[lv.solutionHash] = { pack_id: packId, level_id: lv.level_id };
+  }
+  writeIndex(indexPath, globalIndex);
+
+  const tierCounts = {};
+  for (const lv of levels) tierCounts[lv.tier] = (tierCounts[lv.tier] || 0) + 1;
+  console.log(
+    JSON.stringify(
+      {
+        type: args.type,
+        pack_id: packId,
+        levels: levels.length,
+        requested: args.count,
+        tiers: tierCounts,
+        gate: report.summary,
+        buildStats: stats,
+        seedsUsed,
+        outDir: path.relative(ROOT, outDir),
+      },
+      null,
+      2
+    )
+  );
+  if (!report.summary.passed) process.exit(1);
+}
+
+main();

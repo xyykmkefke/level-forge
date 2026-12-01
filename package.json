@@ -1,0 +1,16 @@
+{
+  "name": "level-forge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "谜题关卡工厂：唯一解/无猜/极小化/难度 + 集级发行门禁",
+  "scripts": {
+    "test": "node --test test/nonogram.test.mjs test/sudoku.test.mjs test/gate.test.mjs",
+    "build:nonogram": "node tools/build-corpus.mjs nonogram --count 100 --pack 01 --sizes 15,15,15,10",
+    "build:sudoku": "node tools/build-corpus.mjs sudoku --count 100 --pack 01",
+    "bench": "node tools/bench.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

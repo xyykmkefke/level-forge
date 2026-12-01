@@ -1,0 +1,106 @@
+// forge CLI：check（集级门禁）/ verify（复算）/ build（转调语料生成）。
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { readPack, readIndex } from '../src/core/manifest.mjs';
+import { checkPack } from '../src/core/gate.mjs';
+import { tierFor } from '../src/core/difficulty.mjs';
+import { adapter as nonogram } from '../src/types/nonogram.mjs';
+import { adapter as sudoku } from '../src/types/sudoku.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const ADAPTERS = { nonogram, sudoku };
+
+function packNumber(packId) {
+  return String(packId).split('-').pop();
+}
+
+function loadAnswers(pack) {
+  const file = path.join(ROOT, 'answers', pack.type, `pack-${packNumber(pack.pack_id)}.json`);
+  if (!fs.existsSync(file)) return {};
+  return JSON.parse(fs.readFileSync(file, 'utf8'));
+}
+
+function cmdCheck(argv) {
+  const packDir = path.resolve(ROOT, argv[0] || '');
+  const pack = readPack(packDir);
+  const adapter = ADAPTERS[pack.puzzles.type];
+  if (!adapter) throw new Error(`未知类型 ${pack.puzzles.type}`);
+  const answers = loadAnswers(pack.puzzles);
+  const globalIndex = readIndex(path.join(ROOT, 'index', 'solution-hashes.json'));
+  const report = checkPack({ manifest: pack.manifest, puzzlesJson: pack.puzzles, answers, adapter, globalIndex });
+  if (argv.includes('--json')) console.log(JSON.stringify(report, null, 2));
+  else {
+    console.log(`forge check ${pack.manifest.pack_id}（${pack.manifest.type}，${pack.manifest.level_count} 关）`);
+    for (const c of report.checks) if (c.severity !== 'info') console.log(`  [${c.severity}] ${c.id}: ${c.message}`);
+    console.log(`  结果：block=${report.summary.block} warn=${report.summary.warn} info=${report.summary.info} → ${report.summary.passed ? 'PASS' : 'FAIL'}`);
+  }
+  return report.summary.passed ? 0 : 1;
+}
+
+function cmdVerify(argv) {
+  const packDir = path.resolve(ROOT, argv[0] || '');
+  const pack = readPack(packDir);
+  const adapter = ADAPTERS[pack.puzzles.type];
+  const problems = [];
+  const levels = pack.puzzles.levels;
+  if (pack.manifest.ruleset_hash !== adapter.rulesetHash) {
+    problems.push({ level_id: null, issue: 'ruleset_hash 与当前求解器不一致（判据变了）' });
+  }
+  if (pack.manifest.solver_version !== adapter.solverVersion) {
+    problems.push({ level_id: null, issue: `solver_version 不一致：包内 ${pack.manifest.solver_version}，当前 ${adapter.solverVersion}` });
+  }
+  for (const lv of levels) {
+    const puzzle = adapter.unpackPuzzle(lv);
+    const res = adapter.propagate(puzzle);
+    if (!res.solved || res.contradiction) {
+      problems.push({ level_id: lv.level_id, issue: '传播无法解出（不再是唯一/无猜）' });
+      continue;
+    }
+    const hash = adapter.hashSolution(res.solution);
+    if (hash !== lv.solution_hash) {
+      problems.push({ level_id: lv.level_id, issue: `solution_hash 复算不一致（${hash} ≠ ${lv.solution_hash}）` });
+    }
+    const m = pack.manifest.levels.find((x) => x.level_id === lv.level_id);
+    if (m) {
+      const metrics = adapter.metrics(puzzle, res.solution);
+      if (tierFor(metrics) !== m.difficulty_tier) {
+        problems.push({ level_id: lv.level_id, issue: `难度档复算漂移：${m.difficulty_tier} → ${tierFor(metrics)}` });
+      }
+      if (metrics.rounds !== m.metrics.rounds) {
+        problems.push({ level_id: lv.level_id, issue: `传播轮数漂移：${m.metrics.rounds} → ${metrics.rounds}` });
+      }
+    }
+  }
+  console.log(JSON.stringify({ pack_id: pack.manifest.pack_id, levels: levels.length, problems: problems.length, details: problems }, null, 2));
+  return problems.length ? 1 : 0;
+}
+
+function cmdBuild(argv) {
+  const res = spawnSync(process.execPath, [path.join(ROOT, 'tools', 'build-corpus.mjs'), ...argv], { stdio: 'inherit' });
+  return res.status ?? 1;
+}
+
+function usage() {
+  console.log(`用法：
+  node tools/forge.mjs check <packDir> [--json]   集级门禁（重号/断崖/重复/泄露/容量）
+  node tools/forge.mjs verify <packDir>           用当前求解器复算全部 solution_hash 与难度档
+  node tools/forge.mjs build <type> --count N --pack NN [--sizes 15,10]   生成语料包`);
+}
+
+const [, , cmd, ...rest] = process.argv;
+let code = 0;
+try {
+  if (cmd === 'check') code = cmdCheck(rest);
+  else if (cmd === 'verify') code = cmdVerify(rest);
+  else if (cmd === 'build') code = cmdBuild(rest);
+  else {
+    usage();
+    code = 2;
+  }
+} catch (err) {
+  console.error(err.message);
+  code = 2;
+}
+process.exit(code);

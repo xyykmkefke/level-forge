@@ -1,0 +1,51 @@
+{
+  "pack_id": "nonogram-pack-01",
+  "type": "nonogram",
+  "thresholds": {
+    "maxTierDrop": 2,
+    "similarityWarn": 0.8,
+    "maxLevelsPerShard": 100,
+    "maxShardBytes": 524288
+  },
+  "summary": {
+    "block": 0,
+    "warn": 0,
+    "info": 5,
+    "passed": true
+  },
+  "checks": [
+    {
+      "id": "duplicate-solution",
+      "severity": "info",
+      "message": "包内无重复解（100 关）",
+      "details": {}
+    },
+    {
+      "id": "difficulty-cliff",
+      "severity": "info",
+      "message": "难度曲线无断崖（相邻差分 ≤ 2 档）",
+      "details": {}
+    },
+    {
+      "id": "theme-repeat",
+      "severity": "info",
+      "message": "图案无高相似对（阈值 0.8）",
+      "details": {}
+    },
+    {
+      "id": "answer-leak",
+      "severity": "info",
+      "message": "题面数据不含答案指纹，也不含 solution/answers 字段",
+      "details": {}
+    },
+    {
+      "id": "shard-capacity",
+      "severity": "info",
+      "message": "容量合规：100 关 / 40602B",
+      "details": {
+        "level_count": 100,
+        "bytes": 40602
+      }
+    }
+  ]
+}

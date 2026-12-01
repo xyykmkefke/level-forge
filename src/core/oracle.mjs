@@ -1,0 +1,88 @@
+// Oracle：四步串行判定（唯一解 → 无猜可解 → 极小化 → 难度归级），顺序换不得。
+import { tierFor, difficultyScore } from './difficulty.mjs';
+
+export const JUDGE_STEPS = ['unique', 'noguess', 'minimize', 'difficulty'];
+
+/**
+ * @param adapter 类型适配器
+ * @param puzzle 待判关卡
+ * @param solution 出题时记录的答案（用于比对，不进发布包）
+ */
+export function judge(adapter, { puzzle, solution, minimize = true, nodeCap = 5000 }) {
+  const target = adapter.fingerprint(solution);
+  const steps = {};
+  let prop = adapter.propagate(puzzle);
+
+  // ① 唯一解
+  let uniqueOk = false;
+  let method = 'propagation';
+  let count = null;
+  let nodes = null;
+  let exhausted = null;
+  if (prop.solved) {
+    uniqueOk = adapter.fingerprint(prop.solution) === target;
+  } else {
+    method = 'search';
+    const res = adapter.countSolutions(puzzle, { limit: 2, nodeCap });
+    count = res.count;
+    nodes = res.nodes;
+    exhausted = res.exhausted;
+    uniqueOk = res.count === 1;
+  }
+  steps.unique = {
+    ok: uniqueOk,
+    method,
+    count,
+    nodes,
+    exhausted,
+    unknown: prop.unknown,
+    contradiction: prop.contradiction,
+  };
+  if (!uniqueOk) {
+    return { ok: false, rejectedAt: 'unique', steps, solutionHash: adapter.hashSolution(solution) };
+  }
+
+  // ② 无猜可解（传播到不动点，UNKNOWN 归零）
+  const noguessOk = prop.solved && prop.unknown === 0 && !prop.contradiction;
+  steps.noguess = {
+    ok: noguessOk,
+    rounds: prop.rounds,
+    unknown: prop.unknown,
+    firstStepRatio: prop.firstStepRatio,
+  };
+  if (!noguessOk) {
+    return { ok: false, rejectedAt: 'noguess', steps, solutionHash: adapter.hashSolution(solution) };
+  }
+
+  // ③ 极小化（删线索后必须仍唯一且与答案一致，否则视为换了一关）
+  let finalPuzzle = puzzle;
+  let removed = 0;
+  if (minimize) {
+    const m = adapter.minimize(puzzle, solution);
+    const after = adapter.propagate(m.puzzle);
+    const stillOk = after.solved && !after.contradiction && adapter.fingerprint(after.solution) === target;
+    steps.minimize = { attempts: m.attempts, removed: m.removed, verified: stillOk };
+    if (!stillOk) {
+      return { ok: false, rejectedAt: 'minimize', steps, solutionHash: adapter.hashSolution(solution) };
+    }
+    finalPuzzle = m.puzzle;
+    removed = m.removed;
+  } else {
+    steps.minimize = { skipped: true };
+  }
+
+  // ④ 难度归级
+  const metrics = adapter.metrics(finalPuzzle, solution);
+  const tier = tierFor(metrics);
+  steps.difficulty = { tier, metrics, score: difficultyScore(metrics) };
+
+  return {
+    ok: true,
+    steps,
+    puzzle: finalPuzzle,
+    metrics,
+    tier,
+    removed,
+    solutionHash: adapter.hashSolution(solution),
+  };
+}

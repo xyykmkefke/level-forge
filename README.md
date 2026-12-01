@@ -1,0 +1,51 @@
+# level-forge
+
+**只出关卡资产与门禁结论，不做游戏。** 把谜题塞进同一条管线：生成 → 唯一解证明 → 无猜可解证明 → 极小化 → 难度标定 → 可版本化关卡包 → 集级门禁。
+
+## 状态
+
+F0（进行中）：数织（发布面第一种）+ 数独（基线，不打包发布）已跑通；推箱子按立项 §0.1 顺序排在其后，本轮未启动。详见 `STATUS.md` 与 `docs/F0-执行记录.md`。
+
+## 依赖与运行环境
+
+- Node.js ≥ 22（实测 v22.23.2），**零第三方依赖**，纯 ESM。
+- Windows / Linux 均可；命令在项目根目录执行。
+
+## 运行方式
+
+```bash
+npm test                                                             # 16 项单测
+node tools/build-corpus.mjs nonogram --count 100 --pack 01 --sizes 15,15,15,10
+node tools/build-corpus.mjs sudoku --count 100 --pack 01
+node tools/forge.mjs check levels/nonogram/pack-01                   # 集级门禁
+node tools/forge.mjs verify levels/nonogram/pack-01                  # 用当前求解器复算
+node tools/bench.mjs                                                 # 逐关耗时与一致率
+```
+
+产物：
+
+```
+levels/<type>/pack-XX/puzzles.json    题面（不含答案）
+levels/<type>/pack-XX/manifest.json   两级字段 + 每关 metrics
+levels/<type>/pack-XX/curve.csv       关卡序号 → 档位 → 三指标
+levels/<type>/pack-XX/report.json     门禁报告（block / warn / info）
+answers/<type>/pack-XX.json           答案，仅本地校验用，不进发布包
+index/solution-hashes.json            跨包解哈希索引（查重用）
+```
+
+## 目录
+
+```
+src/core/        hash / rng / difficulty / contract / oracle / gate / manifest
+src/types/       nonogram（含参数化图案库）/ sudoku（基线）
+tools/           build-corpus / forge（check·verify·build）/ bench
+```
+
+## 参考来源
+
+- 立项方案：`../参考/立项方案.md`（四步判定、性能预算、难度模型、集级门禁、F0–F4 里程碑与止损条款）
+- 参考素材里的纯逻辑数织验证管线与唯一解计数思路，来自立项方案 §1.6 所记来源（未引入任何第三方代码或位图）
+
+## 日期
+
+创建 2026-12-02，最后更新 2026-12-02。

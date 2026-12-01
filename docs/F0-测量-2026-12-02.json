@@ -1,0 +1,48 @@
+{
+  "measured_at": "2026-12-01T16:23:45.774Z",
+  "packs": [
+    {
+      "pack_id": "nonogram-pack-01",
+      "levels": 100,
+      "tiers": {
+        "D1": 92,
+        "D2": 8
+      },
+      "propagate_ms": {
+        "p50": 0.18,
+        "p95": 0.406,
+        "max": 1.407
+      },
+      "count_ms": {
+        "sampled": 40,
+        "p50": 0.152,
+        "p95": 0.596,
+        "max": 0.745
+      },
+      "hash_mismatch": 0,
+      "independent_uniqueness_mismatch": 0
+    },
+    {
+      "pack_id": "sudoku-pack-01",
+      "levels": 100,
+      "tiers": {
+        "D2": 26,
+        "D3": 68,
+        "D4": 6
+      },
+      "propagate_ms": {
+        "p50": 0.191,
+        "p95": 0.617,
+        "max": 1.474
+      },
+      "count_ms": {
+        "sampled": 100,
+        "p50": 0.63,
+        "p95": 3.491,
+        "max": 17.628
+      },
+      "hash_mismatch": 0,
+      "independent_uniqueness_mismatch": 0
+    }
+  ]
+}
