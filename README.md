@@ -4,7 +4,7 @@
 
 ## 状态
 
-F0（进行中）：数织（发布面第一种）+ 数独（基线，不打包发布）已各出 100 关；推箱子求解器已接入，出了 16 关实验语料（不进发布面）。详见 `STATUS.md` 与 `docs/F0-执行记录.md`。
+F0（进行中）：数织（发布面第一种）+ 数独（基线，不打包发布）已各出 100 关；推箱子求解器已接入，出了 24 关实验语料（不进发布面）。详见 `STATUS.md` 与 `docs/F0-执行记录.md`。
 
 三类谜题共用一条管线，但 oracle 按类型能力位走：数织/数独跑「传播证明唯一解 + 无猜 + 极小化」，推箱子这类搜索型只跑「最短推法计数」，无猜与极小化显式记 `applicable: false`。
 
@@ -16,10 +16,10 @@ F0（进行中）：数织（发布面第一种）+ 数独（基线，不打包�
 ## 运行方式
 
 ```bash
-npm test                                                             # 24 项单测
+npm test                                                             # 25 项单测
 node tools/build-corpus.mjs nonogram --count 100 --pack 01 --sizes 15,15,15,10
 node tools/build-corpus.mjs sudoku --count 100 --pack 01
-node tools/build-corpus.mjs sokoban --count 16 --pack 01 --sizes 9,10
+node tools/build-corpus.mjs sokoban --count 24 --pack 01 --sizes 10,11,12
 node tools/forge.mjs check levels/nonogram/pack-01                   # 集级门禁
 node tools/forge.mjs verify levels/nonogram/pack-01                  # 用当前求解器复算
 node tools/bench.mjs                                                 # 逐关耗时与一致率

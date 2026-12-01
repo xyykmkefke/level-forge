@@ -1,18 +1,19 @@
 // 推箱子（Sokoban）：搜索型谜题的适配器。口径与数织不同——
-// 唯一性 = 「最短推法序列唯一」；无「无猜可解」概念（立项 §1.4：搜索型与非搜索型 oracle 不同）。
+// 唯一性 = 「最短推法的推箱动作集合唯一」（交错顺序不算不同解）；
+// 无「无猜可解」概念、无「极小化」（立项 §1.4：搜索型与非搜索型 oracle 不同）。
 import { hashTagged, stableStringify } from '../core/hash.mjs';
 import { mulberry32, seedFromString } from '../core/rng.mjs';
 import { assertAdapter } from '../core/contract.mjs';
 
 export const TYPE = 'sokoban';
-export const SOLVER_VERSION = 'sokoban-solver/0.1.0';
+export const SOLVER_VERSION = 'sokoban-solver/0.2.0';
 
 export const RULESET = Object.freeze({
   type: TYPE,
   clue: 'map',
   search: 'push-bfs',
   deadlock: 'static-pull-table',
-  uniqueness: 'shortest-plan-count',
+  uniqueness: 'plan-actions',
 });
 
 export const RULESET_HASH = hashTagged(stableStringify(RULESET));
@@ -77,38 +78,48 @@ export function toMap(puzzle, state) {
   return lines;
 }
 
-// ---------- 静态死格表（忽略其它箱子） ----------
+// ---------- 静态推距场 / 死格 ----------
 
-export function buildReachTable(puzzle) {
-  const { rows, cols, floor, goals } = puzzle;
-  const n = rows * cols;
-  const reach = new Uint8Array(n);
-  let changed = true;
-  for (let i = 0; i < n; i++) if (goals[i]) reach[i] = 1;
-  while (changed) {
-    changed = false;
-    for (let b = 0; b < n; b++) {
-      if (reach[b] || !floor[b]) continue;
-      const r = Math.floor(b / cols);
-      const c = b % cols;
-      for (const [dr, dc] of DIRS) {
-        const dest = (r + dr) * cols + (c + dc);
-        const behind = (r - dr) * cols + (c - dc);
-        if (r + dr < 0 || r + dr >= rows || c + dc < 0 || c + dc >= cols) continue;
-        if (r - dr < 0 || r - dr >= rows || c - dc < 0 || c - dc >= cols) continue;
-        if (!floor[dest] || !floor[behind]) continue;
-        if (reach[dest]) {
-          reach[b] = 1;
-          changed = true;
-          break;
-        }
-      }
+// 把箱子从某格推到任一目标点至少要推几次（忽略其它箱子与玩家绕行）。
+// 推不到位 = Infinity，等价于静态死格。
+export function pushDistanceField(board, goals) {
+  const n = board.rows * board.cols;
+  const dist = new Array(n).fill(Infinity);
+  const queue = [];
+  for (let i = 0; i < n; i++) if (goals[i]) {
+    dist[i] = 0;
+    queue.push(i);
+  }
+  for (let head = 0; head < queue.length; head++) {
+    const x = queue[head];
+    const r = Math.floor(x / board.cols);
+    const c = x % board.cols;
+    for (const [dr, dc] of DIRS) {
+      const pr = r - dr;
+      const pc = c - dc;
+      const br = r - 2 * dr;
+      const bc = c - 2 * dc;
+      if (pr < 0 || pr >= board.rows || pc < 0 || pc >= board.cols) continue;
+      if (br < 0 || br >= board.rows || bc < 0 || bc >= board.cols) continue;
+      const p = pr * board.cols + pc;
+      const behind = br * board.cols + bc;
+      if (!board.floor[p] || !board.floor[behind]) continue;
+      if (dist[p] < Infinity) continue;
+      dist[p] = dist[x] + 1;
+      queue.push(p);
     }
   }
+  return dist;
+}
+
+export function buildReachTable(puzzle) {
+  const dist = pushDistanceField(puzzle, puzzle.goals);
+  const reach = new Uint8Array(puzzle.rows * puzzle.cols);
+  for (let i = 0; i < dist.length; i++) if (dist[i] < Infinity) reach[i] = 1;
   return reach;
 }
 
-// ---------- 求解 ----------
+// ---------- 搜索 ----------
 
 function boxesKey(boxes) {
   return boxes.join(',');
@@ -140,16 +151,43 @@ function reachableRegion(puzzle, boxes, start) {
   return { seen, min };
 }
 
+// 一次推箱的全部后继（玩家位置用「可达区域最小值」规范化，等价状态合并）
+function successors(puzzle, reachTable, region, boxes) {
+  const out = [];
+  const boxSet = new Set(boxes);
+  for (const b of boxes) {
+    const r = Math.floor(b / puzzle.cols);
+    const c = b % puzzle.cols;
+    for (const [dr, dc, dir] of DIRS) {
+      const br = r - dr;
+      const bc = c - dc;
+      const dr2 = r + dr;
+      const dc2 = c + dc;
+      if (br < 0 || br >= puzzle.rows || bc < 0 || bc >= puzzle.cols) continue;
+      if (dr2 < 0 || dr2 >= puzzle.rows || dc2 < 0 || dc2 >= puzzle.cols) continue;
+      const behind = br * puzzle.cols + bc;
+      const dest = dr2 * puzzle.cols + dc2;
+      if (!puzzle.floor[behind] || !region.seen[behind]) continue; // 玩家到不了箱子背后
+      if (!puzzle.floor[dest] || boxSet.has(dest)) continue;
+      if (!reachTable[dest]) continue; // 静态死格
+      const nextBoxes = boxes.filter((x) => x !== b).concat(dest).sort((x, y) => x - y);
+      out.push({ from: b, dest, dir, nextBoxes, nextPlayer: b });
+    }
+  }
+  return out;
+}
+
 /**
- * 最短推法搜索：每推一次算一步；玩家在箱子之间的走动用可达区域处理。
- * ways = 最短推法序列条数（>1 即「最短解不唯一」）。
+ * 最短推法搜索。
+ * ways = 最短推法序列条数（交错顺序也算不同，用于诊断）
+ * actions = 最短推法「推箱动作集合」的条数（交错顺序归一，用于唯一性判定）
  */
 export function solve(puzzle, options = {}) {
   const maxNodes = options.maxNodes ?? 400000;
   const maxMs = options.maxMs ?? 3000;
   const countPlans = options.countPlans ?? false;
   const capWays = options.capWays ?? 2;
-  const reachTable = buildReachTable(puzzle);
+    const reachTable = buildReachTable(puzzle);
   const start = process.hrtime.bigint();
 
   const goalSet = new Set();
@@ -192,31 +230,17 @@ export function solve(puzzle, options = {}) {
       continue;
     }
     const region = reachableRegion(puzzle, cur.boxes, cur.player);
-    const boxSet = new Set(cur.boxes);
-    for (const b of cur.boxes) {
-      const r = Math.floor(b / puzzle.cols);
-      const c = b % puzzle.cols;
-      for (const [dr, dc, dir] of DIRS) {
-        if (r + dr < 0 || r + dr >= puzzle.rows || c + dc < 0 || c + dc >= puzzle.cols) continue;
-        if (r - dr < 0 || r - dr >= puzzle.rows || c - dc < 0 || c - dc >= puzzle.cols) continue;
-        const behindIdx = (r - dr) * puzzle.cols + (c - dc);
-        const destIdx = (r + dr) * puzzle.cols + (c + dc);
-        if (!puzzle.floor[behindIdx] || !region.seen[behindIdx]) continue; // 玩家到不了箱子背后
-        if (!puzzle.floor[destIdx] || boxSet.has(destIdx)) continue;
-        if (!reachTable[destIdx]) continue; // 静态死格
-        const nextBoxes = cur.boxes.filter((x) => x !== b).concat(destIdx).sort((x, y) => x - y);
-        const nextPlayer = b;
-        const nextRegion = reachableRegion(puzzle, nextBoxes, nextPlayer);
-        const key = boxesKey(nextBoxes) + '#' + nextRegion.min;
-        const nd = cur.d + 1;
-        if (!dist.has(key)) {
-          dist.set(key, nd);
-          ways.set(key, ways.get(cur.key) || 1);
-          prev.set(key, { prev: cur.key, box: b, dest: destIdx, dir });
-          queue.push({ key, boxes: nextBoxes, player: nextPlayer, d: nd });
-        } else if (dist.get(key) === nd && countPlans) {
-          ways.set(key, Math.min(capWays, (ways.get(key) || 0) + (ways.get(cur.key) || 1)));
-        }
+    for (const mv of successors(puzzle, reachTable, region, cur.boxes)) {
+      const nextRegion = reachableRegion(puzzle, mv.nextBoxes, mv.nextPlayer);
+      const key = boxesKey(mv.nextBoxes) + '#' + nextRegion.min;
+      const nd = cur.d + 1;
+      if (!dist.has(key)) {
+        dist.set(key, nd);
+        ways.set(key, ways.get(cur.key) || 1);
+        prev.set(key, { prev: cur.key, box: mv.from, dest: mv.dest, dir: mv.dir });
+        queue.push({ key, boxes: mv.nextBoxes, player: mv.nextPlayer, d: nd });
+      } else if (dist.get(key) === nd && countPlans) {
+        ways.set(key, Math.min(capWays, (ways.get(key) || 0) + (ways.get(cur.key) || 1)));
       }
     }
   }
@@ -233,10 +257,53 @@ export function solve(puzzle, options = {}) {
     plan.reverse();
   }
 
+  // 最短推法的「动作集合」去重：交错顺序不同的同一条解只算一条。
+  // 做法是在分层图上做一次自后向前的 DP，每个状态最多保留 capWays 个动作签名。
+  let actionCount = totalWays;
+  if (countPlans && bestDist !== Infinity) {
+    const states = new Map();
+    for (const st of queue) states.set(st.key, st);
+    const levels = new Map();
+    for (const [key, d] of dist) {
+      if (d > bestDist) continue;
+      if (!levels.has(d)) levels.set(d, []);
+      levels.get(d).push(key);
+    }
+    const sigs = new Map();
+    for (const key of levels.get(bestDist) || []) {
+      const st = states.get(key);
+      if (st && isGoalState(st.boxes)) sigs.set(key, ['']);
+    }
+    for (let d = bestDist - 1; d >= 0; d--) {
+      for (const key of levels.get(d) || []) {
+        const st = states.get(key);
+        if (!st) continue;
+        const region = reachableRegion(puzzle, st.boxes, st.player);
+        const set = new Set();
+        for (const mv of successors(puzzle, reachTable, region, st.boxes)) {
+          const nextRegion = reachableRegion(puzzle, mv.nextBoxes, mv.nextPlayer);
+          const nk = boxesKey(mv.nextBoxes) + '#' + nextRegion.min;
+          if (dist.get(nk) !== d + 1) continue;
+          for (const s of sigs.get(nk) || []) {
+            const tokens = s ? s.split('|') : [];
+            tokens.push(`${mv.from}>${mv.dest}`);
+            set.add(tokens.sort().join('|'));
+            if (set.size >= capWays) break;
+          }
+          if (set.size >= capWays) break;
+        }
+        sigs.set(key, [...set].slice(0, capWays));
+      }
+    }
+    const startSigs = sigs.get(startKey);
+    if (startSigs && startSigs.length) actionCount = Math.min(capWays, startSigs.length);
+  }
+
   return {
     solvable: bestDist !== Infinity,
     pushes: bestDist === Infinity ? null : bestDist,
     ways: totalWays,
+    actions: actionCount,
     nodes,
     ms: Number(process.hrtime.bigint() - start) / 1e6,
     timedOut,
@@ -244,7 +311,7 @@ export function solve(puzzle, options = {}) {
   };
 }
 
-// ---------- 生成（反向拉箱） ----------
+// ---------- 生成 ----------
 
 function buildBoard(rng, rows, cols, wallDensity) {
   const floor = new Uint8Array(rows * cols);
@@ -259,39 +326,42 @@ function buildBoard(rng, rows, cols, wallDensity) {
   return { rows, cols, floor };
 }
 
-// 单箱「推距」场：把箱子从某格推到任一目标点至少要推几次（忽略其它箱子与玩家绕行）。
-// 反向 BFS：能从 p 推到 x，条件是 p 是地板、玩家能站到 p-d（即 p-d 是地板）。
-function pushDistanceField(board, goals) {
-  const n = board.rows * board.cols;
-  const dist = new Array(n).fill(Infinity);
-  const queue = [];
-  for (let i = 0; i < n; i++) if (goals[i]) {
-    dist[i] = 0;
-    queue.push(i);
-  }
-  for (let head = 0; head < queue.length; head++) {
-    const x = queue[head];
-    const r = Math.floor(x / board.cols);
-    const c = x % board.cols;
+// 模板 A：一宽走廊迷宫（DFS 完美迷宫）
+function mazeBoard(rng, rows, cols) {
+  const floor = new Uint8Array(rows * cols);
+  const visited = new Set();
+  const stack = [];
+  const startIdx = 1 * cols + 1;
+  floor[startIdx] = 1;
+  visited.add(startIdx);
+  stack.push(startIdx);
+  while (stack.length) {
+    const cur = stack[stack.length - 1];
+    const r = Math.floor(cur / cols);
+    const c = cur % cols;
+    const options = [];
     for (const [dr, dc] of DIRS) {
-      const pr = r - dr;
-      const pc = c - dc;
-      const br = r - 2 * dr;
-      const bc = c - 2 * dc;
-      if (pr < 0 || pr >= board.rows || pc < 0 || pc >= board.cols) continue;
-      if (br < 0 || br >= board.rows || bc < 0 || bc >= board.cols) continue;
-      const p = pr * board.cols + pc;
-      const behind = br * board.cols + bc;
-      if (!board.floor[p] || !board.floor[behind]) continue;
-      if (dist[p] < Infinity) continue;
-      dist[p] = dist[x] + 1;
-      queue.push(p);
+      const nr = r + 2 * dr;
+      const nc = c + 2 * dc;
+      if (nr < 1 || nr >= rows - 1 || nc < 1 || nc >= cols - 1) continue;
+      const nIdx = nr * cols + nc;
+      if (visited.has(nIdx)) continue;
+      options.push([nIdx, (r + dr) * cols + (c + dc)]);
     }
+    if (!options.length) {
+      stack.pop();
+      continue;
+    }
+    const [nIdx, midIdx] = options[Math.floor(rng() * options.length)];
+    floor[midIdx] = 1;
+    floor[nIdx] = 1;
+    visited.add(nIdx);
+    stack.push(nIdx);
   }
-  return dist;
+  return { rows, cols, floor };
 }
 
-function pocketCells(board) {
+function pocketCells(board, minSecondRing = 2) {
   const pockets = [];
   for (let r = 1; r < board.rows - 1; r++) {
     for (let c = 1; c < board.cols - 1; c++) {
@@ -316,7 +386,7 @@ function pocketCells(board) {
         if (rr <= 0 || rr >= board.rows - 1 || cc <= 0 || cc >= board.cols - 1) continue;
         if (board.floor[rr * board.cols + cc]) secondRing++;
       }
-      if (secondRing < 2) continue; // 只要「一格深的壁龛」，太长的走廊不行
+      if (secondRing < minSecondRing) continue;
       pockets.push(idx);
     }
   }
@@ -327,7 +397,6 @@ function connectedFloor(board, cells) {
   if (!cells.length) return false;
   const seen = new Set([cells[0]]);
   const queue = [cells[0]];
-  const n = board.rows * board.cols;
   while (queue.length) {
     const cur = queue.pop();
     const r = Math.floor(cur / board.cols);
@@ -345,6 +414,36 @@ function connectedFloor(board, cells) {
   return seen.size === cells.length;
 }
 
+// 反向拉箱：箱子朝远离目标的方向被「拉」一格，玩家退到箱子后面
+function pullMoves(board, distToGoal, boxes, player) {
+  const boxSet = new Set(boxes);
+  const region = reachableRegion({ rows: board.rows, cols: board.cols, floor: board.floor }, boxes, player);
+  const moves = [];
+  for (const b of boxes) {
+    const r = Math.floor(b / board.cols);
+    const c = b % board.cols;
+    for (const [dr, dc] of DIRS) {
+      if (r + dr < 0 || r + dr >= board.rows || c + dc < 0 || c + dc >= board.cols) continue;
+      if (r - dr < 0 || r - dr >= board.rows || c - dc < 0 || c - dc >= board.cols) continue;
+      if (r - 2 * dr < 0 || r - 2 * dr >= board.rows || c - 2 * dc < 0 || c - 2 * dc >= board.cols) continue;
+      const stand = (r - dr) * board.cols + (c - dc); // 玩家站的位置（箱子拉完落到这里）
+      const back = (r - 2 * dr) * board.cols + (c - 2 * dc); // 玩家拉完后退到的位置
+      if (!board.floor[stand] || !region.seen[stand]) continue;
+      if (!board.floor[back] || boxSet.has(back)) continue;
+      if (distToGoal[stand] <= distToGoal[b]) continue; // 每拉一步箱子都离目标更远
+      const nextBoxes = boxes.filter((x) => x !== b).concat(stand).sort((x, y) => x - y);
+      moves.push({ b, stand, back, nextBoxes, nextKey: boxesKey(nextBoxes) + '#' + back });
+    }
+  }
+  return moves;
+}
+
+function pushDistSum(distToGoal, boxes) {
+  let sum = 0;
+  for (const b of boxes) sum += Number.isFinite(distToGoal[b]) ? distToGoal[b] : 1e6;
+  return sum;
+}
+
 export function generate(options = {}) {
   const rows = options.rows ?? 8;
   const cols = options.cols ?? 8;
@@ -354,6 +453,9 @@ export function generate(options = {}) {
   const wallDensity = options.wallDensity ?? 0.14;
   const minPushes = options.minPushes ?? 10;
   const maxPushes = options.maxPushes ?? 60;
+  const template = options.template ?? 'room';
+  const strategy = options.strategy ?? 'beam';
+  const beamWidth = options.beamWidth ?? 8;
   const rng = mulberry32(typeof options.seed === 'number' ? options.seed : seedFromString(String(options.seed ?? 'sokoban')));
 
   const interior = [];
@@ -362,7 +464,7 @@ export function generate(options = {}) {
 
   for (let attempt = 0; attempt < attempts; attempt++) {
     stats.attempts++;
-    const board = buildBoard(rng, rows, cols, wallDensity);
+    const board = template === 'maze' ? mazeBoard(rng, rows, cols) : buildBoard(rng, rows, cols, wallDensity);
     const free = interior.filter((i) => board.floor[i]);
     if (free.length < boxCount * 2 + 6) { stats.boardBad++; continue; }
     if (!connectedFloor(board, free)) { stats.boardBad++; continue; }
@@ -372,12 +474,11 @@ export function generate(options = {}) {
       const j = Math.floor(rng() * (i + 1));
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
     }
-    const goalMode = options.goalMode ?? 'pocket';
+    const goalMode = options.goalMode ?? (template === 'maze' ? 'pocket' : 'random');
     let goalCells;
     if (goalMode === 'pocket') {
-      const pockets = pocketCells(board);
+      const pockets = pocketCells(board, template === 'maze' ? 1 : 2);
       if (pockets.length < boxCount) { stats.boardBad++; continue; }
-      // 随机挑 boxCount 个壁龛当目标：箱子一旦归位就锁死，路线被地形强制，最短解更容易唯一
       for (let i = pockets.length - 1; i > 0; i--) {
         const j = Math.floor(rng() * (i + 1));
         [pockets[i], pockets[j]] = [pockets[j], pockets[i]];
@@ -391,42 +492,44 @@ export function generate(options = {}) {
 
     let boxes = goalCells.slice().sort((a, b) => a - b);
     let player = shuffled[boxCount];
-    const puzzleBase = { rows, cols, floor: board.floor, goals };
-    const seenKeys = new Set([boxesKey(boxes) + '#' + player]);
     let steps = 0;
-    for (; steps < pulls; steps++) {
-      const boxSet = new Set(boxes);
-      const region = reachableRegion(puzzleBase, boxes, player);
-      const moves = [];
-      for (const b of boxes) {
-        const r = Math.floor(b / cols);
-        const c = b % cols;
-        for (const [dr, dc] of DIRS) {
-          if (r + dr < 0 || r + dr >= rows || c + dc < 0 || c + dc >= cols) continue;
-          if (r - dr < 0 || r - dr >= rows || c - dc < 0 || c - dc >= cols) continue;
-          if (r - 2 * dr < 0 || r - 2 * dr >= rows || c - 2 * dc < 0 || c - 2 * dc >= cols) continue;
-          const stand = (r - dr) * cols + (c - dc); // 玩家站的位置（箱子拉完落到这里）
-          const back = (r - 2 * dr) * cols + (c - 2 * dc); // 玩家拉完后退到的位置
-          if (!board.floor[stand] || !region.seen[stand]) continue;
-          if (!board.floor[back] || boxSet.has(back)) continue;
-          if (distToGoal[stand] <= distToGoal[b]) continue; // 每拉一步箱子都离目标更远，往返混步就没了
-          const nextBoxes = boxes.filter((x) => x !== b).concat(stand).sort((x, y) => x - y);
-          const nextKey = boxesKey(nextBoxes) + '#' + back;
-          if (seenKeys.has(nextKey)) continue; // 禁止原路来回，否则最短推数永远只有 1–2
-          moves.push({ b, stand, back, nextKey, nextBoxes });
+    if (strategy === 'beam') {
+      let frontier = [{ boxes, player }];
+      const seen = new Set([boxesKey(boxes) + '#' + player]);
+      let best = { boxes, player, score: -1 };
+      for (let step = 0; step < pulls; step++) {
+        const next = [];
+        for (const st of frontier) {
+          for (const mv of pullMoves(board, distToGoal, st.boxes, st.player)) {
+            if (seen.has(mv.nextKey)) continue;
+            seen.add(mv.nextKey);
+            next.push({ boxes: mv.nextBoxes, player: mv.back, score: pushDistSum(distToGoal, mv.nextBoxes) });
+          }
         }
+        if (!next.length) break;
+        next.sort((a, b) => b.score - a.score);
+        frontier = next.slice(0, beamWidth);
+        steps = step + 1;
+        if (frontier[0].score > best.score) best = { ...frontier[0] };
       }
-      if (!moves.length) break;
-      const pickMove = moves[Math.floor(rng() * moves.length)];
-      boxes = pickMove.nextBoxes;
-      player = pickMove.back;
-      seenKeys.add(pickMove.nextKey);
+      boxes = best.boxes;
+      player = best.player;
+    } else {
+      const seenKeys = new Set([boxesKey(boxes) + '#' + player]);
+      for (; steps < pulls; steps++) {
+        const moves = pullMoves(board, distToGoal, boxes, player).filter((mv) => !seenKeys.has(mv.nextKey));
+        if (!moves.length) break;
+        const pickMove = moves[Math.floor(rng() * moves.length)];
+        boxes = pickMove.nextBoxes;
+        player = pickMove.back;
+        seenKeys.add(pickMove.nextKey);
+      }
     }
     if (steps < Math.max(4, Math.floor(minPushes * 0.4))) { stats.walkShort++; continue; }
     const puzzle = { rows, cols, floor: board.floor, goals, boxes, player };
     const res = solve(puzzle, { maxNodes: 200000, maxMs: 2000, countPlans: true });
     if (!res.solvable || res.timedOut) { stats.unsolvable++; continue; }
-    if (res.ways !== 1) { stats.notUnique++; continue; }
+    if (res.actions !== 1) { stats.notUnique++; continue; }
     stats.pushSamples.push(res.pushes);
     if (res.pushes < minPushes || res.pushes > maxPushes) { stats.pushRange++; continue; }
     stats.accepted = 1;
@@ -464,6 +567,7 @@ function metricsOf(puzzle, res) {
     firstStepRatio: 0,
     pushes: res.pushes,
     planWays: res.ways,
+    planActions: res.actions,
     nodes: res.nodes,
     boxes: puzzle.boxes.length,
     tier: tierByPushes(res.pushes),
@@ -498,7 +602,9 @@ export function countSolutions(puzzle, options = {}) {
     capWays: options.limit ?? 2,
   });
   return {
-    count: res.solvable && !res.timedOut ? res.ways : 0,
+    // 唯一性判定用的是「动作集合」口径（交错顺序归一）
+    count: res.solvable && !res.timedOut ? res.actions : 0,
+    sequences: res.ways,
     nodes: res.nodes,
     exhausted: !res.timedOut,
     pushes: res.pushes,

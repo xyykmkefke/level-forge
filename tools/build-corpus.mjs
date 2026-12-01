@@ -96,15 +96,18 @@ const TYPE_MAP = {
       while (candidates.length < count && tries < maxTries) {
         const rows = sizes[tries % sizes.length];
         tries++;
+        const boxes = rows >= 12 ? 4 : rows >= 11 ? 3 : 2;
         const g = sokoban.generate({
           seed: `sokoban-${rows}-${tries}`,
           rows,
           cols: rows,
-          boxes: 2,
-          pulls: 60,
-          attempts: 300,
-          wallDensity: 0.25,
-          minPushes: 6,
+          boxes,
+          pulls: 100,
+          attempts: 200,
+          wallDensity: 0.2,
+          template: 'room',
+          strategy: 'beam',
+          minPushes: 10,
           maxPushes: 60,
         });
         if (!g) continue;

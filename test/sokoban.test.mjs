@@ -32,13 +32,29 @@ test('箱子卡在角上（且角不是目标）判为不可解', () => {
   assert.equal(res.pushes, null);
 });
 
+test('两箱互不相干：交错顺序算同一条解，动作集合唯一', () => {
+  const puzzle = parseMap([
+    '##########',
+    '#  $  .  #',
+    '#        #',
+    '#  $  .  #',
+    '#      @ #',
+    '##########',
+  ]);
+  const res = solve(puzzle, { countPlans: true });
+  assert.equal(res.solvable, true);
+  assert.equal(res.pushes, 6);
+  assert.equal(res.ways, 2, '两种推箱顺序 → 两条最短序列');
+  assert.equal(res.actions, 1, '但推箱动作集合只有一条 → 判为唯一解');
+});
+
 test('生成的关卡可解、最短解唯一、推法能真正复原目标', () => {
   const g = generate({ seed: 'unit-1', rows: 9, cols: 9, boxes: 2, pulls: 40, attempts: 200, wallDensity: 0.25, minPushes: 6 });
   assert.ok(g, '生成器应产出一关');
   const puzzle = g.puzzle;
   const res = solve(puzzle, { countPlans: true });
   assert.equal(res.solvable, true);
-  assert.equal(res.ways, 1);
+  assert.equal(res.actions, 1, '最短推法的推箱动作集合应唯一（交错顺序不计）');
   assert.equal(res.pushes, g.metrics.pushes);
 
   // 复放：按计划逐推，最终每个箱子都落在目标点上
