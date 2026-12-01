@@ -4,7 +4,9 @@
 
 ## 状态
 
-F0（进行中）：数织（发布面第一种）+ 数独（基线，不打包发布）已跑通；推箱子按立项 §0.1 顺序排在其后，本轮未启动。详见 `STATUS.md` 与 `docs/F0-执行记录.md`。
+F0（进行中）：数织（发布面第一种）+ 数独（基线，不打包发布）已各出 100 关；推箱子求解器已接入，出了 16 关实验语料（不进发布面）。详见 `STATUS.md` 与 `docs/F0-执行记录.md`。
+
+三类谜题共用一条管线，但 oracle 按类型能力位走：数织/数独跑「传播证明唯一解 + 无猜 + 极小化」，推箱子这类搜索型只跑「最短推法计数」，无猜与极小化显式记 `applicable: false`。
 
 ## 依赖与运行环境
 
@@ -14,12 +16,14 @@ F0（进行中）：数织（发布面第一种）+ 数独（基线，不打包�
 ## 运行方式
 
 ```bash
-npm test                                                             # 16 项单测
+npm test                                                             # 24 项单测
 node tools/build-corpus.mjs nonogram --count 100 --pack 01 --sizes 15,15,15,10
 node tools/build-corpus.mjs sudoku --count 100 --pack 01
+node tools/build-corpus.mjs sokoban --count 16 --pack 01 --sizes 9,10
 node tools/forge.mjs check levels/nonogram/pack-01                   # 集级门禁
 node tools/forge.mjs verify levels/nonogram/pack-01                  # 用当前求解器复算
 node tools/bench.mjs                                                 # 逐关耗时与一致率
+node tools/probe-sokoban-hard.mjs                                    # 推箱子性能墙探针（12×12 四箱）
 ```
 
 产物：
@@ -37,8 +41,8 @@ index/solution-hashes.json            跨包解哈希索引（查重用）
 
 ```
 src/core/        hash / rng / difficulty / contract / oracle / gate / manifest
-src/types/       nonogram（含参数化图案库）/ sudoku（基线）
-tools/           build-corpus / forge（check·verify·build）/ bench
+src/types/       nonogram（含参数化图案库）/ sudoku（基线）/ sokoban（搜索型：推箱 BFS + 反向拉箱生成）
+tools/           build-corpus / forge（check·verify·build）/ bench / probe-sokoban-hard
 ```
 
 ## 参考来源

@@ -30,6 +30,8 @@ export function tierIndex(tier) {
 
 // 难度分（仅用于集内排序，不是对外承诺）
 export function difficultyScore(metrics) {
+  // 搜索型谜题（推箱子）用最短推数排序，传播指标对它没意义
+  if (metrics.pushes != null) return Number((metrics.pushes + 0.5 * (metrics.planWays ?? 1)).toFixed(3));
   return Number(
     ((metrics.rounds ?? 0) + 0.5 * (metrics.backtracks ?? 0) + 2 * (1 - (metrics.firstStepRatio ?? 0))).toFixed(3)
   );

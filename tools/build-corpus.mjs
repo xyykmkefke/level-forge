@@ -11,6 +11,7 @@ import { adapter as nonogram, fromPattern } from '../src/types/nonogram.mjs';
 import { FAMILY_IDS as NONOGRAM_FAMILIES, samplePattern } from '../src/types/nonogram-patterns.mjs';
 import { mulberry32 } from '../src/core/rng.mjs';
 import { adapter as sudoku } from '../src/types/sudoku.mjs';
+import { adapter as sokoban, solve as sokobanSolve } from '../src/types/sokoban.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -83,6 +84,58 @@ function buildNonogram({ count, pack, sizes }) {
 
 const TYPE_MAP = {
   nonogram: { adapter: nonogram, build: buildNonogram },
+  sokoban: {
+    adapter: sokoban,
+    build: ({ count, sizes }) => {
+      const candidates = [];
+      const prints = [];
+      const hashes = new Set();
+      const stats = { generated: 0, rejected: 0, duplicates: 0, bySize: {}, byPushes: {} };
+      let tries = 0;
+      const maxTries = count * 40;
+      while (candidates.length < count && tries < maxTries) {
+        const rows = sizes[tries % sizes.length];
+        tries++;
+        const g = sokoban.generate({
+          seed: `sokoban-${rows}-${tries}`,
+          rows,
+          cols: rows,
+          boxes: 2,
+          pulls: 60,
+          attempts: 300,
+          wallDensity: 0.25,
+          minPushes: 6,
+          maxPushes: 60,
+        });
+        if (!g) continue;
+        stats.generated++;
+        const j = judge(sokoban, { puzzle: g.puzzle, solution: g.solution });
+        if (!j.ok) {
+          stats.rejected++;
+          continue;
+        }
+        const fp = sokoban.fingerprint(g.solution);
+        if (prints.some((p) => similarity(p.fp, fp) >= 0.8) || hashes.has(j.solutionHash)) {
+          stats.duplicates++;
+          continue;
+        }
+        prints.push({ fp });
+        hashes.add(j.solutionHash);
+        candidates.push({
+          size: { rows, cols: rows },
+          puzzle: j.puzzle,
+          solution: g.solution,
+          metrics: j.metrics,
+          tier: j.tier,
+          solutionHash: j.solutionHash,
+        });
+        const key = `${rows}x${rows}`;
+        stats.bySize[key] = (stats.bySize[key] || 0) + 1;
+        stats.byPushes[j.metrics.pushes] = (stats.byPushes[j.metrics.pushes] || 0) + 1;
+      }
+      return { candidates, stats, seedsUsed: tries };
+    },
+  },
   sudoku: {
     adapter: sudoku,
     build: ({ count, sizes }) => {

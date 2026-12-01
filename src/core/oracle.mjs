@@ -9,6 +9,7 @@ export const JUDGE_STEPS = ['unique', 'noguess', 'minimize', 'difficulty'];
  * @param solution 出题时记录的答案（用于比对，不进发布包）
  */
 export function judge(adapter, { puzzle, solution, minimize = true, nodeCap = 5000 }) {
+  const caps = adapter.capabilities || {};
   const target = adapter.fingerprint(solution);
   const steps = {};
   let prop = adapter.propagate(puzzle);
@@ -19,7 +20,15 @@ export function judge(adapter, { puzzle, solution, minimize = true, nodeCap = 50
   let count = null;
   let nodes = null;
   let exhausted = null;
-  if (prop.solved) {
+  if (caps.uniqueness === 'plan-count') {
+    // 搜索型：唯一性 = 最短解序列唯一，只能靠计数
+    method = 'plan-count';
+    const res = adapter.countSolutions(puzzle, { limit: 2, nodeCap });
+    count = res.count;
+    nodes = res.nodes;
+    exhausted = res.exhausted;
+    uniqueOk = res.count === 1;
+  } else if (prop.solved) {
     uniqueOk = adapter.fingerprint(prop.solution) === target;
   } else {
     method = 'search';
@@ -42,22 +51,29 @@ export function judge(adapter, { puzzle, solution, minimize = true, nodeCap = 50
     return { ok: false, rejectedAt: 'unique', steps, solutionHash: adapter.hashSolution(solution) };
   }
 
-  // ② 无猜可解（传播到不动点，UNKNOWN 归零）
-  const noguessOk = prop.solved && prop.unknown === 0 && !prop.contradiction;
-  steps.noguess = {
-    ok: noguessOk,
-    rounds: prop.rounds,
-    unknown: prop.unknown,
-    firstStepRatio: prop.firstStepRatio,
-  };
-  if (!noguessOk) {
-    return { ok: false, rejectedAt: 'noguess', steps, solutionHash: adapter.hashSolution(solution) };
+  // ② 无猜可解（传播到不动点，UNKNOWN 归零）；搜索型谜题不适用
+  let noguessOk = true;
+  if (caps.noGuess === false) {
+    steps.noguess = { applicable: false, reason: caps.noGuessReason || '该类型无「无猜可解」概念' };
+  } else {
+    noguessOk = prop.solved && prop.unknown === 0 && !prop.contradiction;
+    steps.noguess = {
+      ok: noguessOk,
+      rounds: prop.rounds,
+      unknown: prop.unknown,
+      firstStepRatio: prop.firstStepRatio,
+    };
+    if (!noguessOk) {
+      return { ok: false, rejectedAt: 'noguess', steps, solutionHash: adapter.hashSolution(solution) };
+    }
   }
 
   // ③ 极小化（删线索后必须仍唯一且与答案一致，否则视为换了一关）
   let finalPuzzle = puzzle;
   let removed = 0;
-  if (minimize) {
+  if (caps.minimize === false) {
+    steps.minimize = { applicable: false, reason: caps.minimizeReason || '该类型没有可删的冗余线索' };
+  } else if (minimize) {
     const m = adapter.minimize(puzzle, solution);
     const after = adapter.propagate(m.puzzle);
     const stillOk = after.solved && !after.contradiction && adapter.fingerprint(after.solution) === target;
@@ -71,9 +87,9 @@ export function judge(adapter, { puzzle, solution, minimize = true, nodeCap = 50
     steps.minimize = { skipped: true };
   }
 
-  // ④ 难度归级
+  // ④ 难度归级（搜索型可自带分档口径）
   const metrics = adapter.metrics(finalPuzzle, solution);
-  const tier = tierFor(metrics);
+  const tier = metrics.tier ?? tierFor(metrics);
   steps.difficulty = { tier, metrics, score: difficultyScore(metrics) };
 
   return {

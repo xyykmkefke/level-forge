@@ -8,9 +8,10 @@ import { checkPack } from '../src/core/gate.mjs';
 import { tierFor } from '../src/core/difficulty.mjs';
 import { adapter as nonogram } from '../src/types/nonogram.mjs';
 import { adapter as sudoku } from '../src/types/sudoku.mjs';
+import { adapter as sokoban } from '../src/types/sokoban.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ADAPTERS = { nonogram, sudoku };
+const ADAPTERS = { nonogram, sudoku, sokoban };
 
 function packNumber(packId) {
   return String(packId).split('-').pop();
@@ -65,8 +66,9 @@ function cmdVerify(argv) {
     const m = pack.manifest.levels.find((x) => x.level_id === lv.level_id);
     if (m) {
       const metrics = adapter.metrics(puzzle, res.solution);
-      if (tierFor(metrics) !== m.difficulty_tier) {
-        problems.push({ level_id: lv.level_id, issue: `难度档复算漂移：${m.difficulty_tier} → ${tierFor(metrics)}` });
+      const tier = metrics.tier ?? tierFor(metrics);
+      if (tier !== m.difficulty_tier) {
+        problems.push({ level_id: lv.level_id, issue: `难度档复算漂移：${m.difficulty_tier} → ${tier}` });
       }
       if (metrics.rounds !== m.metrics.rounds) {
         problems.push({ level_id: lv.level_id, issue: `传播轮数漂移：${m.metrics.rounds} → ${metrics.rounds}` });
