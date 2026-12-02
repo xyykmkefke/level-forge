@@ -1,0 +1,1844 @@
+{
+  "pack_id": "nonogram-pack-03",
+  "type": "nonogram",
+  "level_count": 87,
+  "ruleset_hash": "sha256:5c4f93d6b038bda335cbecb8e42d20577f9b03b48d348112541c1b2cc69c9c6d",
+  "solver_version": "nonogram-solver/0.1.0",
+  "generator_version": "level-forge/0.1.0",
+  "created_at": "2026-12-02T10:07:07.475Z",
+  "difficulty_curve": {
+    "tiers": {
+      "D1": 82,
+      "D2": 5
+    }
+  },
+  "levels": [
+    {
+      "index": 0,
+      "level_id": "nonogram-p03-001",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:01c73bfdfc046b79edeb88b66d5c17b0592cc5b3524efe88ad539e323e693e25",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 1,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 1,
+        "unknownAtFixpoint": 0,
+        "clueCount": 48,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 1,
+      "level_id": "nonogram-p03-002",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:022a8a6e0f78dc91fc63198d83db26cb0c94afd607800c9ba7b448f61cf5e516",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 1,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 1,
+        "unknownAtFixpoint": 0,
+        "clueCount": 24,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 2,
+      "level_id": "nonogram-p03-003",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:0a3b5fdbc3790e0125a85c6a53e16a5ca78c28174cc8bee7be925cbb18812508",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 1,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 1,
+        "unknownAtFixpoint": 0,
+        "clueCount": 42,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 3,
+      "level_id": "nonogram-p03-004",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:0e8da8c65d4078ceb9b5c856338f1233fe461828f4272ae0a74712b38b01cd39",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 1,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 1,
+        "unknownAtFixpoint": 0,
+        "clueCount": 36,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 4,
+      "level_id": "nonogram-p03-005",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:21e8cb6e1f44fde5bdab2add45e5bb47557c1b726c277dde1de8e6ff9039819d",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 1,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 1,
+        "unknownAtFixpoint": 0,
+        "clueCount": 36,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 5,
+      "level_id": "nonogram-p03-006",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:2c956d20371461153df12e952b9e06b14ac29adf8385a605e09a1f64014552df",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 1,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 1,
+        "unknownAtFixpoint": 0,
+        "clueCount": 30,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 6,
+      "level_id": "nonogram-p03-007",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:350455fedbe7169822233b71501b7c7e1a5ba9155eb35d66483c4befd310d0cd",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 1,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 1,
+        "unknownAtFixpoint": 0,
+        "clueCount": 18,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 7,
+      "level_id": "nonogram-p03-008",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:5e7556e67386272b048c53c6c54361825df60840ec736d8d098a15f88da6c2b2",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 1,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 1,
+        "unknownAtFixpoint": 0,
+        "clueCount": 36,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 8,
+      "level_id": "nonogram-p03-009",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:6beb60625d2437138bcf379742979198e68f7b9e41d6dc41e98dc56a538c170d",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 1,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 1,
+        "unknownAtFixpoint": 0,
+        "clueCount": 36,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 9,
+      "level_id": "nonogram-p03-010",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:6c23808e5ce56af6903faf963658ad27afc8ff938b435aeef834cb0cbe802ba4",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 1,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 1,
+        "unknownAtFixpoint": 0,
+        "clueCount": 27,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 10,
+      "level_id": "nonogram-p03-011",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:7e1225a31fc6a7a47c3034503cc522fd151ab45ad2c2fb269986cf7d548fc665",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 1,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 1,
+        "unknownAtFixpoint": 0,
+        "clueCount": 42,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 11,
+      "level_id": "nonogram-p03-012",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:802c463b4b9490b7594074c84beb855ceb92486850091c5c0f65fa99e7152511",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 1,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 1,
+        "unknownAtFixpoint": 0,
+        "clueCount": 42,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 12,
+      "level_id": "nonogram-p03-013",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:864c494a4340b081448f574aaa03df1910e1c7710c1f4a8bc22125ae9b1b1839",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 1,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 1,
+        "unknownAtFixpoint": 0,
+        "clueCount": 27,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 13,
+      "level_id": "nonogram-p03-014",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:9054a7beebe853bef6dc577c8104fef77703b5e6fc9de585351681bfb6e1720d",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 1,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 1,
+        "unknownAtFixpoint": 0,
+        "clueCount": 36,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 14,
+      "level_id": "nonogram-p03-015",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:96de0e3659300c4d25e0386f599f25023497910feda64f43e3e51b6a2caefb7c",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 1,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 1,
+        "unknownAtFixpoint": 0,
+        "clueCount": 36,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 15,
+      "level_id": "nonogram-p03-016",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:9fb1402fc49b9fde28592f66e629ff766f37ee57d39f3a320c904d7c0697766f",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 1,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 1,
+        "unknownAtFixpoint": 0,
+        "clueCount": 36,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 16,
+      "level_id": "nonogram-p03-017",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:b45eb63349bcb48250a95e14495f4343e9322c3dd23f9c1be9e8b654f1698800",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 1,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 1,
+        "unknownAtFixpoint": 0,
+        "clueCount": 27,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 17,
+      "level_id": "nonogram-p03-018",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:c53ed62307c53b61bfbfba4394c9d1168a6f227cb2ac526ddb1bb77a9f1affc5",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 1,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 1,
+        "unknownAtFixpoint": 0,
+        "clueCount": 30,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 18,
+      "level_id": "nonogram-p03-019",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:c8ff8abb9da3362137ab481b655ded20eed3ff5e9542327b07d20c753eb93f83",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 1,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 1,
+        "unknownAtFixpoint": 0,
+        "clueCount": 28,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 19,
+      "level_id": "nonogram-p03-020",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:cb50f7d2dda74d2861f384721df3d8496fbc0ecdd9c4480b08462da22f2b8123",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 1,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 1,
+        "unknownAtFixpoint": 0,
+        "clueCount": 15,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 20,
+      "level_id": "nonogram-p03-021",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:d413744d39775e85052920b4f1a4f01f1096f00c1832d745dfe6949bdf6d8561",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 1,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 1,
+        "unknownAtFixpoint": 0,
+        "clueCount": 39,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 21,
+      "level_id": "nonogram-p03-022",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:dcff63e6f527ee124701928f028d8c628dbba2edc28fff9da24a919ed536da22",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 1,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 1,
+        "unknownAtFixpoint": 0,
+        "clueCount": 48,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 22,
+      "level_id": "nonogram-p03-023",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:f79b020b959e4a8c8e566b4e033086f1a2f04a9408e0458397af0ba53e95a13c",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 1,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 1,
+        "unknownAtFixpoint": 0,
+        "clueCount": 24,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 23,
+      "level_id": "nonogram-p03-024",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:191312db88acd637ebafe8b8f0f837db98349b6db8a309cbf26658586a71ebfd",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.92,
+        "unknownAtFixpoint": 0,
+        "clueCount": 51,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 24,
+      "level_id": "nonogram-p03-025",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:975938107940498c8b8ef0786f4a0b4033ffbe5ffd19e91e34c76e1a7c9e31a2",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.92,
+        "unknownAtFixpoint": 0,
+        "clueCount": 21,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 25,
+      "level_id": "nonogram-p03-026",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:ed9aa6d011bc3a3ed224d6f853064964edf5f18fda00a524c3bca8eab45f4b77",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.92,
+        "unknownAtFixpoint": 0,
+        "clueCount": 42,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 26,
+      "level_id": "nonogram-p03-027",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:ffc0fc026cd13d35f75a254a9e6fab44170f972316aeb9989cc8289e10955cfc",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.92,
+        "unknownAtFixpoint": 0,
+        "clueCount": 33,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 27,
+      "level_id": "nonogram-p03-028",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:ac6566175af088a03cdd74b405068a3d3452dd216890c692c6cb77f4a0e74264",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.9067,
+        "unknownAtFixpoint": 0,
+        "clueCount": 27,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 28,
+      "level_id": "nonogram-p03-029",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:09f744330388c727acc88cdc3057b4f6d10540b47344bdb2867d38477dc5315c",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.88,
+        "unknownAtFixpoint": 0,
+        "clueCount": 33,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 29,
+      "level_id": "nonogram-p03-030",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:1ab85a37d7ae569b1c127898eb4b1e28446c4e04f82effaae89c9075cb209c83",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.88,
+        "unknownAtFixpoint": 0,
+        "clueCount": 30,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 30,
+      "level_id": "nonogram-p03-031",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:37904d83ab670e06b79c27060b05b4baec504be1539b7400009e7b9ce2ed47a7",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.88,
+        "unknownAtFixpoint": 0,
+        "clueCount": 30,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 31,
+      "level_id": "nonogram-p03-032",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:7cb8cb76d30c835b48c2f3b8d0d7849ab39b9008704c020626ba515de10494b3",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.88,
+        "unknownAtFixpoint": 0,
+        "clueCount": 18,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 32,
+      "level_id": "nonogram-p03-033",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:a728d9190a7d0d60551d666c844b18e1ce5adeebd1db50925f0060257c317a4f",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.88,
+        "unknownAtFixpoint": 0,
+        "clueCount": 30,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 33,
+      "level_id": "nonogram-p03-034",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:ac2eb71f2794994efb9644e25e695173f33462fe518f9d3258bc6f96a10dc8fb",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.88,
+        "unknownAtFixpoint": 0,
+        "clueCount": 42,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 34,
+      "level_id": "nonogram-p03-035",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:c1bd7e35af9c29264808845b39e68949354381711aa1f07330256fcc38f57968",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.88,
+        "unknownAtFixpoint": 0,
+        "clueCount": 27,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 35,
+      "level_id": "nonogram-p03-036",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:c551ba23558ca0ac1755741a7c6a4bc6431e90727a8fe13277d9e395dac93270",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.84,
+        "unknownAtFixpoint": 0,
+        "clueCount": 36,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 36,
+      "level_id": "nonogram-p03-037",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:c581fd28d512b91d5d3fdf7d68cdfd36084a01b2670ce72db0e3514cd1d189d6",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.84,
+        "unknownAtFixpoint": 0,
+        "clueCount": 33,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 37,
+      "level_id": "nonogram-p03-038",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:d668bbc45008bf76e1df2ad61cd2cf087a87f2fa8c2df4f8bc3fd90dc4894fee",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.8133,
+        "unknownAtFixpoint": 0,
+        "clueCount": 42,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 38,
+      "level_id": "nonogram-p03-039",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:5300e072ff2ff62461c7a1a2139dbfc2488191cc317b81408edec13ba88e2a7b",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.8,
+        "unknownAtFixpoint": 0,
+        "clueCount": 33,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 39,
+      "level_id": "nonogram-p03-040",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:7125cced5fa63b7f6b639ef726472ccc755c12bfc5463110d09ceae1fdc3aeec",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.8,
+        "unknownAtFixpoint": 0,
+        "clueCount": 24,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 40,
+      "level_id": "nonogram-p03-041",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:8b25aa1c1c75a4841ea0429edb1c3f3bbc70a8b10a6d3d07d04c38c62cb59626",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.8,
+        "unknownAtFixpoint": 0,
+        "clueCount": 39,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 41,
+      "level_id": "nonogram-p03-042",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:a3331d5896e5f16dffe0708306a787808cbb0d5fd5f257bd561c4a8746b85da7",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.8,
+        "unknownAtFixpoint": 0,
+        "clueCount": 24,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 42,
+      "level_id": "nonogram-p03-043",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:f566f6291fb1c7f1394519813f0c989e90b3f4b1baeaf7d7698f0cf3b460664e",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.8,
+        "unknownAtFixpoint": 0,
+        "clueCount": 27,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 43,
+      "level_id": "nonogram-p03-044",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:14c36da43509a8b73c08c8bd68a91c90792ce38ca5e32777af688dcf1fa79ccc",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.7822,
+        "unknownAtFixpoint": 0,
+        "clueCount": 36,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 44,
+      "level_id": "nonogram-p03-045",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:77c1ca471fc12632346f274a114d2cbcb92b9cb31693743cb6e93cdf25ebced7",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.7733,
+        "unknownAtFixpoint": 0,
+        "clueCount": 48,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 45,
+      "level_id": "nonogram-p03-046",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:096419079c842cea78581214cdb491c2d10ac0c2126eb12927cd5bcd24e7173c",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.76,
+        "unknownAtFixpoint": 0,
+        "clueCount": 30,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 46,
+      "level_id": "nonogram-p03-047",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:1cc528a14e5c7422e5f85f03732181c3a2557041401b654c97d5f0eade4a0c29",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.76,
+        "unknownAtFixpoint": 0,
+        "clueCount": 39,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 47,
+      "level_id": "nonogram-p03-048",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:20ecbff62032608c984233bf272d80f0d9b488ed33975e9c37f7030f38375c06",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.76,
+        "unknownAtFixpoint": 0,
+        "clueCount": 30,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 48,
+      "level_id": "nonogram-p03-049",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:2f572dfc0532ec90b79dde25819a35c55c00d8c6cd6daaeca0185fe906532b44",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.76,
+        "unknownAtFixpoint": 0,
+        "clueCount": 30,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 49,
+      "level_id": "nonogram-p03-050",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:3ffc5c3976b67cfa5634e2428c7482458514a64d0298e5f6475c3d31dafd0e9f",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.76,
+        "unknownAtFixpoint": 0,
+        "clueCount": 30,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 50,
+      "level_id": "nonogram-p03-051",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:5e35a169b13199e28ab05c76113b1277a8403af66a3c8e3c1212ccd167d09fe9",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.76,
+        "unknownAtFixpoint": 0,
+        "clueCount": 27,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 51,
+      "level_id": "nonogram-p03-052",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:7071e3c450decca9c8655f2be49238ddac6370218afd9cf79821fd99618651f4",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.76,
+        "unknownAtFixpoint": 0,
+        "clueCount": 33,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 52,
+      "level_id": "nonogram-p03-053",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:e301ccf59d816e91783c961ea82eb737ed49b9cb4d0cd9a87160250896f1501f",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.76,
+        "unknownAtFixpoint": 0,
+        "clueCount": 21,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 53,
+      "level_id": "nonogram-p03-054",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:3ffa6be996ee156d8a55b93cbff51d9aa6edb0c7409bf65ae42dd9a7a32d8a0d",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.7467,
+        "unknownAtFixpoint": 0,
+        "clueCount": 36,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 54,
+      "level_id": "nonogram-p03-055",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:b6ded3480af25e3b6e4461057bd94035140a3c18902f5da058528e1eb77a886a",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.7378,
+        "unknownAtFixpoint": 0,
+        "clueCount": 36,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 55,
+      "level_id": "nonogram-p03-056",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:b5fb7898adca7a90a49878a7e17e64c55b53ec6206b93dce4d3c18b9078e34f9",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.7333,
+        "unknownAtFixpoint": 0,
+        "clueCount": 51,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 56,
+      "level_id": "nonogram-p03-057",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:d1c5b387e0aa0c1f8bb571445b6d8b711b1cfdc06c64b914383e9bbd5b1e2a77",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.7244,
+        "unknownAtFixpoint": 0,
+        "clueCount": 27,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 57,
+      "level_id": "nonogram-p03-058",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:1166f3e865dc2c3be10b31a867ce32c2097529a40a0907606398814775c4d14c",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.7067,
+        "unknownAtFixpoint": 0,
+        "clueCount": 42,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 58,
+      "level_id": "nonogram-p03-059",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:6b77ccd1005f1e3455a617a6ece59482e19c433c066cde78c66aee780404d7c0",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.7067,
+        "unknownAtFixpoint": 0,
+        "clueCount": 48,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 59,
+      "level_id": "nonogram-p03-060",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:c2e78f95fae247ce4a3fdd52ed0c90cd8fafec9d34453a6db2d66f442d6d1969",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.6711,
+        "unknownAtFixpoint": 0,
+        "clueCount": 39,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 60,
+      "level_id": "nonogram-p03-061",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:f394099d45fada3b04254f191fd7ec2a9d14879aa79e454edce881065a1412af",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.6711,
+        "unknownAtFixpoint": 0,
+        "clueCount": 39,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 61,
+      "level_id": "nonogram-p03-062",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:0636a97575d9c27435e21f26d40f2ccd0031206a3e0be0962cc5125f4619c71c",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.6489,
+        "unknownAtFixpoint": 0,
+        "clueCount": 36,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 62,
+      "level_id": "nonogram-p03-063",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:96b9672b41809b2e63e9fb98e0e118322f964f1e754b47042e8acc6aa80ba821",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.64,
+        "unknownAtFixpoint": 0,
+        "clueCount": 24,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 63,
+      "level_id": "nonogram-p03-064",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:8744e9c4209ae0453ac04c832689f9e2614e2d3540eb5fec1195c5c43e450e90",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.6133,
+        "unknownAtFixpoint": 0,
+        "clueCount": 39,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 64,
+      "level_id": "nonogram-p03-065",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:0ca709c58ffeb79a2790b223111ede311c5e0957099d168b066ade18e80fadcb",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 3,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.76,
+        "unknownAtFixpoint": 0,
+        "clueCount": 21,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 65,
+      "level_id": "nonogram-p03-066",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:37ae08f4c0446cdb0f3b74223667d292563e68313b91c1e2ab78f7c0bb56256f",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 3,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.76,
+        "unknownAtFixpoint": 0,
+        "clueCount": 30,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 66,
+      "level_id": "nonogram-p03-067",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:54f2b2dc01467675832f00b706e238210464e535757ad428bb3e179145935cf7",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 3,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.6667,
+        "unknownAtFixpoint": 0,
+        "clueCount": 42,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 67,
+      "level_id": "nonogram-p03-068",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:d5df40ce4cc2b29b4c348b9e4287f5ce04703e8fe9de81da5b8746b98337b04b",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 3,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.64,
+        "unknownAtFixpoint": 0,
+        "clueCount": 30,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 68,
+      "level_id": "nonogram-p03-069",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:c947b025f6c352322594f4a65fbc439488c034ed986df27cb9a6a717d02be6fe",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 3,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.6133,
+        "unknownAtFixpoint": 0,
+        "clueCount": 42,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 69,
+      "level_id": "nonogram-p03-070",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:e329b881c441ee9cb436ed3a9e447aa75e248e4b71a07b1f4fc66e085ee19a07",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 3,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.6133,
+        "unknownAtFixpoint": 0,
+        "clueCount": 48,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 70,
+      "level_id": "nonogram-p03-071",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:a0ffa36e741a9a7780f22e50f1e8e35067a8f4017a1494e77dddc2191535c0ef",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 3,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.6,
+        "unknownAtFixpoint": 0,
+        "clueCount": 36,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 71,
+      "level_id": "nonogram-p03-072",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:affa0f6f7ccd9251ba347dad14c60f63c54a6653b0f87411598bf1c651954338",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 3,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.6,
+        "unknownAtFixpoint": 0,
+        "clueCount": 33,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 72,
+      "level_id": "nonogram-p03-073",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:0808227c6de61ea66488f719302d2a242065e56a4cda6c7413540e04149b12ef",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 3,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.5733,
+        "unknownAtFixpoint": 0,
+        "clueCount": 39,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 73,
+      "level_id": "nonogram-p03-074",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:09d9b28e0c1d26fffb8a43a110ea845addd9ed7510d13145296b1e50910be461",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 3,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.5644,
+        "unknownAtFixpoint": 0,
+        "clueCount": 27,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 74,
+      "level_id": "nonogram-p03-075",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:2cc032e5fbc7499c608b7bc7d68c3538b0537abde319e451c7304ab45791c5f5",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 3,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.56,
+        "unknownAtFixpoint": 0,
+        "clueCount": 39,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 75,
+      "level_id": "nonogram-p03-076",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:ca16004c560d367d2c04f212899b3be9e0d4f21cfd13cc9dfb6f67cc1c5d871e",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 3,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.52,
+        "unknownAtFixpoint": 0,
+        "clueCount": 30,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 76,
+      "level_id": "nonogram-p03-077",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:cd5ca9591d92576b27da032fcbf8cfd037edcbf23db5ab9e3ece31032ba98999",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 3,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.52,
+        "unknownAtFixpoint": 0,
+        "clueCount": 30,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 77,
+      "level_id": "nonogram-p03-078",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:434bd1783d27418244c4e24c704f9fad2f1622c8d5ea64aff304f7b48c772955",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 3,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.4533,
+        "unknownAtFixpoint": 0,
+        "clueCount": 36,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 78,
+      "level_id": "nonogram-p03-079",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:6ffb987b73c42396db3fb74c7947cca334490b057a6fa3703264f6c05d9ce754",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 3,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.44,
+        "unknownAtFixpoint": 0,
+        "clueCount": 48,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 79,
+      "level_id": "nonogram-p03-080",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:91de902f8603d08f91f8e47c0ddf16c8c63907a5226c899815366aacde93ee59",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 3,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.4133,
+        "unknownAtFixpoint": 0,
+        "clueCount": 42,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 80,
+      "level_id": "nonogram-p03-081",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:51386946797ec751d384b13a84dd963dc315d160315e600c2a6c767150f35fbc",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 3,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.36,
+        "unknownAtFixpoint": 0,
+        "clueCount": 33,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 81,
+      "level_id": "nonogram-p03-082",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:7a76a560d2a7f81586c1ddc6e929d1670953590295eabeec3f7e8d4c91b5428e",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 3,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.3467,
+        "unknownAtFixpoint": 0,
+        "clueCount": 42,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 82,
+      "level_id": "nonogram-p03-083",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:8fbfd68386e2faad2f307bb5cba2972db0ee9fdc0f878c76673edd8cdfc6e4b9",
+      "difficulty_tier": "D2",
+      "metrics": {
+        "rounds": 4,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.5067,
+        "unknownAtFixpoint": 0,
+        "clueCount": 36,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 83,
+      "level_id": "nonogram-p03-084",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:43e253dc9f2fb2ed960772b7076e20f15fe6e2646ee248e72ea0195a288eb119",
+      "difficulty_tier": "D2",
+      "metrics": {
+        "rounds": 4,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.44,
+        "unknownAtFixpoint": 0,
+        "clueCount": 45,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 84,
+      "level_id": "nonogram-p03-085",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:4baf8485895ac8298cdff1b1524b83eca058db0e861e1eccc67a936ce6faea10",
+      "difficulty_tier": "D2",
+      "metrics": {
+        "rounds": 4,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.44,
+        "unknownAtFixpoint": 0,
+        "clueCount": 30,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 85,
+      "level_id": "nonogram-p03-086",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:c5540c8327fc6edc6bca9447aa34e1a39d8a320295867d39a8a1d2cd82b51b2f",
+      "difficulty_tier": "D2",
+      "metrics": {
+        "rounds": 4,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.4267,
+        "unknownAtFixpoint": 0,
+        "clueCount": 39,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    },
+    {
+      "index": 86,
+      "level_id": "nonogram-p03-087",
+      "size": {
+        "rows": 15,
+        "cols": 15
+      },
+      "solution_hash": "sha256:99dd02638b76480d956c2d17b6fad48e0438cee2af22fe7ac6ff65b38511931c",
+      "difficulty_tier": "D2",
+      "metrics": {
+        "rounds": 5,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.4,
+        "unknownAtFixpoint": 0,
+        "clueCount": 36,
+        "solvedByPropagation": true,
+        "matchesTarget": true
+      },
+      "retired": false
+    }
+  ]
+}

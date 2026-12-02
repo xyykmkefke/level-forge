@@ -44,6 +44,7 @@ const bundle = {
     ...lv,
     metrics: (manifest.levels.find((m) => m.level_id === lv.level_id) || {}).metrics || null,
   })),
+  retired: manifest.retired || [],
   ...(answers ? { answers } : {}),
 };
 

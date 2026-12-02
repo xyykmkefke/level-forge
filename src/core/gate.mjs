@@ -62,6 +62,8 @@ export function checkPack({
     }
     const other = globalIndex[lv.solution_hash];
     if (other && other.pack_id && other.pack_id !== manifest.pack_id) {
+      // 同一个 level_id 带同一解跨版本延续是合法的「携带」；只有换了 id 复用旧解才算跨包重复
+      if (other.level_id === lv.level_id) continue;
       add('cross-pack-duplicate', SEVERITY.BLOCK, `跨包重复解：${lv.level_id} 已在 ${other.pack_id}/${other.level_id}`, {
         level_id: lv.level_id,
         other: other,

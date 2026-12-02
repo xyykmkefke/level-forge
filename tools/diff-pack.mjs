@@ -23,11 +23,17 @@ function keyed(bundle) {
 function diff(oldB, newB) {
   const a = keyed(oldB);
   const b = keyed(newB);
+  const retiredIds = new Set((newB.retired || []).map((r) => r.level_id));
   const added = [];
   const removed = [];
+  const retired = [];
   const changed = [];
   for (const id of b.keys()) if (!a.has(id)) added.push(id);
-  for (const id of a.keys()) if (!b.has(id)) removed.push(id);
+  for (const id of a.keys()) {
+    if (b.has(id)) continue;
+    if (retiredIds.has(id)) retired.push(id);
+    else removed.push(id);
+  }
   for (const [id, lv] of b) {
     const prev = a.get(id);
     if (!prev) continue;
@@ -44,7 +50,7 @@ function diff(oldB, newB) {
     if (c.fields.solution_hash) violations.push(`${c.level_id}: 同一 level_id 的解哈希变了（不允许原地换题）`);
   }
   for (const id of removed) violations.push(`${id}: 关卡从包里消失（应先标 retired 再移出）`);
-  return { pack: { from: oldB.pack_id, to: newB.pack_id }, count: { from: oldB.levels.length, to: newB.levels.length }, added, removed, changed, gate, violations };
+  return { pack: { from: oldB.pack_id, to: newB.pack_id }, count: { from: oldB.levels.length, to: newB.levels.length }, added, retired, removed, changed, gate, violations };
 }
 
 const args = process.argv.slice(2);
@@ -72,6 +78,7 @@ if (args.includes('--json')) {
   console.log(`diff ${d.pack.from} → ${d.pack.to}`);
   console.log(`  关卡数：${d.count.from} → ${d.count.to}`);
   console.log(`  新增 ${d.added.length}：${d.added.join(', ') || '—'}`);
+  console.log(`  退役 ${d.retired.length}：${d.retired.join(', ') || '—'}`);
   console.log(`  移除 ${d.removed.length}：${d.removed.join(', ') || '—'}`);
   console.log(`  变更 ${d.changed.length}：`);
   for (const c of d.changed) console.log(`    ${c.level_id} ${Object.keys(c.fields).join(' / ')}`);

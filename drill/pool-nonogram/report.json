@@ -1,0 +1,519 @@
+{
+  "pack_id": "nonogram-pack-03",
+  "type": "nonogram",
+  "thresholds": {
+    "maxTierDrop": 2,
+    "similarityWarn": 0.8,
+    "maxLevelsPerShard": 100,
+    "maxShardBytes": 524288
+  },
+  "summary": {
+    "block": 39,
+    "warn": 0,
+    "info": 5,
+    "passed": false
+  },
+  "checks": [
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-001 已在 nonogram-pack-01/nonogram-p01-001",
+      "details": {
+        "level_id": "nonogram-p03-001",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-001"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-002 已在 nonogram-pack-01/nonogram-p01-002",
+      "details": {
+        "level_id": "nonogram-p03-002",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-002"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-004 已在 nonogram-pack-02/nonogram-p02-001",
+      "details": {
+        "level_id": "nonogram-p03-004",
+        "other": {
+          "pack_id": "nonogram-pack-02",
+          "level_id": "nonogram-p02-001"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-007 已在 nonogram-pack-01/nonogram-p01-009",
+      "details": {
+        "level_id": "nonogram-p03-007",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-009"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-010 已在 nonogram-pack-01/nonogram-p01-014",
+      "details": {
+        "level_id": "nonogram-p03-010",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-014"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-011 已在 nonogram-pack-02/nonogram-p02-002",
+      "details": {
+        "level_id": "nonogram-p03-011",
+        "other": {
+          "pack_id": "nonogram-pack-02",
+          "level_id": "nonogram-p02-002"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-014 已在 nonogram-pack-01/nonogram-p01-021",
+      "details": {
+        "level_id": "nonogram-p03-014",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-021"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-016 已在 nonogram-pack-01/nonogram-p01-024",
+      "details": {
+        "level_id": "nonogram-p03-016",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-024"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-021 已在 nonogram-pack-01/nonogram-p01-030",
+      "details": {
+        "level_id": "nonogram-p03-021",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-030"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-022 已在 nonogram-pack-01/nonogram-p01-031",
+      "details": {
+        "level_id": "nonogram-p03-022",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-031"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-023 已在 nonogram-pack-01/nonogram-p01-035",
+      "details": {
+        "level_id": "nonogram-p03-023",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-035"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-026 已在 nonogram-pack-01/nonogram-p01-037",
+      "details": {
+        "level_id": "nonogram-p03-026",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-037"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-028 已在 nonogram-pack-01/nonogram-p01-038",
+      "details": {
+        "level_id": "nonogram-p03-028",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-038"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-029 已在 nonogram-pack-01/nonogram-p01-040",
+      "details": {
+        "level_id": "nonogram-p03-029",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-040"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-030 已在 nonogram-pack-01/nonogram-p01-041",
+      "details": {
+        "level_id": "nonogram-p03-030",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-041"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-032 已在 nonogram-pack-01/nonogram-p01-042",
+      "details": {
+        "level_id": "nonogram-p03-032",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-042"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-033 已在 nonogram-pack-01/nonogram-p01-043",
+      "details": {
+        "level_id": "nonogram-p03-033",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-043"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-034 已在 nonogram-pack-01/nonogram-p01-044",
+      "details": {
+        "level_id": "nonogram-p03-034",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-044"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-042 已在 nonogram-pack-01/nonogram-p01-055",
+      "details": {
+        "level_id": "nonogram-p03-042",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-055"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-046 已在 nonogram-pack-01/nonogram-p01-056",
+      "details": {
+        "level_id": "nonogram-p03-046",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-056"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-049 已在 nonogram-pack-01/nonogram-p01-058",
+      "details": {
+        "level_id": "nonogram-p03-049",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-058"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-050 已在 nonogram-pack-01/nonogram-p01-059",
+      "details": {
+        "level_id": "nonogram-p03-050",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-059"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-053 已在 nonogram-pack-01/nonogram-p01-067",
+      "details": {
+        "level_id": "nonogram-p03-053",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-067"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-054 已在 nonogram-pack-02/nonogram-p02-003",
+      "details": {
+        "level_id": "nonogram-p03-054",
+        "other": {
+          "pack_id": "nonogram-pack-02",
+          "level_id": "nonogram-p02-003"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-060 已在 nonogram-pack-01/nonogram-p01-069",
+      "details": {
+        "level_id": "nonogram-p03-060",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-069"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-061 已在 nonogram-pack-01/nonogram-p01-070",
+      "details": {
+        "level_id": "nonogram-p03-061",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-070"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-062 已在 nonogram-pack-01/nonogram-p01-071",
+      "details": {
+        "level_id": "nonogram-p03-062",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-071"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-063 已在 nonogram-pack-02/nonogram-p02-004",
+      "details": {
+        "level_id": "nonogram-p03-063",
+        "other": {
+          "pack_id": "nonogram-pack-02",
+          "level_id": "nonogram-p02-004"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-064 已在 nonogram-pack-01/nonogram-p01-073",
+      "details": {
+        "level_id": "nonogram-p03-064",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-073"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-065 已在 nonogram-pack-01/nonogram-p01-076",
+      "details": {
+        "level_id": "nonogram-p03-065",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-076"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-067 已在 nonogram-pack-01/nonogram-p01-081",
+      "details": {
+        "level_id": "nonogram-p03-067",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-081"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-068 已在 nonogram-pack-02/nonogram-p02-005",
+      "details": {
+        "level_id": "nonogram-p03-068",
+        "other": {
+          "pack_id": "nonogram-pack-02",
+          "level_id": "nonogram-p02-005"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-072 已在 nonogram-pack-01/nonogram-p01-084",
+      "details": {
+        "level_id": "nonogram-p03-072",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-084"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-076 已在 nonogram-pack-01/nonogram-p01-087",
+      "details": {
+        "level_id": "nonogram-p03-076",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-087"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-080 已在 nonogram-pack-01/nonogram-p01-091",
+      "details": {
+        "level_id": "nonogram-p03-080",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-091"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-082 已在 nonogram-pack-01/nonogram-p01-092",
+      "details": {
+        "level_id": "nonogram-p03-082",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-092"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-085 已在 nonogram-pack-01/nonogram-p01-097",
+      "details": {
+        "level_id": "nonogram-p03-085",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-097"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-086 已在 nonogram-pack-01/nonogram-p01-098",
+      "details": {
+        "level_id": "nonogram-p03-086",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-098"
+        }
+      }
+    },
+    {
+      "id": "cross-pack-duplicate",
+      "severity": "block",
+      "message": "跨包重复解：nonogram-p03-087 已在 nonogram-pack-01/nonogram-p01-099",
+      "details": {
+        "level_id": "nonogram-p03-087",
+        "other": {
+          "pack_id": "nonogram-pack-01",
+          "level_id": "nonogram-p01-099"
+        }
+      }
+    },
+    {
+      "id": "duplicate-solution",
+      "severity": "info",
+      "message": "包内无重复解（87 关）",
+      "details": {}
+    },
+    {
+      "id": "difficulty-cliff",
+      "severity": "info",
+      "message": "难度曲线无断崖（相邻差分 ≤ 2 档）",
+      "details": {}
+    },
+    {
+      "id": "theme-repeat",
+      "severity": "info",
+      "message": "图案无高相似对（阈值 0.8）",
+      "details": {}
+    },
+    {
+      "id": "answer-leak",
+      "severity": "info",
+      "message": "题面数据不含答案指纹，也不含 solution/answers 字段",
+      "details": {}
+    },
+    {
+      "id": "shard-capacity",
+      "severity": "info",
+      "message": "容量合规：87 关 / 37124B",
+      "details": {
+        "level_count": 87,
+        "bytes": 37124
+      }
+    }
+  ]
+}
