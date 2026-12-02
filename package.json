@@ -14,6 +14,7 @@
     "export:sokoban": "node tools/export-pack.mjs levels/sokoban/pack-01",
     "diff": "node tools/diff-pack.mjs",
     "pwa:nonogram": "node tools/build-pwa.mjs",
+    "pwa:multi": "node tools/build-pwa.mjs --multi",
     "pwa:sokoban": "node tools/build-sokoban-pwa.mjs"
   },
   "engines": {

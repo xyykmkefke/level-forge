@@ -30,6 +30,7 @@ node tools/experiment-refute.mjs                                     # 数织有
 node tools/sample-families.mjs                                       # 22 图案族产出率采样
 node tools/sweep-family-sizes.mjs                                    # 22 族 × 10/12/15 尺寸可解率扫描
 node tools/build-pwa.mjs                                             # 生成单文件数织 PWA（app/nonogram.html）
+node tools/build-pwa.mjs --multi                                     # 生成多解样板（app/nonogram-multi.html，按线索校验）
 node tools/build-sokoban-pwa.mjs                                     # 生成单文件推箱子 PWA（app/sokoban.html）
 node tools/export-pack.mjs levels/nonogram/pack-01                   # 导出资产包（dist/<pack_id>/bundle.json + SHA256SUMS）
 node tools/export-pack.mjs levels/nonogram/pack-02                   # 第二个版本包（100 活跃关 + 30 退役）
@@ -51,8 +52,9 @@ levels/<type>/pack-XX/report.json     门禁报告（block / warn / info）
 answers/<type>/pack-XX.json           答案，仅本地校验用，不进发布包
 index/solution-hashes.json            跨包解哈希索引（查重用）
 app/nonogram.html                     数织单文件 PWA（20 关，内联题面与答案，私有 dogfood）
+app/nonogram-multi.html               多解数织样板（14 关，按行/列线索判定，无答案内联）
 app/sokoban.html                      推箱子单文件 PWA（24 关，内联题面与最优推法，含演示播放）
-docs/screenshots/                     PWA 真实截图验收证据（数织 3 张 + 推箱子 3 张）
+docs/screenshots/                     PWA 真实截图验收证据（数织 + 多解 + 推箱子）
 dist/<pack_id>/                       资产包：bundle.json（题面 + metrics，不含答案）+ SHA256SUMS + README.txt
 ```
 

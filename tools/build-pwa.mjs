@@ -1,21 +1,28 @@
-// 生成单文件数织 PWA：内联 20 关题面与答案（私有 dogfood，不进发布包）。
+// 生成单文件数织 PWA：内联题面与答案（私有 dogfood，不进发布包）。
+// --multi 生成 B 口径多解版：不带答案，按线索校验通关。
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const MULTI = process.argv.includes('--multi');
+const TYPE_DIR = MULTI ? 'nonogram-multi' : 'nonogram';
 
-function samplePack(packDir, answerPath) {
+function samplePack(packDir, answerPath, multi = false) {
   const puzzles = JSON.parse(fs.readFileSync(packDir, 'utf8'));
-  const answers = JSON.parse(fs.readFileSync(answerPath, 'utf8'));
+  const answers = multi ? null : JSON.parse(fs.readFileSync(answerPath, 'utf8'));
   const picked = [];
   const byTier = { D1: [], D2: [], D3: [], D4: [], D5: [] };
   for (const lv of puzzles.levels) {
-    const ans = answers[lv.level_id];
-    if (!ans) continue;
-    (byTier[lv.difficulty_tier] || byTier.D1).push({ ...lv, answer: ans.cells });
+    const ans = multi ? null : answers[lv.level_id];
+    if (!multi && !ans) continue;
+    (byTier[lv.difficulty_tier] || byTier.D1).push({ ...lv, answer: ans ? ans.cells : null, solution_count: lv.solution_count ?? null });
+  }
+  if (multi) {
+    picked.push(...byTier.D1, ...(byTier.D2 || []));
   }
   // 样板要能看出难度差别：D1 取 10 关、D2 取 10 关，按关卡序号排
+  if (!multi) {
   for (const tier of ['D1', 'D2']) {
     const bucket = byTier[tier] || [];
     const step = Math.max(1, Math.floor(bucket.length / 10));
@@ -23,14 +30,15 @@ function samplePack(packDir, answerPath) {
       picked.push(bucket[i]);
     }
   }
+  }
   picked.sort((a, b) => a.index - b.index);
   // D2 只有 8 关，凑不满 20 时用 D1 补齐，保证样板有 20 关可点
-  if (picked.length < 20) {
+  if (!multi && picked.length < 20) {
     for (const lv of puzzles.levels) {
       if (picked.length >= 20) break;
       if (picked.some((p) => p.level_id === lv.level_id)) continue;
       const ans = answers[lv.level_id];
-      if (ans) picked.push({ ...lv, answer: ans.cells });
+      if (ans) picked.push({ ...lv, answer: ans.cells, solution_count: lv.solution_count ?? null });
     }
     picked.sort((a, b) => a.index - b.index);
   }
@@ -54,16 +62,17 @@ function samplePack(packDir, answerPath) {
 }
 
 const packs = [];
-for (const name of fs.readdirSync(path.join(ROOT, 'levels', 'nonogram'))) {
+for (const name of fs.readdirSync(path.join(ROOT, 'levels', TYPE_DIR))) {
   if (!/^pack-\d+$/.test(name)) continue;
-  const packDir = path.join(ROOT, 'levels', 'nonogram', name, 'puzzles.json');
-  const answerPath = path.join(ROOT, 'answers', 'nonogram', name + '.json');
-  if (!fs.existsSync(packDir) || !fs.existsSync(answerPath)) continue;
-  packs.push(samplePack(packDir, answerPath));
+  const packDir = path.join(ROOT, 'levels', TYPE_DIR, name, 'puzzles.json');
+  const answerPath = path.join(ROOT, 'answers', TYPE_DIR, name + '.json');
+  if (!fs.existsSync(packDir)) continue;
+  if (!MULTI && !fs.existsSync(answerPath)) continue;
+  packs.push(samplePack(packDir, answerPath, MULTI));
 }
 if (!packs.length) throw new Error('没有可用的数织关卡包');
 
-const data = { packs };
+const data = { packs, multi: MULTI };
 
 const html = `<!doctype html>
 <html lang="zh-CN">
@@ -72,7 +81,7 @@ const html = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#12141a" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<title>数织 · level-forge 样板</title>
+<title>${MULTI ? '数织 · 多解样板' : '数织 · level-forge 样板'}</title>
 <style>
   :root {
     --bg: #12141a;
@@ -131,7 +140,7 @@ const html = `<!doctype html>
 <body>
 <div class="wrap">
   <header>
-    <h1>数织 · level-forge 样板</h1>
+    <h1>${MULTI ? '数织 · 多解样板（B 口径）' : '数织 · level-forge 样板'}</h1>
     <span class="sub" id="meta"></span>
   </header>
 
@@ -146,6 +155,7 @@ const html = `<!doctype html>
     <span class="chip" id="lvname">—</span>
     <span class="chip">难度 <b id="lvtier">—</b></span>
     <span class="chip" id="lvpattern">—</span>
+    <span class="chip" id="lvmulti" style="display:none">—</span>
     <button id="next" class="ghost">下一关 →</button>
   </div>
 
@@ -168,7 +178,8 @@ const html = `<!doctype html>
   <div class="toast" id="toast">左键填格，右键标空；也可用下方按钮切换模式。</div>
 
   <footer>
-    数据来自 <code>levels/nonogram/&lt;pack&gt;</code>（每包抽样 20 关，含答案，仅私有 dogfood）；求解器 <span id="solver"></span>。<br />
+    数据来自 <code>levels/${TYPE_DIR}/&lt;pack&gt;</code>（${MULTI ? '全量收录，多解按线索校验，仅私有 dogfood' : '每包抽样 20 关，含答案，仅私有 dogfood'}）；求解器 <span id="solver"></span>。<br />
+    ${MULTI ? '多解题：任意满足行/列线索的填法都算通关，界面上会显示该关解数。' : ''}
     单文件、零外部请求；安装到桌面需要托管在 http(s) 下（file:// 不能注册 Service Worker）。
   </footer>
 </div>
@@ -203,8 +214,13 @@ function loadLevel(i) {
   $('lvname').textContent = level.level_id;
   $('lvtier').textContent = level.difficulty_tier;
   $('lvpattern').textContent = level.pattern_label || level.pattern || '—';
+  if (DATA.multi) {
+    $('lvmulti').style.display = '';
+    $('lvmulti').textContent = '多解 · 解数 ' + (level.solution_count || '?');
+    $('toast').textContent = '多解题：填出任意满足行/列线索的盘面即通关，不要求和预设图案完全一致。';
+  }
   $('done').style.display = 'none';
-  $('toast').textContent = '左键填格，右键标空；也可用下方按钮切换模式。';
+  if (!DATA.multi) $('toast').textContent = '左键填格，右键标空；也可用下方按钮切换模式。';
   render();
   startTimer();
 }
@@ -304,8 +320,50 @@ $('board').addEventListener('pointerover', (e) => {
 });
 window.addEventListener('pointerup', () => { dragging = null; });
 
+function runsOf(values) {
+  const runs = [];
+  let n = 0;
+  for (const v of values) {
+    if (v === 1) n++;
+    else if (n) { runs.push(n); n = 0; }
+  }
+  if (n) runs.push(n);
+  return runs;
+}
+
+function checkMulti(level) {
+  const badRows = [];
+  const badCols = [];
+  for (let r = 0; r < level.rows; r++) {
+    const got = runsOf(S.cells.slice(r * level.cols, (r + 1) * level.cols));
+    const want = level.row_clues[r];
+    if (got.join(',') !== want.join(',')) badRows.push(r + 1);
+  }
+  for (let c = 0; c < level.cols; c++) {
+    const col = [];
+    for (let r = 0; r < level.rows; r++) col.push(S.cells[r * level.cols + c]);
+    const got = runsOf(col);
+    const want = level.col_clues[c];
+    if (got.join(',') !== want.join(',')) badCols.push(c + 1);
+  }
+  if (!badRows.length && !badCols.length) {
+    const secs = Math.floor((Date.now() - S.startedAt) / 1000);
+    $('toast').textContent = '';
+    $('done').style.display = 'block';
+    $('done').textContent = '通关 ' + level.level_id + '（多解 · 解数 ' + (level.solution_count || '?') + '），用时 '
+      + Math.floor(secs / 60) + ' 分 ' + (secs % 60) + ' 秒。填法满足全部线索。';
+    return;
+  }
+  $('done').style.display = 'none';
+  const parts = [];
+  if (badRows.length) parts.push('行 ' + badRows.slice(0, 6).join('、') + (badRows.length > 6 ? '…' : ''));
+  if (badCols.length) parts.push('列 ' + badCols.slice(0, 6).join('、') + (badCols.length > 6 ? '…' : ''));
+  $('toast').innerHTML = '<span style="color:var(--wrong)">线索不符</span>：' + parts.join('；') + '（共 ' + badRows.length + ' 行 / ' + badCols.length + ' 列）';
+}
+
 function check() {
   const level = lv();
+  if (DATA.multi) { checkMulti(level); return; }
   S.wrong = new Set();
   let wrong = 0;
   let over = 0;
@@ -384,5 +442,6 @@ loadLevel(0);
 `;
 
 fs.mkdirSync(path.join(ROOT, 'app'), { recursive: true });
-fs.writeFileSync(path.join(ROOT, 'app', 'nonogram.html'), html, 'utf8');
-console.log(JSON.stringify({ out: 'app/nonogram.html', packs: packs.map((p) => ({ pack: p.pack_id, levels: p.levels.length, gate: p.gate })), bytes: Buffer.byteLength(html) }));
+const outFile = MULTI ? 'nonogram-multi.html' : 'nonogram.html';
+fs.writeFileSync(path.join(ROOT, 'app', outFile), html, 'utf8');
+console.log(JSON.stringify({ out: 'app/' + outFile, multi: MULTI, packs: packs.map((p) => ({ pack: p.pack_id, levels: p.levels.length, gate: p.gate })), bytes: Buffer.byteLength(html) }));
