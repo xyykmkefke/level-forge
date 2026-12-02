@@ -90,53 +90,65 @@ const TYPE_MAP = {
       const candidates = [];
       const prints = [];
       const hashes = new Set();
-      const stats = { generated: 0, rejected: 0, duplicates: 0, bySize: {}, byPushes: {} };
-      let tries = 0;
-      const maxTries = count * 40;
-      while (candidates.length < count && tries < maxTries) {
-        const rows = sizes[tries % sizes.length];
-        tries++;
-        const boxes = rows >= 12 ? 4 : rows >= 11 ? 3 : 2;
-        const g = sokoban.generate({
-          seed: `sokoban-${rows}-${tries}`,
-          rows,
-          cols: rows,
-          boxes,
-          pulls: 100,
-          attempts: 200,
-          wallDensity: 0.2,
-          template: 'room',
-          strategy: 'beam',
-          minPushes: 10,
-          maxPushes: 60,
-        });
-        if (!g) continue;
-        stats.generated++;
-        const j = judge(sokoban, { puzzle: g.puzzle, solution: g.solution });
-        if (!j.ok) {
-          stats.rejected++;
-          continue;
+      const stats = { generated: 0, rejected: 0, duplicates: 0, bySize: {}, byPushes: {}, tries: 0 };
+      const quotaPerSize = Math.ceil(count / sizes.length);
+      for (const rows of sizes) {
+        let made = 0;
+        let tries = 0;
+        const maxTries = quotaPerSize * 30;
+        const sizeStart = Date.now();
+        // 12×12 四箱单次 generate 可能跑满两分钟，必须给每个尺寸一个时间上限，否则会挂死
+        const sizeBudgetMs = 420000;
+        while (made < quotaPerSize && tries < maxTries && Date.now() - sizeStart < sizeBudgetMs) {
+          tries++;
+          stats.tries++;
+          const boxes = rows >= 12 ? 4 : rows >= 11 ? 3 : 2;
+          const g = sokoban.generate({
+            // 同尺寸换不同种子前缀，避免和上一尺寸复用同一条随机流
+            seed: `sokoban-${rows}-${made}-${tries}`,
+            rows,
+            cols: rows,
+            boxes,
+            pulls: 100,
+            attempts: 60,
+            wallDensity: rows >= 11 ? 0.14 : 0.2,
+            // 参数扫描结论：双隔墙模板接受率 6/6、推数 12–27；单隔墙与墙块模板几乎不出关
+            template: rows >= 11 ? 'double' : 'room',
+            strategy: 'beam',
+            // 11×11 抬到 15 推，直接把产出的重心压到 D3（9–14 是 D2，15–24 才是 D3）
+            minPushes: rows >= 11 ? 15 : 10,
+            maxPushes: 60,
+          });
+          if (!g) continue;
+          stats.generated++;
+          const j = judge(sokoban, { puzzle: g.puzzle, solution: g.solution });
+          if (!j.ok) {
+            stats.rejected++;
+            continue;
+          }
+          const fp = sokoban.fingerprint(g.solution);
+          // 指纹现在是「盘面规模+箱数+推箱方向序列」，看的是玩法重复而不是墙形
+          if (prints.some((p) => similarity(p.fp, fp) >= 0.85) || hashes.has(j.solutionHash)) {
+            stats.duplicates++;
+            continue;
+          }
+          prints.push({ fp });
+          hashes.add(j.solutionHash);
+          candidates.push({
+            size: { rows, cols: rows },
+            puzzle: j.puzzle,
+            solution: g.solution,
+            metrics: j.metrics,
+            tier: j.tier,
+            solutionHash: j.solutionHash,
+          });
+          made++;
+          const key = `${rows}x${rows}`;
+          stats.bySize[key] = (stats.bySize[key] || 0) + 1;
+          stats.byPushes[j.metrics.pushes] = (stats.byPushes[j.metrics.pushes] || 0) + 1;
         }
-        const fp = sokoban.fingerprint(g.solution);
-        if (prints.some((p) => similarity(p.fp, fp) >= 0.8) || hashes.has(j.solutionHash)) {
-          stats.duplicates++;
-          continue;
-        }
-        prints.push({ fp });
-        hashes.add(j.solutionHash);
-        candidates.push({
-          size: { rows, cols: rows },
-          puzzle: j.puzzle,
-          solution: g.solution,
-          metrics: j.metrics,
-          tier: j.tier,
-          solutionHash: j.solutionHash,
-        });
-        const key = `${rows}x${rows}`;
-        stats.bySize[key] = (stats.bySize[key] || 0) + 1;
-        stats.byPushes[j.metrics.pushes] = (stats.byPushes[j.metrics.pushes] || 0) + 1;
       }
-      return { candidates, stats, seedsUsed: tries };
+      return { candidates, stats, seedsUsed: stats.tries };
     },
   },
   sudoku: {

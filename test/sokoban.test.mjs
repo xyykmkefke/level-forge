@@ -76,11 +76,15 @@ test('同种子重建结果一致（可复算）', () => {
   assert.equal(hashSolution(a.solution), hashSolution(b.solution));
 });
 
-test('指纹取自开局地图，与答案中的推法无关', () => {
+test('指纹取自玩法（盘面规模+箱数+推箱方向序列），不看墙形', () => {
   const puzzle = parseMap(MAP);
   const res = solve(puzzle, { countPlans: true });
   const sol = { board: toMap(puzzle), plan: res.plan, pushes: res.pushes };
-  assert.equal(fingerprint(sol), MAP.join('\n'));
+  const fp = fingerprint(sol);
+  assert.equal(fp, `${MAP.length}x${MAP[0].length}|n1|${res.plan.map((p) => p.dir).join('')}`);
+  // 同关同解必须同指纹；换一条推法（方向序列不同）指纹必须变
+  assert.equal(fingerprint({ ...sol, plan: res.plan.map((p) => ({ ...p })) }), fp);
+  assert.notEqual(fingerprint({ ...sol, plan: [...res.plan, { box: 0, dest: 0, dir: 'U' }] }), fp);
 });
 
 test('分档口径：按最短推数落档', () => {

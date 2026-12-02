@@ -4,6 +4,7 @@
 import { hashTagged, stableStringify } from '../core/hash.mjs';
 import { mulberry32, seedFromString } from '../core/rng.mjs';
 import { assertAdapter } from '../core/contract.mjs';
+import { makeBoard } from './sokoban-templates.mjs';
 
 export const TYPE = 'sokoban';
 export const SOLVER_VERSION = 'sokoban-solver/0.2.0';
@@ -313,54 +314,6 @@ export function solve(puzzle, options = {}) {
 
 // ---------- 生成 ----------
 
-function buildBoard(rng, rows, cols, wallDensity) {
-  const floor = new Uint8Array(rows * cols);
-  for (let r = 1; r < rows - 1; r++) for (let c = 1; c < cols - 1; c++) floor[r * cols + c] = 1;
-  if (wallDensity > 0) {
-    for (let r = 1; r < rows - 1; r++) {
-      for (let c = 1; c < cols - 1; c++) {
-        if (rng() < wallDensity) floor[r * cols + c] = 0;
-      }
-    }
-  }
-  return { rows, cols, floor };
-}
-
-// 模板 A：一宽走廊迷宫（DFS 完美迷宫）
-function mazeBoard(rng, rows, cols) {
-  const floor = new Uint8Array(rows * cols);
-  const visited = new Set();
-  const stack = [];
-  const startIdx = 1 * cols + 1;
-  floor[startIdx] = 1;
-  visited.add(startIdx);
-  stack.push(startIdx);
-  while (stack.length) {
-    const cur = stack[stack.length - 1];
-    const r = Math.floor(cur / cols);
-    const c = cur % cols;
-    const options = [];
-    for (const [dr, dc] of DIRS) {
-      const nr = r + 2 * dr;
-      const nc = c + 2 * dc;
-      if (nr < 1 || nr >= rows - 1 || nc < 1 || nc >= cols - 1) continue;
-      const nIdx = nr * cols + nc;
-      if (visited.has(nIdx)) continue;
-      options.push([nIdx, (r + dr) * cols + (c + dc)]);
-    }
-    if (!options.length) {
-      stack.pop();
-      continue;
-    }
-    const [nIdx, midIdx] = options[Math.floor(rng() * options.length)];
-    floor[midIdx] = 1;
-    floor[nIdx] = 1;
-    visited.add(nIdx);
-    stack.push(nIdx);
-  }
-  return { rows, cols, floor };
-}
-
 function pocketCells(board, minSecondRing = 2) {
   const pockets = [];
   for (let r = 1; r < board.rows - 1; r++) {
@@ -464,7 +417,12 @@ export function generate(options = {}) {
 
   for (let attempt = 0; attempt < attempts; attempt++) {
     stats.attempts++;
-    const board = template === 'maze' ? mazeBoard(rng, rows, cols) : buildBoard(rng, rows, cols, wallDensity);
+    const board = makeBoard(template, rng, rows, cols, {
+      wallDensity,
+      splitFrac: options.splitFrac,
+      doorFrac: options.doorFrac,
+      blocks: options.blocks,
+    });
     const free = interior.filter((i) => board.floor[i]);
     if (free.length < boxCount * 2 + 6) { stats.boardBad++; continue; }
     if (!connectedFloor(board, free)) { stats.boardBad++; continue; }
@@ -533,6 +491,7 @@ export function generate(options = {}) {
     stats.pushSamples.push(res.pushes);
     if (res.pushes < minPushes || res.pushes > maxPushes) { stats.pushRange++; continue; }
     stats.accepted = 1;
+    if (options.statsSink) Object.assign(options.statsSink, stats);
     return {
       puzzle,
       solution: { board: toMap(puzzle), plan: res.plan, pushes: res.pushes },
@@ -541,6 +500,7 @@ export function generate(options = {}) {
     };
   }
   if (options.debug) console.log(JSON.stringify(stats));
+  if (options.statsSink) Object.assign(options.statsSink, stats);
   return null;
 }
 
@@ -625,7 +585,17 @@ export function unpackPuzzle(packed) {
 }
 
 export function fingerprint(solution) {
-  return (solution.board || []).join('\n');
+  // 整盘图会让「同模板的两关」看起来几乎一样（墙占了大半字符），去重会误杀；
+  // 推箱子的玩法重复应当看推法本身：盘面规模 + 箱数 + 推箱方向序列。
+  const board = solution.board || [];
+  const plan = solution.plan || [];
+  return `${board.length}x${board[0]?.length ?? 0}|n${boxCountOf(board)}|${plan.map((p) => p.dir).join('')}`;
+}
+
+function boxCountOf(board) {
+  let n = 0;
+  for (const line of board) for (const ch of line) if (ch === '$' || ch === '+') n++;
+  return n;
 }
 
 export function hashSolution(solution) {
