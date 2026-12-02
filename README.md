@@ -42,6 +42,7 @@ node tools/build-multi-pack.mjs --pack 03 --count 24 --sizes 15 --families mosai
 node tools/build-multi-pack.mjs --append --count 24 --seed-base 900000              # 保留已有 id 续编（10×10 实测零增量）
 node tools/verify-multi-pack.mjs                                     # 多解包逐关重数解数并验答案
 node tools/audit-cross-size.mjs                                      # 跨尺寸相似度审计（重采样 12×12，只诊断不改门禁）
+node tools/probe-multi-difficulty.mjs                                # 多解难度体检（解数 vs 轮数/提示/未知格，只读）
 node tools/diff-pack.mjs dist/nonogram-pack-01 dist/nonogram-pack-02  # 真实发布 diff（--json / --selftest / --additive）
 node tools/drill-release.mjs                                         # 从 pack-01 + drill/pool-nonogram 装出 pack-02 并重算门禁
 node tools/drill-release.mjs --from 02 --to 03 --retire 20 --add 20   # 第三包演练
