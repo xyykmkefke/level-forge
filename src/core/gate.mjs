@@ -1,70 +1,16 @@
 // 集级门禁：一关合格 ≠ 一包合格。重号 / 难度断崖 / 主题重复 / 答案泄露 / 分片容量。
 import { tierIndex } from './difficulty.mjs';
+import { CROSS_SIZE_WARN, SAME_SIZE_WARN, crossSizeSimilarity, isGridFingerprint, sameShape, similarity } from './similarity.mjs';
 
 export const SEVERITY = { BLOCK: 'block', WARN: 'warn', INFO: 'info' };
 
 const DEFAULT_THRESHOLDS = Object.freeze({
   maxTierDrop: 2, // 相邻关差分超过 2 档即告警
-  similarityWarn: 0.8, // 同尺寸解指纹相似度 ≥ 0.8 视为主题重复
-  crossSizeWarn: 0.9, // 不同尺寸（重采样到 12×12）相似度 ≥ 0.9 视为同一图案换尺寸重发
+  similarityWarn: SAME_SIZE_WARN, // 同尺寸解指纹相似度 ≥ 0.8 视为主题重复
+  crossSizeWarn: CROSS_SIZE_WARN, // 不同尺寸（重采样到 12×12）相似度 ≥ 0.9 视为同一图案换尺寸重发
   maxLevelsPerShard: 100,
   maxShardBytes: 512 * 1024,
 });
-
-const CROSS_GRID = 12;
-
-function similarity(a, b) {
-  const la = a.split('\n');
-  const lb = b.split('\n');
-  if (la.length !== lb.length) return 0;
-  let same = 0;
-  let total = 0;
-  for (let i = 0; i < la.length; i++) {
-    if (la[i].length !== lb[i].length) return 0;
-    for (let j = 0; j < la[i].length; j++) {
-      total++;
-      if (la[i][j] === lb[i][j]) same++;
-    }
-  }
-  return total ? same / total : 0;
-}
-
-// 不同尺寸的解指纹无法逐格比对，按最近邻重采样到 12×12 公共网格再算一致率。
-function resampleFingerprint(fp) {
-  const lines = fp.split('\n');
-  const rows = lines.length;
-  const cols = lines[0].length;
-  const out = [];
-  for (let r = 0; r < CROSS_GRID; r++) {
-    const sr = Math.min(rows - 1, Math.floor((r + 0.5) * rows / CROSS_GRID));
-    for (let c = 0; c < CROSS_GRID; c++) {
-      const sc = Math.min(cols - 1, Math.floor((c + 0.5) * cols / CROSS_GRID));
-      out.push(lines[sr][sc]);
-    }
-  }
-  return out.join('');
-}
-
-function crossSizeSimilarity(a, b) {
-  const ga = resampleFingerprint(a);
-  const gb = resampleFingerprint(b);
-  let same = 0;
-  for (let i = 0; i < ga.length; i++) if (ga[i] === gb[i]) same++;
-  return same / ga.length;
-}
-
-function sameShape(a, b) {
-  const la = a.split('\n');
-  const lb = b.split('\n');
-  return la.length === lb.length && la.every((line, i) => line.length === lb[i].length);
-}
-
-// 只有「多行等宽」的指纹才是棋盘网格（数织/数独）；推箱子是单行推法串，不能跨尺寸重采样。
-function isGridFingerprint(fp) {
-  const lines = fp.split('\n');
-  if (lines.length < 2) return false;
-  return lines.every((line) => line.length === lines[0].length && line.length > 0);
-}
 
 /**
  * @param manifest 包级 manifest（含 levels 数组）

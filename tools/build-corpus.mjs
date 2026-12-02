@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { buildPack, makeLevelId, readIndex, writeIndex } from '../src/core/manifest.mjs';
 import { judge } from '../src/core/oracle.mjs';
 import { checkPack } from '../src/core/gate.mjs';
+import { crossSizeSimilarity, sameShape } from '../src/core/similarity.mjs';
 import { difficultyScore } from '../src/core/difficulty.mjs';
 import { adapter as nonogram, fromPattern } from '../src/types/nonogram.mjs';
 import { FAMILY_IDS as NONOGRAM_FAMILIES, samplePattern } from '../src/types/nonogram-patterns.mjs';
@@ -39,7 +40,7 @@ function similarity(a, b) {
 function buildNonogram({ count, pack, sizes, family: pinnedFamily, seedBase = 100000 }) {
   const candidates = [];
   const prints = [];
-  const stats = { patterns: 0, unsolvable: 0, duplicates: 0, byFamily: {}, bySize: {}, removedClues: 0 };
+  const stats = { patterns: 0, unsolvable: 0, duplicates: 0, crossDuplicates: 0, byFamily: {}, bySize: {}, removedClues: 0 };
   let seed = 0;
   const maxSeeds = 30000;
   while (candidates.length < count && seed < maxSeeds) {
@@ -64,6 +65,11 @@ function buildNonogram({ count, pack, sizes, family: pinnedFamily, seedBase = 10
     const fp = nonogram.fingerprint(g.solution);
     if (prints.some((p) => similarity(p.fp, fp) >= 0.8)) {
       stats.duplicates++;
+      continue;
+    }
+    // 跨尺寸去重：同一图案换尺寸重发（15×15 与 10×10）也要拒收
+    if (prints.some((p) => !sameShape(p.fp, fp) && crossSizeSimilarity(p.fp, fp) >= 0.9)) {
+      stats.crossDuplicates++;
       continue;
     }
     prints.push({ fp });

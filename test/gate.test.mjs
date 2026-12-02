@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkPack } from '../src/core/gate.mjs';
+import { crossSizeSimilarity, isGridFingerprint, resampleFingerprint } from '../src/core/similarity.mjs';
 import { buildPack, diffManifests } from '../src/core/manifest.mjs';
 import { fingerprint, adapter, cluesFor } from '../src/types/nonogram.mjs';
 
@@ -61,6 +62,29 @@ test('门禁：跨尺寸同图案只告警不阻断', () => {
   assert.equal(cross.length >= 1, true);
   assert.equal(cross[0].details.crossSize, true);
   assert.equal(report.summary.passed, true);
+});
+
+test('相似度：跨尺寸重采样成 12×12，单行指纹不参与', () => {
+  const bands = (rows) => {
+    const lines = [];
+    for (let r = 0; r < rows; r++) {
+      let line = '';
+      for (let c = 0; c < rows; c++) {
+        const unit = rows / 5;
+        const on = r < unit || r >= rows - unit || (r >= unit * 2 && r < unit * 3 && c >= unit && c < rows - unit);
+        line += on ? '#' : '.';
+      }
+      lines.push(line);
+    }
+    return lines.join('\n');
+  };
+  const big = bands(15);
+  const small = bands(10);
+  assert.equal(resampleFingerprint(big).length, 144);
+  assert.equal(crossSizeSimilarity(big, small) >= 0.9, true);
+  assert.equal(isGridFingerprint(big), true);
+  assert.equal(isGridFingerprint('10x10|n2|ULDR'), false);
+  assert.equal(crossSizeSimilarity('10x10|n2|UL', '11x11|n3|DR'), 0);
 });
 
 test('manifest diff：加关 / 删关 / 难度漂移', () => {
