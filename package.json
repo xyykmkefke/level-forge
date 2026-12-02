@@ -17,6 +17,8 @@
     "pwa:multi": "node tools/build-pwa.mjs --multi",
     "calibrate:build": "node tools/build-calibration.mjs",
     "calibrate:analyze": "node tools/analyze-calibration.mjs",
+    "check:hashes": "node tools/rebuild-hashes.mjs --check",
+    "rebuild:hashes": "node tools/rebuild-hashes.mjs",
     "pwa:sokoban": "node tools/build-sokoban-pwa.mjs"
   },
   "engines": {

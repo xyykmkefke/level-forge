@@ -45,6 +45,8 @@ node tools/audit-cross-size.mjs                                      # 跨尺寸
 node tools/probe-multi-difficulty.mjs                                # 多解难度体检（解数 vs 轮数/提示/未知格，只读）
 node tools/build-calibration.mjs                                      # 生成 12 关人工计时校准页（app/calibrate-multi.html）
 node tools/analyze-calibration.mjs docs/calibration-a.csv             # 合并计时 CSV，算候选维度与耗时的 Spearman
+node tools/rebuild-hashes.mjs --check                                 # 校验 index/solution-hashes.json 与全部 manifest 一致
+node tools/rebuild-hashes.mjs                                         # 从 manifest 原子重建解哈希索引
 node tools/diff-pack.mjs dist/nonogram-pack-01 dist/nonogram-pack-02  # 真实发布 diff（--json / --selftest / --additive）
 node tools/drill-release.mjs                                         # 从 pack-01 + drill/pool-nonogram 装出 pack-02 并重算门禁
 node tools/drill-release.mjs --from 02 --to 03 --retire 20 --add 20   # 第三包演练

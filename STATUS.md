@@ -26,6 +26,7 @@
 - 推箱子 PWA `app/sokoban.html`：单文件、24 关题面 + 最优推法，支持键盘/屏幕方向键、撤回、重来、「看演示」按 solver plan 逐步播放并自动判胜，三轮截图验收。
 - 资产包 `dist/<pack_id>/`：数织 p01（150 916 B）、数织 p02（164 508 B）、数织 p03（169 198 B）、多解 p01（39 328 B）、多解 p02（85 015 B）、多解 p03（116 836 B）、数独（135 863 B）、推箱子（19 527 B）各一份 `bundle.json` + `SHA256SUMS`，均不含答案。
 - 单测 41/41（新增跨尺寸门禁与重采样用例；其余见 `test/refute.test.mjs`、`test/capabilities.test.mjs`）。
+- 解哈希索引 `index/solution-hashes.json` 336 条（覆盖 8 包 486 个活跃关、150 次跨包复用），新增 `tools/rebuild-hashes.mjs`：`--check` 校验缺失/多余/指向不一致，无参重建并原子写入；实跑 336 条、check 0 差异、重建后文件无变化。
 
 ## 已知缺口
 
