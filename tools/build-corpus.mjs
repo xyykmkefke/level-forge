@@ -16,7 +16,7 @@ import { adapter as sokoban, solve as sokobanSolve } from '../src/types/sokoban.
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 function parseArgs(argv) {
-  const out = { type: argv[0], count: 100, pack: '01', sizes: [15] };
+  const out = { type: argv[0], count: 100, pack: '01', sizes: [15], seedBase: 100000 };
   for (let i = 1; i < argv.length; i++) {
     const k = argv[i];
     const v = argv[i + 1];
@@ -24,6 +24,7 @@ function parseArgs(argv) {
     if (k === '--pack') out.pack = v;
     if (k === '--sizes') out.sizes = v.split(',').map(Number);
     if (k === '--family') out.family = v;
+    if (k === '--seed-base') out.seedBase = Number(v);
   }
   return out;
 }
@@ -35,7 +36,7 @@ function similarity(a, b) {
   return same / a.length;
 }
 
-function buildNonogram({ count, pack, sizes }) {
+function buildNonogram({ count, pack, sizes, family: pinnedFamily, seedBase = 100000 }) {
   const candidates = [];
   const prints = [];
   const stats = { patterns: 0, unsolvable: 0, duplicates: 0, byFamily: {}, bySize: {}, removedClues: 0 };
@@ -43,10 +44,10 @@ function buildNonogram({ count, pack, sizes }) {
   const maxSeeds = 30000;
   while (candidates.length < count && seed < maxSeeds) {
     const i = seed++;
-    // 85% 走块状马赛克（当前唯一高产的纯行传播图案族），15% 试其他族
-    const family = i % 20 < 17 ? 'mosaic' : NONOGRAM_FAMILIES[(i + 1) % NONOGRAM_FAMILIES.length];
+    // 未指定族时 85% 走块状马赛克（当前唯一高产的纯行传播图案族），15% 试其他族；指定族时只采该族
+    const family = pinnedFamily || (i % 20 < 17 ? 'mosaic' : NONOGRAM_FAMILIES[(i + 1) % NONOGRAM_FAMILIES.length]);
     const rows = sizes[i % sizes.length];
-    const pattern = samplePattern(mulberry32(100000 + i), { rows, cols: rows, family });
+    const pattern = samplePattern(mulberry32(seedBase + i), { rows, cols: rows, family });
     if (!pattern) continue;
     stats.patterns++;
     if (pattern.fillRatio < 0.12 || pattern.fillRatio > 0.8) continue;

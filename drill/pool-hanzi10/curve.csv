@@ -1,0 +1,3 @@
+index,level_id,rows,cols,difficulty_tier,rounds,backtracks,first_step_ratio,clue_count
+0,nonogram-p04-001,10,10,D1,3,0,0.88,15
+1,nonogram-p04-002,10,10,D1,3,0,0.88,15

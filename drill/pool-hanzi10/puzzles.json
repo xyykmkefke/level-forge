@@ -1,0 +1,137 @@
+{
+  "pack_id": "nonogram-pack-04",
+  "type": "nonogram",
+  "ruleset_hash": "sha256:5c4f93d6b038bda335cbecb8e42d20577f9b03b48d348112541c1b2cc69c9c6d",
+  "solver_version": "nonogram-solver/0.1.0",
+  "level_count": 2,
+  "shard": {
+    "index": 0,
+    "of": 1
+  },
+  "levels": [
+    {
+      "level_id": "nonogram-p04-001",
+      "index": 0,
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "difficulty_tier": "D1",
+      "solution_hash": "sha256:ec134fc96c04a2f158a41b70c36a693796718935cceda7911a99518b7c8dac24",
+      "rows": 10,
+      "cols": 10,
+      "row_clues": [
+        [],
+        [],
+        [
+          6
+        ],
+        [],
+        [
+          4
+        ],
+        [],
+        [
+          2
+        ],
+        [],
+        [],
+        []
+      ],
+      "col_clues": [
+        [],
+        [],
+        [
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1
+        ],
+        [],
+        []
+      ],
+      "pattern": "hanzi-wang",
+      "pattern_label": "汉字-王"
+    },
+    {
+      "level_id": "nonogram-p04-002",
+      "index": 1,
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "difficulty_tier": "D1",
+      "solution_hash": "sha256:f022803b4a0bdf14acda96af39d91511db14a6f2d8d289f0b9d1a1d07538dbfd",
+      "rows": 10,
+      "cols": 10,
+      "row_clues": [
+        [],
+        [],
+        [],
+        [
+          2
+        ],
+        [],
+        [
+          4
+        ],
+        [],
+        [
+          6
+        ],
+        [],
+        []
+      ],
+      "col_clues": [
+        [],
+        [],
+        [
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1
+        ],
+        [],
+        []
+      ],
+      "pattern": "hanzi-wang",
+      "pattern_label": "汉字-王"
+    }
+  ]
+}

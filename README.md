@@ -28,6 +28,7 @@ node tools/probe-sokoban-hard.mjs                                    # 推箱子
 node tools/probe-rate.mjs 11 3 8 15                                  # 产出率与拒收分布统计
 node tools/experiment-refute.mjs                                     # 数织有界反证实验（不改默认口径）
 node tools/sample-families.mjs                                       # 22 图案族产出率采样
+node tools/sweep-family-sizes.mjs                                    # 22 族 × 10/12/15 尺寸可解率扫描
 node tools/build-pwa.mjs                                             # 生成单文件数织 PWA（app/nonogram.html）
 node tools/build-sokoban-pwa.mjs                                     # 生成单文件推箱子 PWA（app/sokoban.html）
 node tools/export-pack.mjs levels/nonogram/pack-01                   # 导出资产包（dist/<pack_id>/bundle.json + SHA256SUMS）
