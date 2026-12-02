@@ -56,6 +56,16 @@ const GLYPHS = {
   P: [[-0.5, -0.8, -0.5, 0.8, 0.15], [-0.5, -0.8, 0.35, -0.8, 0.14], [0.35, -0.8, 0.35, -0.05, 0.14], [-0.5, -0.05, 0.35, -0.05, 0.13]],
 };
 
+function polygonInside(pts, x, y) {
+  let inside = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const [xi, yi] = pts[i];
+    const [xj, yj] = pts[j];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
 const FAMILIES = [
   {
     id: 'heart',
@@ -150,6 +160,111 @@ const FAMILIES = [
     id: 'blob-mirrorX',
     label: '镜像块',
     make: (rng) => (x, y) => false, // 由 blobRaster 单独处理
+  },
+  {
+    id: 'triangle',
+    label: '三角',
+    make: () => (x, y) => polygonInside([[-0.85, -0.8], [0.85, -0.8], [0, 0.85]], x, y),
+  },
+  {
+    id: 'star5-hollow',
+    label: '五角星空心',
+    make: () => {
+      const pts = [];
+      for (let i = 0; i < 10; i++) {
+        const r = i % 2 === 0 ? 0.98 : 0.42;
+        const a = -Math.PI / 2 + (i * Math.PI) / 5;
+        pts.push([Math.cos(a) * r, Math.sin(a) * r]);
+      }
+      const edges = pts.map((p, i) => [p[0], p[1], pts[(i + 1) % pts.length][0], pts[(i + 1) % pts.length][1], 0.1]);
+      return strokes(edges);
+    },
+  },
+  {
+    id: 'hexagon',
+    label: '六边形',
+    make: () => {
+      const pts = [];
+      for (let i = 0; i < 6; i++) {
+        const a = (i * Math.PI) / 3 + Math.PI / 6;
+        pts.push([Math.cos(a) * 0.88, Math.sin(a) * 0.88]);
+      }
+      return (x, y) => polygonInside(pts, x, y);
+    },
+  },
+  {
+    id: 'spiral',
+    label: '螺旋',
+    make: () => (x, y) => {
+      const r = Math.hypot(x, y);
+      const theta = Math.atan2(y, x) + Math.PI;
+      const turns = 2.0;
+      const r0 = 0.18 + (0.72 * theta) / (turns * 2 * Math.PI);
+      return theta >= 0 && r <= 0.95 && Math.abs(r - r0) <= 0.11;
+    },
+  },
+  {
+    id: 'checker',
+    label: '棋盘',
+    make: () => (x, y) => {
+      const bx = Math.floor(((x + 1) / 2) * 5);
+      const by = Math.floor(((y + 1) / 2) * 5);
+      return (bx + by) % 2 === 0 && x > -0.8 && x < 0.8 && y > -0.8 && y < 0.8;
+    },
+  },
+  {
+    id: 'stairs',
+    label: '阶梯',
+    make: () => (x, y) => {
+      const k = Math.min(3, Math.floor(((x + 0.8) / 1.6) * 4));
+      const top = -0.8 + (k + 1) * 0.4;
+      return x >= -0.8 && x <= 0.8 && y >= -0.8 && y <= top - 0.02;
+    },
+  },
+  {
+    id: 'hanzi-kou',
+    label: '汉字-口',
+    make: () =>
+      strokes([
+        [-0.58, -0.55, 0.58, -0.55, 0.11],
+        [0.58, -0.55, 0.58, 0.62, 0.11],
+        [0.58, 0.62, -0.58, 0.62, 0.11],
+        [-0.58, 0.62, -0.58, -0.55, 0.11],
+      ]),
+  },
+  {
+    id: 'hanzi-shan',
+    label: '汉字-山',
+    make: () =>
+      strokes([
+        [-0.78, 0.6, 0.78, 0.6, 0.1],
+        [0, -0.78, 0, 0.6, 0.1],
+        [-0.6, 0.02, -0.6, 0.6, 0.1],
+        [0.6, -0.12, 0.6, 0.6, 0.1],
+      ]),
+  },
+  {
+    id: 'hanzi-ri',
+    label: '汉字-日',
+    make: () =>
+      strokes([
+        [-0.5, -0.7, 0.5, -0.7, 0.1],
+        [0.5, -0.7, 0.5, 0.72, 0.1],
+        [0.5, 0.72, -0.5, 0.72, 0.1],
+        [-0.5, 0.72, -0.5, -0.7, 0.1],
+        [-0.5, 0.02, 0.5, 0.02, 0.09],
+      ]),
+  },
+  {
+    id: 'hanzi-wang',
+    label: '汉字-王',
+    make: () =>
+      strokes([
+        [-0.66, -0.62, 0.66, -0.62, 0.1],
+        [-0.42, -0.02, 0.42, -0.02, 0.09],
+        [-0.76, 0.6, 0.76, 0.6, 0.1],
+        [0, -0.62, 0, 0.6, 0.1],
+      ]),
   },
 ];
 
@@ -253,10 +368,12 @@ export function samplePattern(rng, { rows = 15, cols = 15, family: pinned = null
     cells = blobMirrorX(rng, rows, cols);
   } else {
     const base = family.make(rng);
-    const scale = 0.7 + rng() * 0.25;
-    const dx = (rng() - 0.5) * 0.12;
-    const dy = (rng() - 0.5) * 0.12;
-    const flip = rng() < 0.35 ? -1 : 1;
+    // 棋盘/螺旋靠「对齐」和「比例」成立，随机缩放与位移会把它们画糊，直接跳过
+    const structural = family.id === 'checker' || family.id === 'spiral';
+    const scale = structural ? 1 : 0.7 + rng() * 0.25;
+    const dx = structural ? 0 : (rng() - 0.5) * 0.12;
+    const dy = structural ? 0 : (rng() - 0.5) * 0.12;
+    const flip = structural ? 1 : rng() < 0.35 ? -1 : 1;
     const fn = (x, y) => base(((x - dx) * flip) / scale, (y - dy) / scale);
     cells = raster(fn, rows, cols);
     if (base.glyph) label = `字形-${base.glyph}`;
