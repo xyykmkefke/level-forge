@@ -4,44 +4,66 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const puzzles = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels', 'nonogram', 'pack-01', 'puzzles.json'), 'utf8'));
-const answers = JSON.parse(fs.readFileSync(path.join(ROOT, 'answers', 'nonogram', 'pack-01.json'), 'utf8'));
 
-const picked = [];
-const byTier = { D1: [], D2: [], D3: [], D4: [], D5: [] };
-for (const lv of puzzles.levels) {
-  const ans = answers[lv.level_id];
-  if (!ans) continue;
-  (byTier[lv.difficulty_tier] || byTier.D1).push({ ...lv, answer: ans.cells });
-}
-// 样板要能看出难度差别：D1 取 10 关、D2 取 10 关，按关卡序号排
-for (const tier of ['D1', 'D2']) {
-  const bucket = byTier[tier] || [];
-  const step = Math.max(1, Math.floor(bucket.length / 10));
-  for (let i = 0; i < bucket.length && picked.filter((x) => x.difficulty_tier === tier).length < 10; i += step) {
-    picked.push(bucket[i]);
-  }
-}
-picked.sort((a, b) => a.index - b.index);
-// D2 只有 8 关，凑不满 20 时用 D1 补齐，保证样板有 20 关可点
-if (picked.length < 20) {
+function samplePack(packDir, answerPath) {
+  const puzzles = JSON.parse(fs.readFileSync(packDir, 'utf8'));
+  const answers = JSON.parse(fs.readFileSync(answerPath, 'utf8'));
+  const picked = [];
+  const byTier = { D1: [], D2: [], D3: [], D4: [], D5: [] };
   for (const lv of puzzles.levels) {
-    if (picked.length >= 20) break;
-    if (picked.some((p) => p.level_id === lv.level_id)) continue;
     const ans = answers[lv.level_id];
-    if (ans) picked.push({ ...lv, answer: ans.cells });
+    if (!ans) continue;
+    (byTier[lv.difficulty_tier] || byTier.D1).push({ ...lv, answer: ans.cells });
+  }
+  // 样板要能看出难度差别：D1 取 10 关、D2 取 10 关，按关卡序号排
+  for (const tier of ['D1', 'D2']) {
+    const bucket = byTier[tier] || [];
+    const step = Math.max(1, Math.floor(bucket.length / 10));
+    for (let i = 0; i < bucket.length && picked.filter((x) => x.difficulty_tier === tier).length < 10; i += step) {
+      picked.push(bucket[i]);
+    }
   }
   picked.sort((a, b) => a.index - b.index);
+  // D2 只有 8 关，凑不满 20 时用 D1 补齐，保证样板有 20 关可点
+  if (picked.length < 20) {
+    for (const lv of puzzles.levels) {
+      if (picked.length >= 20) break;
+      if (picked.some((p) => p.level_id === lv.level_id)) continue;
+      const ans = answers[lv.level_id];
+      if (ans) picked.push({ ...lv, answer: ans.cells });
+    }
+    picked.sort((a, b) => a.index - b.index);
+  }
+  let gate = null;
+  try {
+    const report = JSON.parse(fs.readFileSync(path.join(path.dirname(packDir), 'report.json'), 'utf8'));
+    const s = report.summary || {};
+    gate = { pass: s.passed !== false && (s.block || 0) === 0, block: s.block || 0, warn: s.warn || 0, info: s.info || 0 };
+  } catch { gate = null; }
+  const tiers = {};
+  for (const lv of puzzles.levels) tiers[lv.difficulty_tier] = (tiers[lv.difficulty_tier] || 0) + 1;
+  return {
+    pack_id: puzzles.pack_id,
+    solver_version: puzzles.solver_version,
+    ruleset_hash: puzzles.ruleset_hash,
+    total_count: puzzles.level_count,
+    gate,
+    tiers,
+    levels: picked,
+  };
 }
 
-const data = {
-  pack_id: puzzles.pack_id,
-  solver_version: puzzles.solver_version,
-  ruleset_hash: puzzles.ruleset_hash,
-  total_count: puzzles.level_count,
-  built_from: 'levels/nonogram/pack-01',
-  levels: picked,
-};
+const packs = [];
+for (const name of fs.readdirSync(path.join(ROOT, 'levels', 'nonogram'))) {
+  if (!/^pack-\d+$/.test(name)) continue;
+  const packDir = path.join(ROOT, 'levels', 'nonogram', name, 'puzzles.json');
+  const answerPath = path.join(ROOT, 'answers', 'nonogram', name + '.json');
+  if (!fs.existsSync(packDir) || !fs.existsSync(answerPath)) continue;
+  packs.push(samplePack(packDir, answerPath));
+}
+if (!packs.length) throw new Error('没有可用的数织关卡包');
+
+const data = { packs };
 
 const html = `<!doctype html>
 <html lang="zh-CN">
@@ -72,6 +94,7 @@ const html = `<!doctype html>
   .sub { color: var(--dim); font-size: 12px; }
   .bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
   .chip { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 3px 10px; font-size: 12px; color: var(--dim); }
+  select { background: transparent; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; font-size: 12px; }
   .chip b { color: var(--ink); font-weight: 600; }
   button { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; cursor: pointer; }
   button:hover { border-color: #3d4557; }
@@ -94,6 +117,15 @@ const html = `<!doctype html>
   .done { border: 1px solid #2f5f43; background: #14251b; color: #a9f0c3; border-radius: 10px; padding: 10px 12px; margin-top: 12px; display: none; }
   footer { margin-top: 26px; color: var(--dim); font-size: 12px; line-height: 1.7; }
   kbd { border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; font-size: 12px; }
+  @media (max-width: 720px) {
+    .stage { grid-template-columns: 46px max-content; grid-template-rows: 70px max-content; gap: 4px 4px; }
+    .colstrip { grid-template-columns: repeat(var(--cols), 20px); }
+    .colclue { width: 20px; height: 70px; font-size: 11px; }
+    .rowstrip { grid-template-rows: repeat(var(--rows), 20px); width: 46px; }
+    .rowclue { font-size: 11px; gap: 3px; padding-right: 2px; }
+    .board { grid-template-columns: repeat(var(--cols), 18px); grid-template-rows: repeat(var(--rows), 18px); gap: 2px; }
+    .cell.marked::after { font-size: 10px; }
+  }
 </style>
 </head>
 <body>
@@ -102,6 +134,11 @@ const html = `<!doctype html>
     <h1>数织 · level-forge 样板</h1>
     <span class="sub" id="meta"></span>
   </header>
+
+  <div class="bar">
+    <span class="chip">关卡集 <select id="packsel"></select></span>
+    <span class="chip" id="gate">—</span>
+  </div>
 
   <div class="bar">
     <button id="prev" class="ghost">← 上一关</button>
@@ -131,23 +168,24 @@ const html = `<!doctype html>
   <div class="toast" id="toast">左键填格，右键标空；也可用下方按钮切换模式。</div>
 
   <footer>
-    数据来自 <code>levels/nonogram/pack-01</code>（20 关抽样，含答案，仅私有 dogfood）；求解器 <span id="solver"></span>。<br />
+    数据来自 <code>levels/nonogram/&lt;pack&gt;</code>（每包抽样 20 关，含答案，仅私有 dogfood）；求解器 <span id="solver"></span>。<br />
     单文件、零外部请求；安装到桌面需要托管在 http(s) 下（file:// 不能注册 Service Worker）。
   </footer>
 </div>
 
 <script>
 const DATA = ${JSON.stringify(data)};
-const S = { idx: 0, cells: [], marks: [], mode: 'fill', startedAt: 0, timerId: null, wrong: new Set() };
+const S = { pack: 0, idx: 0, cells: [], marks: [], mode: 'fill', startedAt: 0, timerId: null, wrong: new Set() };
 
 const $ = (id) => document.getElementById(id);
-const lv = () => DATA.levels[S.idx];
+const P = () => DATA.packs[S.pack];
+const lv = () => P().levels[S.idx];
 
-function savedKey(i) { return 'nono:' + DATA.pack_id + ':' + DATA.levels[i].level_id; }
+function savedKey(i) { return 'nono:' + P().pack_id + ':' + P().levels[i].level_id; }
 
 function loadLevel(i) {
   S.idx = i;
-  const level = DATA.levels[i];
+  const level = P().levels[i];
   S.cells = new Array(level.rows * level.cols).fill(0);
   S.marks = new Array(level.rows * level.cols).fill(0);
   S.wrong = new Set();
@@ -161,7 +199,7 @@ function loadLevel(i) {
   }
   S.startedAt = Date.now();
   $('lvidx').textContent = String(i + 1);
-  $('lvtot').textContent = String(DATA.levels.length);
+  $('lvtot').textContent = String(P().levels.length);
   $('lvname').textContent = level.level_id;
   $('lvtier').textContent = level.difficulty_tier;
   $('lvpattern').textContent = level.pattern_label || level.pattern || '—';
@@ -299,8 +337,8 @@ $('reset').addEventListener('click', () => {
   render();
   $('toast').textContent = '已清空本关。';
 });
-$('prev').addEventListener('click', () => loadLevel((S.idx + DATA.levels.length - 1) % DATA.levels.length));
-$('next').addEventListener('click', () => loadLevel((S.idx + 1) % DATA.levels.length));
+$('prev').addEventListener('click', () => loadLevel((S.idx + P().levels.length - 1) % P().levels.length));
+$('next').addEventListener('click', () => loadLevel((S.idx + 1) % P().levels.length));
 $('modeFill').addEventListener('click', () => setMode('fill'));
 $('modeMark').addEventListener('click', () => setMode('mark'));
 function setMode(m) {
@@ -309,8 +347,36 @@ function setMode(m) {
   $('modeMark').classList.toggle('on', m === 'mark');
 }
 
-$('meta').textContent = DATA.pack_id + ' · 收录 ' + DATA.levels.length + '/' + DATA.total_count + ' 关 · ruleset ' + DATA.ruleset_hash.slice(0, 14) + '…';
-$('solver').textContent = DATA.solver_version;
+function refreshPackMeta() {
+  const p = P();
+  $('meta').textContent = p.pack_id + ' · 收录 ' + p.levels.length + '/' + p.total_count + ' 关 · ruleset ' + p.ruleset_hash.slice(0, 14) + '…';
+  $('solver').textContent = p.solver_version;
+  const gate = p.gate;
+  $('gate').textContent = gate
+    ? '包校验 ' + (gate.pass ? 'PASS' : 'FAIL') + ' · block ' + gate.block + ' / warn ' + gate.warn + ' / info ' + gate.info
+    : '包校验 无报告';
+  $('gate').style.color = gate && !gate.pass ? 'var(--wrong)' : '';
+}
+
+function initPacks() {
+  const sel = $('packsel');
+  sel.innerHTML = '';
+  DATA.packs.forEach((p, i) => {
+    const o = document.createElement('option');
+    o.value = String(i);
+    o.textContent = p.pack_id + '（' + p.total_count + ' 关 / 收录 ' + p.levels.length + '）';
+    sel.appendChild(o);
+  });
+  sel.addEventListener('change', () => {
+    S.pack = Number(sel.value);
+    S.idx = 0;
+    refreshPackMeta();
+    loadLevel(0);
+  });
+}
+
+initPacks();
+refreshPackMeta();
 loadLevel(0);
 </script>
 </body>
@@ -319,4 +385,4 @@ loadLevel(0);
 
 fs.mkdirSync(path.join(ROOT, 'app'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'app', 'nonogram.html'), html, 'utf8');
-console.log(JSON.stringify({ out: 'app/nonogram.html', levels: picked.length, bytes: Buffer.byteLength(html), pack: data.pack_id }));
+console.log(JSON.stringify({ out: 'app/nonogram.html', packs: packs.map((p) => ({ pack: p.pack_id, levels: p.levels.length, gate: p.gate })), bytes: Buffer.byteLength(html) }));

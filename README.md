@@ -21,7 +21,8 @@ node tools/build-corpus.mjs nonogram --count 100 --pack 01 --sizes 15,15,15,10
 node tools/build-corpus.mjs sudoku --count 100 --pack 01
 node tools/build-corpus.mjs sokoban --count 24 --pack 01 --sizes 10,11
 node tools/forge.mjs check levels/nonogram/pack-01                   # 集级门禁
-node tools/forge.mjs verify levels/nonogram/pack-01                  # 用当前求解器复算
+node tools/forge.mjs verify levels/nonogram/pack-01                  # 用当前求解器复算（预算默认 2000 ms）
+node tools/forge.mjs verify levels/sokoban/pack-01 --max-ms 4000     # 复算并把预算抬到 4 s
 node tools/bench.mjs                                                 # 逐关耗时与一致率
 node tools/probe-sokoban-hard.mjs                                    # 推箱子性能墙探针（12×12 四箱）
 node tools/probe-rate.mjs 11 3 8 15                                  # 产出率与拒收分布统计

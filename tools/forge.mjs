@@ -48,7 +48,8 @@ function cmdVerify(argv) {
   const rejectedByBudget = [];
   const levels = pack.puzzles.levels;
   // 门禁与 verify 用固定预算（候选生成阶段才允许放大预算）；超预算单独记，不算「证明失败」
-  const VERIFY_BUDGET = { maxMs: 2000 };
+  const maxMsArg = argv.indexOf('--max-ms');
+  const VERIFY_BUDGET = { maxMs: maxMsArg >= 0 ? Number(argv[maxMsArg + 1]) || 2000 : 2000 };
   if (pack.manifest.ruleset_hash !== adapter.rulesetHash) {
     problems.push({ level_id: null, issue: 'ruleset_hash 与当前求解器不一致（判据变了）' });
   }
@@ -89,6 +90,7 @@ function cmdVerify(argv) {
         levels: levels.length,
         problems: problems.length,
         rejected_by_budget: rejectedByBudget.length,
+        budget_ms: VERIFY_BUDGET.maxMs,
         details: problems,
         budget_details: rejectedByBudget,
       },
@@ -107,7 +109,7 @@ function cmdBuild(argv) {
 function usage() {
   console.log(`用法：
   node tools/forge.mjs check <packDir> [--json]   集级门禁（重号/断崖/重复/泄露/容量）
-  node tools/forge.mjs verify <packDir>           用当前求解器复算全部 solution_hash 与难度档
+  node tools/forge.mjs verify <packDir> [--max-ms N]  用当前求解器复算全部 solution_hash 与难度档（默认预算 2000 ms）
   node tools/forge.mjs build <type> --count N --pack NN [--sizes 15,10]   生成语料包`);
 }
 

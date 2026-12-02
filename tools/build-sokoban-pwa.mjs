@@ -1,33 +1,45 @@
 // 生成推箱子单文件 PWA：把 pack-01 的题面与最优推法内联进一个 html。
 // 用法：node tools/build-sokoban-pwa.mjs [--pack 01] [--out app/sokoban.html]
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const args = process.argv.slice(2);
-const getArg = (name, fallback) => {
-  const i = args.indexOf('--' + name);
-  return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
-};
-const pack = String(getArg('pack', '01')).padStart(2, '0');
-const out = resolve(root, getArg('out', 'app/sokoban.html'));
+const out = resolve(root, 'app/sokoban.html');
 
-const puzzles = JSON.parse(readFileSync(resolve(root, `levels/sokoban/pack-${pack}/puzzles.json`), 'utf8'));
-const answers = JSON.parse(readFileSync(resolve(root, `answers/sokoban/pack-${pack}.json`), 'utf8'));
+function loadPack(name) {
+  const puzzles = JSON.parse(readFileSync(resolve(root, `levels/sokoban/${name}/puzzles.json`), 'utf8'));
+  const answers = JSON.parse(readFileSync(resolve(root, `answers/sokoban/${name}.json`), 'utf8'));
+  const levels = puzzles.levels.map((lv) => {
+    const plan = (answers[lv.level_id] || {}).plan || [];
+    return {
+      level_id: lv.level_id,
+      rows: lv.rows,
+      cols: lv.cols,
+      tier: lv.difficulty_tier,
+      map: lv.map,
+      pushes: plan.filter((s) => s.dir).length,
+      plan: plan.map((s) => ({ box: s.box, dest: s.dest, dir: s.dir })),
+    };
+  });
+  let gate = null;
+  try {
+    const s = JSON.parse(readFileSync(resolve(root, `levels/sokoban/${name}/report.json`), 'utf8')).summary || {};
+    gate = { pass: s.passed !== false && (s.block || 0) === 0, block: s.block || 0, warn: s.warn || 0, info: s.info || 0 };
+  } catch { gate = null; }
+  const tiers = {};
+  for (const lv of puzzles.levels) tiers[lv.difficulty_tier] = (tiers[lv.difficulty_tier] || 0) + 1;
+  return { pack: puzzles.pack_id, solver: puzzles.solver_version, ruleset: puzzles.ruleset_hash, total: puzzles.level_count, gate, tiers, levels };
+}
 
-const levels = puzzles.levels.map((lv) => {
-  const plan = (answers[lv.level_id] || {}).plan || [];
-  return {
-    level_id: lv.level_id,
-    rows: lv.rows,
-    cols: lv.cols,
-    tier: lv.difficulty_tier,
-    map: lv.map,
-    pushes: plan.filter((s) => s.dir).length,
-    plan: plan.map((s) => ({ box: s.box, dest: s.dest, dir: s.dir })),
-  };
-});
+const packs = [];
+for (const name of readdirSync(resolve(root, 'levels/sokoban'))) {
+  if (!/^pack-\d+$/.test(name)) continue;
+  const need = [resolve(root, `levels/sokoban/${name}/puzzles.json`), resolve(root, `answers/sokoban/${name}.json`)];
+  if (!need.every((p) => existsSync(p))) continue;
+  packs.push(loadPack(name));
+}
+if (!packs.length) throw new Error('没有可用的推箱子关卡包');
 
 const html = `<!doctype html><html lang="zh-CN">
 <meta charset="utf-8">
@@ -78,6 +90,7 @@ const html = `<!doctype html><html lang="zh-CN">
     color: var(--dim);
   }
   .pill b { color: var(--text); font-weight: 600; }
+  select { background: transparent; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 2px 5px; font-size: 12px; }
   .stage { display: grid; grid-template-columns: max-content max-content; gap: 18px; align-items: start; }
   .board {
     display: grid;
@@ -157,6 +170,10 @@ const html = `<!doctype html><html lang="zh-CN">
     <button id="next">下一关 →</button>
   </div>
   <div class="bar">
+    <span class="pill">关卡集 <select id="packsel"></select></span>
+    <span class="pill" id="gate">—</span>
+  </div>
+  <div class="bar">
     <button id="undo">撤回</button>
     <button id="reset">重来</button>
     <button id="demo">看演示</button>
@@ -189,16 +206,17 @@ const html = `<!doctype html><html lang="zh-CN">
 </div>
 
 <script>
-const DATA = ${JSON.stringify({ pack: puzzles.pack_id, solver: puzzles.solver_version, ruleset: puzzles.ruleset_hash, total: puzzles.level_count, levels }, null, 0)};
+const DATA = ${JSON.stringify({ packs }, null, 0)};
 
 const DELTA = { U: [-1, 0], D: [1, 0], L: [0, -1], R: [0, 1] };
 const OPP = { U: 'D', D: 'U', L: 'R', R: 'L' };
 const $ = (id) => document.getElementById(id);
 
-const S = { idx: 0, cells: [], boxes: new Set(), goals: new Set(), player: 0, pushes: 0, moves: 0, history: [], playing: false, timer: null };
+const S = { pack: 0, idx: 0, cells: [], boxes: new Set(), goals: new Set(), player: 0, pushes: 0, moves: 0, history: [], playing: false, timer: null };
+const P = () => DATA.packs[S.pack];
 let swipe = null;
 
-function lv() { return DATA.levels[S.idx]; }
+function lv() { return P().levels[S.idx]; }
 
 function parse(m) {
   const rows = m.length, cols = m[0].length;
@@ -221,7 +239,7 @@ function parse(m) {
 
 function loadLevel(idx) {
   stopDemo();
-  S.idx = (idx + DATA.levels.length) % DATA.levels.length;
+  S.idx = (idx + P().levels.length) % P().levels.length;
   const state = parse(lv().map);
   S.rows = state.rows; S.cols = state.cols;
   S.cells = state.cells;
@@ -234,7 +252,7 @@ function loadLevel(idx) {
   $('lvname').textContent = lv().level_id;
   $('lvtier').textContent = lv().tier;
   $('best').textContent = String(lv().pushes);
-  $('counter').innerHTML = '第 <b>' + (S.idx + 1) + ' / ' + DATA.levels.length + '</b> 关';
+  $('counter').innerHTML = '第 <b>' + (S.idx + 1) + ' / ' + P().levels.length + '</b> 关';
   render();
   $('board').focus();
 }
@@ -443,7 +461,29 @@ $('undo').addEventListener('click', undo);
 $('reset').addEventListener('click', () => loadLevel(S.idx));
 $('demo').addEventListener('click', startDemo);
 
-$('meta').textContent = DATA.pack + ' · 收录 ' + DATA.levels.length + '/' + DATA.total + ' 关 · ruleset ' + DATA.ruleset.slice(0, 14) + '… · ' + DATA.solver;
+function refreshPackMeta() {
+  const p = P();
+  $('meta').textContent = p.pack + ' · 收录 ' + p.levels.length + '/' + p.total + ' 关 · ruleset ' + p.ruleset.slice(0, 14) + '… · ' + p.solver;
+  $('gate').textContent = p.gate
+    ? '包校验 ' + (p.gate.pass ? 'PASS' : 'FAIL') + ' · block ' + p.gate.block + ' / warn ' + p.gate.warn + ' / info ' + p.gate.info
+    : '包校验 无报告';
+  $('gate').style.color = p.gate && !p.gate.pass ? 'var(--wrong)' : '';
+}
+
+const sel = $('packsel');
+DATA.packs.forEach((p, i) => {
+  const o = document.createElement('option');
+  o.value = String(i);
+  o.textContent = p.pack + '（' + p.total + ' 关）';
+  sel.appendChild(o);
+});
+sel.addEventListener('change', () => {
+  S.pack = Number(sel.value);
+  S.idx = 0;
+  refreshPackMeta();
+  loadLevel(0);
+});
+refreshPackMeta();
 loadLevel(0);
 </script>
 </body>
@@ -452,4 +492,4 @@ loadLevel(0);
 
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, html);
-console.log(JSON.stringify({ out: `app/${out.split(/[\\/]/).pop()}`, levels: levels.length, bytes: Buffer.byteLength(html), pack: puzzles.pack_id, withPlan: levels.filter((l) => l.plan.length).length }));
+console.log(JSON.stringify({ out: `app/${out.split(/[\\/]/).pop()}`, packs: packs.map((p) => ({ pack: p.pack, levels: p.levels.length, gate: p.gate })), bytes: Buffer.byteLength(html) }));
