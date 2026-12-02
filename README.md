@@ -16,14 +16,15 @@ F0（进行中）：数织（发布面第一种）+ 数独（基线，不打包�
 ## 运行方式
 
 ```bash
-npm test                                                             # 25 项单测
+npm test                                                             # 28 项单测
 node tools/build-corpus.mjs nonogram --count 100 --pack 01 --sizes 15,15,15,10
 node tools/build-corpus.mjs sudoku --count 100 --pack 01
-node tools/build-corpus.mjs sokoban --count 24 --pack 01 --sizes 10,11,12
+node tools/build-corpus.mjs sokoban --count 24 --pack 01 --sizes 10,11
 node tools/forge.mjs check levels/nonogram/pack-01                   # 集级门禁
 node tools/forge.mjs verify levels/nonogram/pack-01                  # 用当前求解器复算
 node tools/bench.mjs                                                 # 逐关耗时与一致率
 node tools/probe-sokoban-hard.mjs                                    # 推箱子性能墙探针（12×12 四箱）
+node tools/probe-rate.mjs 11 3 8 15                                  # 产出率与拒收分布统计
 ```
 
 产物：
@@ -41,8 +42,8 @@ index/solution-hashes.json            跨包解哈希索引（查重用）
 
 ```
 src/core/        hash / rng / difficulty / contract / oracle / gate / manifest
-src/types/       nonogram（含参数化图案库）/ sudoku（基线）/ sokoban（搜索型：推箱 BFS + 反向拉箱生成）
-tools/           build-corpus / forge（check·verify·build）/ bench / probe-sokoban-hard
+src/types/       nonogram（含参数化图案库）/ sudoku（基线）/ sokoban（搜索型：推箱 BFS + 反向拉箱生成 + 五种底板模板）
+tools/           build-corpus / forge（check·verify·build）/ bench / probe-sokoban-hard / probe-rate / probe-templates / sweep-sokoban
 ```
 
 ## 参考来源
