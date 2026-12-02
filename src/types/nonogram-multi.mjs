@@ -6,7 +6,7 @@ import * as base from './nonogram.mjs';
 
 export const TYPE = 'nonogram-multi';
 export const SOLVER_VERSION = base.SOLVER_VERSION;
-export const MAX_SOLUTIONS = 8;
+export const MAX_SOLUTIONS = 12;
 
 export const RULESET = Object.freeze({
   ...base.RULESET,
@@ -20,7 +20,7 @@ export const capabilities = Object.freeze({
   uniqueness: 'bounded-multi',
   maxSolutions: MAX_SOLUTIONS,
   noGuess: false,
-  noGuessReason: '设计族题面在行传播下欠定，通关需要试探；解数上限 8',
+  noGuessReason: '设计族题面在行传播下欠定，通关需要试探；解数上限 12',
   minimize: 'none',
   minimizeReason: '多解题删线索会改变解集，不做极小化',
 });

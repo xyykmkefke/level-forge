@@ -200,7 +200,7 @@ const html = `<!doctype html><html lang="zh-CN">
   <div class="done" id="done"></div>
 
   <div class="note">
-    数据来自 levels/sokoban/pack-01（24 关，含最优推法，仅供本地验证）；求解器 sokoban-solver/0.2.0。<br>
+    数据来自 levels/sokoban/<span id="srcpack">pack-01</span>（<span id="srccount">24</span> 关，含最优推法，仅供本地验证）；求解器 sokoban-solver/0.2.0。<br>
     单文件、零外部请求；「看演示」按求解器给出的推法逐步播放。
   </div>
 </div>
@@ -464,6 +464,8 @@ $('demo').addEventListener('click', startDemo);
 function refreshPackMeta() {
   const p = P();
   $('meta').textContent = p.pack + ' · 收录 ' + p.levels.length + '/' + p.total + ' 关 · ruleset ' + p.ruleset.slice(0, 14) + '… · ' + p.solver;
+  $('srcpack').textContent = p.pack.replace('sokoban-', '');
+  $('srccount').textContent = p.levels.length;
   $('gate').textContent = p.gate
     ? '包校验 ' + (p.gate.pass ? 'PASS' : 'FAIL') + ' · block ' + p.gate.block + ' / warn ' + p.gate.warn + ' / info ' + p.gate.info
     : '包校验 无报告';

@@ -1,0 +1,58 @@
+{
+  "pack_id": "nonogram-multi-pack-04",
+  "type": "nonogram-multi",
+  "thresholds": {
+    "maxTierDrop": 2,
+    "similarityWarn": 0.8,
+    "crossSizeWarn": 0.9,
+    "maxLevelsPerShard": 100,
+    "maxShardBytes": 524288
+  },
+  "summary": {
+    "block": 0,
+    "warn": 0,
+    "info": 6,
+    "passed": true
+  },
+  "checks": [
+    {
+      "id": "duplicate-solution",
+      "severity": "info",
+      "message": "包内无重复解（24 关）",
+      "details": {}
+    },
+    {
+      "id": "difficulty-cliff",
+      "severity": "info",
+      "message": "难度曲线无断崖（相邻差分 ≤ 2 档）",
+      "details": {}
+    },
+    {
+      "id": "theme-repeat",
+      "severity": "info",
+      "message": "图案无高相似对（阈值 0.8）",
+      "details": {}
+    },
+    {
+      "id": "theme-repeat-cross-size",
+      "severity": "info",
+      "message": "跨尺寸图案无高相似对（阈值 0.9）",
+      "details": {}
+    },
+    {
+      "id": "answer-leak",
+      "severity": "info",
+      "message": "题面数据不含答案指纹，也不含 solution/answers 字段",
+      "details": {}
+    },
+    {
+      "id": "shard-capacity",
+      "severity": "info",
+      "message": "容量合规：24 关 / 24073B",
+      "details": {
+        "level_count": 24,
+        "bytes": 24073
+      }
+    }
+  ]
+}

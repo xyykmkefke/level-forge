@@ -93,7 +93,7 @@ const TYPE_MAP = {
   nonogram: { adapter: nonogram, build: buildNonogram },
   sokoban: {
     adapter: sokoban,
-    build: ({ count, sizes }) => {
+    build: ({ count, sizes, pack, seedBase }) => {
       const candidates = [];
       const prints = [];
       const hashes = new Set();
@@ -112,7 +112,7 @@ const TYPE_MAP = {
           const boxes = rows >= 12 ? 4 : rows >= 11 ? 3 : 2;
           const g = sokoban.generate({
             // 同尺寸换不同种子前缀，避免和上一尺寸复用同一条随机流
-            seed: `sokoban-${rows}-${made}-${tries}`,
+            seed: `sokoban-${pack}-${seedBase}-${rows}-${made}-${tries}`,
             rows,
             cols: rows,
             boxes,
@@ -135,7 +135,8 @@ const TYPE_MAP = {
           }
           const fp = sokoban.fingerprint(g.solution);
           // 指纹现在是「盘面规模+箱数+推箱方向序列」，看的是玩法重复而不是墙形
-          if (prints.some((p) => similarity(p.fp, fp) >= 0.85) || hashes.has(j.solutionHash)) {
+          // 0.8 与门禁 warn 阈值对齐：0.85 会放过 0.80–0.84 的近似关，扩量时会出现连续同型
+          if (prints.some((p) => similarity(p.fp, fp) >= 0.8) || hashes.has(j.solutionHash)) {
             stats.duplicates++;
             continue;
           }
