@@ -20,7 +20,18 @@ export function judge(adapter, { puzzle, solution, minimize = true, nodeCap = 50
   let count = null;
   let nodes = null;
   let exhausted = null;
-  if (caps.uniqueness === 'plan-count') {
+  if (caps.uniqueness === 'bounded-multi') {
+    // 多解口径：答案自身必须满足线索，且解数有界（≤ maxSolutions）；不要求传播唯一
+    method = 'bounded-count';
+    const seedCells = adapter.initialCells ? adapter.initialCells(solution) : undefined;
+    const self = adapter.propagate(puzzle, seedCells ? { cells: seedCells } : undefined);
+    const selfOk = !self.contradiction && self.solution && adapter.fingerprint(self.solution) === target;
+    const res = adapter.countSolutions(puzzle, { limit: caps.maxSolutions + 1, nodeCap });
+    count = res.count;
+    nodes = res.nodes;
+    exhausted = res.exhausted;
+    uniqueOk = Boolean(selfOk) && res.exhausted && res.count <= caps.maxSolutions;
+  } else if (caps.uniqueness === 'plan-count') {
     // 搜索型：唯一性 = 最短解序列唯一，只能靠计数
     method = 'plan-count';
     const res = adapter.countSolutions(puzzle, { limit: 2, nodeCap });

@@ -1,0 +1,338 @@
+{
+  "pack_id": "nonogram-multi-pack-01",
+  "type": "nonogram-multi",
+  "level_count": 14,
+  "ruleset_hash": "sha256:f9bcffa3e1ea2ad09871ad80d6c2309ee05fc5729bd0e97276727821c8f48e4a",
+  "solver_version": "nonogram-solver/0.1.0",
+  "generator_version": "level-forge/0.1.0",
+  "created_at": "2026-12-02T11:07:08.505Z",
+  "difficulty_curve": {
+    "tiers": {
+      "D1": 14
+    }
+  },
+  "levels": [
+    {
+      "index": 0,
+      "level_id": "nonogram-multi-p01-001",
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "solution_hash": "sha256:5ead8b36a497f96d66e8ae91ba4d7c61062d24a55dadb284c7b898e92e0a46a2",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.92,
+        "unknownAtFixpoint": 2,
+        "clueCount": 12,
+        "solvedByPropagation": false,
+        "matchesTarget": true,
+        "solutionCount": 3,
+        "boundedMulti": true
+      },
+      "retired": false
+    },
+    {
+      "index": 1,
+      "level_id": "nonogram-multi-p01-002",
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "solution_hash": "sha256:8ff0dbc14a1215f3ce10e99fe6483f99566dc9912a4d009f0e4494a039ee4e0d",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.92,
+        "unknownAtFixpoint": 2,
+        "clueCount": 9,
+        "solvedByPropagation": false,
+        "matchesTarget": true,
+        "solutionCount": 3,
+        "boundedMulti": true
+      },
+      "retired": false
+    },
+    {
+      "index": 2,
+      "level_id": "nonogram-multi-p01-003",
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "solution_hash": "sha256:f5baa3f9a2b697fd196c162440a6329a57c8f2e41cbca801cecbc6c8a93969d0",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.92,
+        "unknownAtFixpoint": 3,
+        "clueCount": 12,
+        "solvedByPropagation": false,
+        "matchesTarget": true,
+        "solutionCount": 6,
+        "boundedMulti": true
+      },
+      "retired": false
+    },
+    {
+      "index": 3,
+      "level_id": "nonogram-multi-p01-004",
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "solution_hash": "sha256:ee08b47ee69f5879561fe8b1df1a754ad21d2fb8613272a82f23fa1035510703",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.9,
+        "unknownAtFixpoint": 3,
+        "clueCount": 21,
+        "solvedByPropagation": false,
+        "matchesTarget": true,
+        "solutionCount": 8,
+        "boundedMulti": true
+      },
+      "retired": false
+    },
+    {
+      "index": 4,
+      "level_id": "nonogram-multi-p01-005",
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "solution_hash": "sha256:fde849eb8fa1aebe7bbd6f92073d54850da33ec11b2a38c1a41fb221e15c7b64",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.88,
+        "unknownAtFixpoint": 2,
+        "clueCount": 20,
+        "solvedByPropagation": false,
+        "matchesTarget": true,
+        "solutionCount": 3,
+        "boundedMulti": true
+      },
+      "retired": false
+    },
+    {
+      "index": 5,
+      "level_id": "nonogram-multi-p01-006",
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "solution_hash": "sha256:4df5e57702d5169900e220b64030186a9b5360d0ec2f9cf0e2207f6d0c15c04c",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.85,
+        "unknownAtFixpoint": 3,
+        "clueCount": 18,
+        "solvedByPropagation": false,
+        "matchesTarget": true,
+        "solutionCount": 8,
+        "boundedMulti": true
+      },
+      "retired": false
+    },
+    {
+      "index": 6,
+      "level_id": "nonogram-multi-p01-007",
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "solution_hash": "sha256:42ea01b850157eb76b563e5fcdd7fb4f24dd5de362efc04100ce2adaf6fd12ec",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.81,
+        "unknownAtFixpoint": 1,
+        "clueCount": 15,
+        "solvedByPropagation": false,
+        "matchesTarget": true,
+        "solutionCount": 2,
+        "boundedMulti": true
+      },
+      "retired": false
+    },
+    {
+      "index": 7,
+      "level_id": "nonogram-multi-p01-008",
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "solution_hash": "sha256:a96a7a4420feb513f2f29bae1141763b674361f4485b890343b92a177c8d00b5",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.81,
+        "unknownAtFixpoint": 1,
+        "clueCount": 15,
+        "solvedByPropagation": false,
+        "matchesTarget": true,
+        "solutionCount": 2,
+        "boundedMulti": true
+      },
+      "retired": false
+    },
+    {
+      "index": 8,
+      "level_id": "nonogram-multi-p01-009",
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "solution_hash": "sha256:eabcb36dbffc5cddeff1f26a982875cafafcd9aaab6b8447d524d99cb2b370a3",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.8,
+        "unknownAtFixpoint": 2,
+        "clueCount": 16,
+        "solvedByPropagation": false,
+        "matchesTarget": true,
+        "solutionCount": 3,
+        "boundedMulti": true
+      },
+      "retired": false
+    },
+    {
+      "index": 9,
+      "level_id": "nonogram-multi-p01-010",
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "solution_hash": "sha256:da3ab8a7cf06ab8eac41505e0d4b1894b62b8c369cf76319c7656efb4a826560",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.79,
+        "unknownAtFixpoint": 4,
+        "clueCount": 20,
+        "solvedByPropagation": false,
+        "matchesTarget": true,
+        "solutionCount": 8,
+        "boundedMulti": true
+      },
+      "retired": false
+    },
+    {
+      "index": 10,
+      "level_id": "nonogram-multi-p01-011",
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "solution_hash": "sha256:9673c3c10278b89ca3ffcc3a9a17b0cfa395e1478b64b9b346f444743d1151ec",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.75,
+        "unknownAtFixpoint": 2,
+        "clueCount": 22,
+        "solvedByPropagation": false,
+        "matchesTarget": true,
+        "solutionCount": 4,
+        "boundedMulti": true
+      },
+      "retired": false
+    },
+    {
+      "index": 11,
+      "level_id": "nonogram-multi-p01-012",
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "solution_hash": "sha256:4a187decbb8313e9e69817cb7bbcf20794694c5bd5ff1bf8cb54cdcc67fa3ae3",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.72,
+        "unknownAtFixpoint": 3,
+        "clueCount": 19,
+        "solvedByPropagation": false,
+        "matchesTarget": true,
+        "solutionCount": 6,
+        "boundedMulti": true
+      },
+      "retired": false
+    },
+    {
+      "index": 12,
+      "level_id": "nonogram-multi-p01-013",
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "solution_hash": "sha256:88574a7181f0dd7f11006b9176f427b940e73b6b268cac319951bfae024aa541",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.59,
+        "unknownAtFixpoint": 3,
+        "clueCount": 19,
+        "solvedByPropagation": false,
+        "matchesTarget": true,
+        "solutionCount": 6,
+        "boundedMulti": true
+      },
+      "retired": false
+    },
+    {
+      "index": 13,
+      "level_id": "nonogram-multi-p01-014",
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "solution_hash": "sha256:22dc8938ff20e26da2af45f055d4641d81aed4d9bf0e2423493ae8215223c084",
+      "difficulty_tier": "D1",
+      "metrics": {
+        "rounds": 3,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.77,
+        "unknownAtFixpoint": 3,
+        "clueCount": 18,
+        "solvedByPropagation": false,
+        "matchesTarget": true,
+        "solutionCount": 8,
+        "boundedMulti": true
+      },
+      "retired": false
+    }
+  ]
+}

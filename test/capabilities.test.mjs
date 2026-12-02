@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { assertCapabilities, ContractError, MINIMIZE_MODES } from '../src/core/contract.mjs';
 import { judge } from '../src/core/oracle.mjs';
 import { adapter as nonogram } from '../src/types/nonogram.mjs';
+import { adapter as nonogramMulti } from '../src/types/nonogram-multi.mjs';
 import { adapter as sudoku } from '../src/types/sudoku.mjs';
 import { adapter as sokoban, parseMap, solve } from '../src/types/sokoban.mjs';
 
@@ -45,4 +46,23 @@ test('oracle 对 clue-deletion 仍走真实极小化路径', () => {
   assert.equal(j.ok, true);
   assert.equal(typeof j.steps.minimize.attempts, 'number');
   assert.equal(typeof j.steps.minimize.removed, 'number');
+});
+
+test('bounded-multi：解数在 2..maxSolutions 内即通过，不再要求传播唯一', () => {
+  // 3×3 上有两个解：两条对角线各填两格
+  const puzzle = { rows: 3, cols: 3, rowClues: [[1], [], [1]], colClues: [[1], [], [1]] };
+  const solution = { rows: 3, cols: 3, cells: Uint8Array.from([1, 0, 0, 0, 0, 0, 0, 0, 1]) };
+  const j = judge(nonogramMulti, { puzzle, solution, minimize: false });
+  assert.equal(j.steps.unique.ok, true);
+  assert.equal(j.steps.unique.method, 'bounded-count');
+  assert.equal(j.steps.unique.count, 2);
+  assert.equal(j.steps.noguess.applicable, false);
+  assert.equal(j.steps.minimize.applicable, false);
+});
+
+test('bounded-multi 缺 maxSolutions 在装配时被拒', () => {
+  assert.throws(
+    () => assertCapabilities({ uniqueness: 'bounded-multi', noGuess: false, noGuessReason: 'x', minimize: 'none', minimizeReason: 'x' }, 'x'),
+    ContractError,
+  );
 });

@@ -1,0 +1,2661 @@
+{
+  "schema": "level-forge/bundle@1",
+  "pack_id": "nonogram-multi-pack-01",
+  "type": "nonogram-multi",
+  "ruleset_hash": "sha256:f9bcffa3e1ea2ad09871ad80d6c2309ee05fc5729bd0e97276727821c8f48e4a",
+  "solver_version": "nonogram-solver/0.1.0",
+  "level_count": 14,
+  "gate": {
+    "block": 0,
+    "warn": 0,
+    "info": 5,
+    "passed": true
+  },
+  "manifest": {
+    "pack_id": "nonogram-multi-pack-01",
+    "type": "nonogram-multi",
+    "level_count": 14,
+    "fields": null
+  },
+  "levels": [
+    {
+      "level_id": "nonogram-multi-p01-001",
+      "index": 0,
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "difficulty_tier": "D1",
+      "solution_hash": "sha256:5ead8b36a497f96d66e8ae91ba4d7c61062d24a55dadb284c7b898e92e0a46a2",
+      "rows": 10,
+      "cols": 10,
+      "row_clues": [
+        [],
+        [
+          6
+        ],
+        [
+          6
+        ],
+        [
+          6
+        ],
+        [
+          6
+        ],
+        [
+          4
+        ],
+        [
+          4
+        ],
+        [],
+        [],
+        []
+      ],
+      "col_clues": [
+        [],
+        [],
+        [
+          4
+        ],
+        [
+          6
+        ],
+        [
+          6
+        ],
+        [
+          6
+        ],
+        [
+          6
+        ],
+        [
+          4
+        ],
+        [],
+        []
+      ],
+      "pattern": {
+        "family": "heart",
+        "label": "心形",
+        "cells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fillRatio": 0.32
+      },
+      "pattern_label": "心形",
+      "solution_count": 3,
+      "bounded_multi": true,
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.92,
+        "unknownAtFixpoint": 2,
+        "clueCount": 12,
+        "solvedByPropagation": false,
+        "matchesTarget": true,
+        "solutionCount": 3,
+        "boundedMulti": true
+      }
+    },
+    {
+      "level_id": "nonogram-multi-p01-002",
+      "index": 1,
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "difficulty_tier": "D1",
+      "solution_hash": "sha256:8ff0dbc14a1215f3ce10e99fe6483f99566dc9912a4d009f0e4494a039ee4e0d",
+      "rows": 10,
+      "cols": 10,
+      "row_clues": [
+        [],
+        [],
+        [],
+        [
+          1
+        ],
+        [
+          6
+        ],
+        [
+          6
+        ],
+        [],
+        [],
+        [],
+        []
+      ],
+      "col_clues": [
+        [],
+        [],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          2
+        ],
+        [],
+        []
+      ],
+      "pattern": {
+        "family": "arrow",
+        "label": "箭头",
+        "cells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fillRatio": 0.13
+      },
+      "pattern_label": "箭头",
+      "solution_count": 3,
+      "bounded_multi": true,
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.92,
+        "unknownAtFixpoint": 2,
+        "clueCount": 9,
+        "solvedByPropagation": false,
+        "matchesTarget": true,
+        "solutionCount": 3,
+        "boundedMulti": true
+      }
+    },
+    {
+      "level_id": "nonogram-multi-p01-003",
+      "index": 2,
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "difficulty_tier": "D1",
+      "solution_hash": "sha256:f5baa3f9a2b697fd196c162440a6329a57c8f2e41cbca801cecbc6c8a93969d0",
+      "rows": 10,
+      "cols": 10,
+      "row_clues": [
+        [],
+        [],
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          5
+        ],
+        [
+          5
+        ],
+        [
+          5
+        ],
+        [
+          5
+        ],
+        []
+      ],
+      "col_clues": [
+        [],
+        [],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          7
+        ],
+        [
+          6
+        ],
+        [],
+        [],
+        []
+      ],
+      "pattern": {
+        "family": "house",
+        "label": "房子",
+        "cells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fillRatio": 0.31
+      },
+      "pattern_label": "房子",
+      "solution_count": 6,
+      "bounded_multi": true,
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.92,
+        "unknownAtFixpoint": 3,
+        "clueCount": 12,
+        "solvedByPropagation": false,
+        "matchesTarget": true,
+        "solutionCount": 6,
+        "boundedMulti": true
+      }
+    },
+    {
+      "level_id": "nonogram-multi-p01-004",
+      "index": 3,
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "difficulty_tier": "D1",
+      "solution_hash": "sha256:ee08b47ee69f5879561fe8b1df1a754ad21d2fb8613272a82f23fa1035510703",
+      "rows": 10,
+      "cols": 10,
+      "row_clues": [
+        [],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          7
+        ],
+        [
+          6
+        ],
+        []
+      ],
+      "col_clues": [
+        [],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          8
+        ],
+        [],
+        []
+      ],
+      "pattern": {
+        "family": "glyph",
+        "label": "字形-U",
+        "cells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fillRatio": 0.31
+      },
+      "pattern_label": "字形-U",
+      "solution_count": 8,
+      "bounded_multi": true,
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.9,
+        "unknownAtFixpoint": 3,
+        "clueCount": 21,
+        "solvedByPropagation": false,
+        "matchesTarget": true,
+        "solutionCount": 8,
+        "boundedMulti": true
+      }
+    },
+    {
+      "level_id": "nonogram-multi-p01-005",
+      "index": 4,
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "difficulty_tier": "D1",
+      "solution_hash": "sha256:fde849eb8fa1aebe7bbd6f92073d54850da33ec11b2a38c1a41fb221e15c7b64",
+      "rows": 10,
+      "cols": 10,
+      "row_clues": [
+        [],
+        [],
+        [
+          6
+        ],
+        [],
+        [
+          4
+        ],
+        [],
+        [
+          2
+        ],
+        [
+          6
+        ],
+        [],
+        []
+      ],
+      "col_clues": [
+        [],
+        [],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [],
+        []
+      ],
+      "pattern": {
+        "family": "hanzi-wang",
+        "label": "汉字-王",
+        "cells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fillRatio": 0.18
+      },
+      "pattern_label": "汉字-王",
+      "solution_count": 3,
+      "bounded_multi": true,
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.88,
+        "unknownAtFixpoint": 2,
+        "clueCount": 20,
+        "solvedByPropagation": false,
+        "matchesTarget": true,
+        "solutionCount": 3,
+        "boundedMulti": true
+      }
+    },
+    {
+      "level_id": "nonogram-multi-p01-006",
+      "index": 5,
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "difficulty_tier": "D1",
+      "solution_hash": "sha256:4df5e57702d5169900e220b64030186a9b5360d0ec2f9cf0e2207f6d0c15c04c",
+      "rows": 10,
+      "cols": 10,
+      "row_clues": [
+        [],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          6
+        ],
+        [
+          5
+        ],
+        [],
+        []
+      ],
+      "col_clues": [
+        [],
+        [],
+        [
+          7
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          7
+        ],
+        [
+          6
+        ],
+        [],
+        []
+      ],
+      "pattern": {
+        "family": "glyph",
+        "label": "字形-U",
+        "cells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fillRatio": 0.26
+      },
+      "pattern_label": "字形-U",
+      "solution_count": 8,
+      "bounded_multi": true,
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.85,
+        "unknownAtFixpoint": 3,
+        "clueCount": 18,
+        "solvedByPropagation": false,
+        "matchesTarget": true,
+        "solutionCount": 8,
+        "boundedMulti": true
+      }
+    },
+    {
+      "level_id": "nonogram-multi-p01-007",
+      "index": 6,
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "difficulty_tier": "D1",
+      "solution_hash": "sha256:42ea01b850157eb76b563e5fcdd7fb4f24dd5de362efc04100ce2adaf6fd12ec",
+      "rows": 10,
+      "cols": 10,
+      "row_clues": [
+        [],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          7
+        ],
+        []
+      ],
+      "col_clues": [
+        [],
+        [],
+        [
+          8
+        ],
+        [
+          8
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        []
+      ],
+      "pattern": {
+        "family": "glyph",
+        "label": "字形-L",
+        "cells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fillRatio": 0.21
+      },
+      "pattern_label": "字形-L",
+      "solution_count": 2,
+      "bounded_multi": true,
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.81,
+        "unknownAtFixpoint": 1,
+        "clueCount": 15,
+        "solvedByPropagation": false,
+        "matchesTarget": true,
+        "solutionCount": 2,
+        "boundedMulti": true
+      }
+    },
+    {
+      "level_id": "nonogram-multi-p01-008",
+      "index": 7,
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "difficulty_tier": "D1",
+      "solution_hash": "sha256:a96a7a4420feb513f2f29bae1141763b674361f4485b890343b92a177c8d00b5",
+      "rows": 10,
+      "cols": 10,
+      "row_clues": [
+        [],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          7
+        ],
+        []
+      ],
+      "col_clues": [
+        [],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          8
+        ],
+        [
+          8
+        ],
+        [],
+        []
+      ],
+      "pattern": {
+        "family": "glyph",
+        "label": "字形-L",
+        "cells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fillRatio": 0.21
+      },
+      "pattern_label": "字形-L",
+      "solution_count": 2,
+      "bounded_multi": true,
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.81,
+        "unknownAtFixpoint": 1,
+        "clueCount": 15,
+        "solvedByPropagation": false,
+        "matchesTarget": true,
+        "solutionCount": 2,
+        "boundedMulti": true
+      }
+    },
+    {
+      "level_id": "nonogram-multi-p01-009",
+      "index": 8,
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "difficulty_tier": "D1",
+      "solution_hash": "sha256:eabcb36dbffc5cddeff1f26a982875cafafcd9aaab6b8447d524d99cb2b370a3",
+      "rows": 10,
+      "cols": 10,
+      "row_clues": [
+        [],
+        [
+          8
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        []
+      ],
+      "col_clues": [
+        [],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          8
+        ],
+        [
+          8
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        []
+      ],
+      "pattern": {
+        "family": "glyph",
+        "label": "字形-T",
+        "cells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fillRatio": 0.22
+      },
+      "pattern_label": "字形-T",
+      "solution_count": 3,
+      "bounded_multi": true,
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.8,
+        "unknownAtFixpoint": 2,
+        "clueCount": 16,
+        "solvedByPropagation": false,
+        "matchesTarget": true,
+        "solutionCount": 3,
+        "boundedMulti": true
+      }
+    },
+    {
+      "level_id": "nonogram-multi-p01-010",
+      "index": 9,
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "difficulty_tier": "D1",
+      "solution_hash": "sha256:da3ab8a7cf06ab8eac41505e0d4b1894b62b8c369cf76319c7656efb4a826560",
+      "rows": 10,
+      "cols": 10,
+      "row_clues": [
+        [],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          8
+        ],
+        []
+      ],
+      "col_clues": [
+        [],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          1
+        ],
+        [
+          8
+        ],
+        [
+          2
+        ],
+        [
+          1
+        ],
+        [
+          4
+        ],
+        [
+          1
+        ],
+        []
+      ],
+      "pattern": {
+        "family": "hanzi-shan",
+        "label": "汉字-山",
+        "cells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fillRatio": 0.21
+      },
+      "pattern_label": "汉字-山",
+      "solution_count": 8,
+      "bounded_multi": true,
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.79,
+        "unknownAtFixpoint": 4,
+        "clueCount": 20,
+        "solvedByPropagation": false,
+        "matchesTarget": true,
+        "solutionCount": 8,
+        "boundedMulti": true
+      }
+    },
+    {
+      "level_id": "nonogram-multi-p01-011",
+      "index": 10,
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "difficulty_tier": "D1",
+      "solution_hash": "sha256:9673c3c10278b89ca3ffcc3a9a17b0cfa395e1478b64b9b346f444743d1151ec",
+      "rows": 10,
+      "cols": 10,
+      "row_clues": [
+        [],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          7
+        ],
+        []
+      ],
+      "col_clues": [
+        [],
+        [],
+        [
+          5
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          8
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          4
+        ],
+        []
+      ],
+      "pattern": {
+        "family": "hanzi-shan",
+        "label": "汉字-山",
+        "cells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fillRatio": 0.23
+      },
+      "pattern_label": "汉字-山",
+      "solution_count": 4,
+      "bounded_multi": true,
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.75,
+        "unknownAtFixpoint": 2,
+        "clueCount": 22,
+        "solvedByPropagation": false,
+        "matchesTarget": true,
+        "solutionCount": 4,
+        "boundedMulti": true
+      }
+    },
+    {
+      "level_id": "nonogram-multi-p01-012",
+      "index": 11,
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "difficulty_tier": "D1",
+      "solution_hash": "sha256:4a187decbb8313e9e69817cb7bbcf20794694c5bd5ff1bf8cb54cdcc67fa3ae3",
+      "rows": 10,
+      "cols": 10,
+      "row_clues": [
+        [],
+        [
+          7
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          6
+        ],
+        [
+          6
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        []
+      ],
+      "col_clues": [
+        [],
+        [],
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          8
+        ],
+        [
+          8
+        ],
+        []
+      ],
+      "pattern": {
+        "family": "glyph",
+        "label": "字形-F",
+        "cells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fillRatio": 0.29
+      },
+      "pattern_label": "字形-F",
+      "solution_count": 6,
+      "bounded_multi": true,
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.72,
+        "unknownAtFixpoint": 3,
+        "clueCount": 19,
+        "solvedByPropagation": false,
+        "matchesTarget": true,
+        "solutionCount": 6,
+        "boundedMulti": true
+      }
+    },
+    {
+      "level_id": "nonogram-multi-p01-013",
+      "index": 12,
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "difficulty_tier": "D1",
+      "solution_hash": "sha256:88574a7181f0dd7f11006b9176f427b940e73b6b268cac319951bfae024aa541",
+      "rows": 10,
+      "cols": 10,
+      "row_clues": [
+        [
+          6
+        ],
+        [
+          6
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          5
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        []
+      ],
+      "col_clues": [
+        [],
+        [],
+        [
+          9
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2
+        ],
+        [],
+        []
+      ],
+      "pattern": {
+        "family": "glyph",
+        "label": "字形-F",
+        "cells": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fillRatio": 0.23
+      },
+      "pattern_label": "字形-F",
+      "solution_count": 6,
+      "bounded_multi": true,
+      "metrics": {
+        "rounds": 2,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.59,
+        "unknownAtFixpoint": 3,
+        "clueCount": 19,
+        "solvedByPropagation": false,
+        "matchesTarget": true,
+        "solutionCount": 6,
+        "boundedMulti": true
+      }
+    },
+    {
+      "level_id": "nonogram-multi-p01-014",
+      "index": 13,
+      "size": {
+        "rows": 10,
+        "cols": 10
+      },
+      "difficulty_tier": "D1",
+      "solution_hash": "sha256:22dc8938ff20e26da2af45f055d4641d81aed4d9bf0e2423493ae8215223c084",
+      "rows": 10,
+      "cols": 10,
+      "row_clues": [
+        [],
+        [
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [],
+        []
+      ],
+      "col_clues": [
+        [],
+        [],
+        [],
+        [
+          7
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          6
+        ],
+        [],
+        []
+      ],
+      "pattern": {
+        "family": "hanzi-ri",
+        "label": "汉字-日",
+        "cells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fillRatio": 0.16
+      },
+      "pattern_label": "汉字-日",
+      "solution_count": 8,
+      "bounded_multi": true,
+      "metrics": {
+        "rounds": 3,
+        "backtracks": 0,
+        "maxDepth": 0,
+        "firstStepRatio": 0.77,
+        "unknownAtFixpoint": 3,
+        "clueCount": 18,
+        "solvedByPropagation": false,
+        "matchesTarget": true,
+        "solutionCount": 8,
+        "boundedMulti": true
+      }
+    }
+  ],
+  "retired": []
+}

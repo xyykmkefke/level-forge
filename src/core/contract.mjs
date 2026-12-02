@@ -16,7 +16,7 @@ export const ADAPTER_METHODS = Object.freeze([
 export class ContractError extends TypeError {}
 
 // 能力位是枚举，不是布尔：oracle 要按「怎么证」分流，而不是按「有没有」。
-export const UNIQUENESS_MODES = Object.freeze(['propagate', 'solver-count', 'plan-count']);
+export const UNIQUENESS_MODES = Object.freeze(['propagate', 'solver-count', 'plan-count', 'bounded-multi']);
 export const MINIMIZE_MODES = Object.freeze(['clue-deletion', 'not-applicable', 'none']);
 
 export function assertCapabilities(caps, type) {
@@ -26,6 +26,9 @@ export function assertCapabilities(caps, type) {
   }
   if (typeof caps.noGuess !== 'boolean') throw new ContractError(`${type}: capabilities.noGuess 必须是布尔`);
   if (caps.noGuess === false && !caps.noGuessReason) throw new ContractError(`${type}: 无猜不成立时必须写 noGuessReason`);
+  if (caps.uniqueness === 'bounded-multi' && !(Number.isInteger(caps.maxSolutions) && caps.maxSolutions > 1)) {
+    throw new ContractError(`${type}: bounded-multi 必须给出整数 maxSolutions（>1）`);
+  }
   if (!MINIMIZE_MODES.includes(caps.minimize)) {
     throw new ContractError(`${type}: capabilities.minimize 必须是 ${MINIMIZE_MODES.join('|')}`);
   }

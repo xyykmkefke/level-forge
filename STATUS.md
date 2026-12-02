@@ -8,7 +8,7 @@
 | 阶段 | 内容 | 状态 |
 |---|---|---|
 | F0 | 三类接入 + 100 关基准语料 + 三件套接口 | **完成**：数织 100 关、数独基线 100 关、推箱子求解器与参数化模板跑通 |
-| F1 | 唯一解 / 无猜 / 极小化三证 | **完成**：三证按类型能力位落地，单测 37 项，三包 verify 0 问题（见 `docs/F1-执行记录.md`） |
+| F1 | 唯一解 / 无猜 / 极小化三证 | **完成**：三证按类型能力位落地，单测 39 项，三包 verify 0 问题（见 `docs/F1-执行记录.md`） |
 | F2 | 难度模型 + 人工计时校准 | 指标已出，阈值未校准 |
 | F3 | 集级门禁 + 资产包 + diff | **完成**：门禁与 two-level manifest、curve.csv 已落地；新增 `tools/export-pack.mjs` 导出版本化 bundle（含 SHA256 校验）与 `tools/diff-pack.mjs`（含 level_id 复用/删除违规检查，自测 PASS）；`pack-02` 真实发布演练跑通（保留 70 / 退役 30 / 新增 30，diff 0 违规） |
 | F4 | PWA + 公开分发 | **部分完成**：数织两个关卡集、推箱子 24 关各有单文件 PWA（私有 dogfood，真实截图验收）；公开分发按立项 §8 私有到 F3 末 |
@@ -18,12 +18,13 @@
 - 数织 `levels/nonogram/pack-01`：100 关（D1 92 / D2 8），gate PASS（0 block / 0 warn），`verify` 0 问题，门禁独立唯一解交叉校验 40/40 一致。
 - 数织 `levels/nonogram/pack-02`：100 活跃关（70 关沿用 p01 + 30 关新 id `p02-101…130`）+ 30 关退役记录，gate PASS（0 block / 13 warn，warn 全为 `theme-repeat`），`verify` 0 问题；`diff-pack` 对 p01 输出新增 30 / 退役 30 / 移除 0 / 变更 0 / 违规 0。
 - 数织 `levels/nonogram/pack-03`：100 活跃关（80 关沿用 p02 + 20 关 `p03-301…320`）+ 20 关退役；diff 0 违规，但新题与旧题相似度 0.84–0.92、warn 37 —— **演练包，质量不达标，暂不发布**。
+- 多解数织 `levels/nonogram-multi/pack-01`（B 口径）：14 关 10×10，解数 2–8（`bounded-multi`，上限 8），gate PASS、`forge verify` 0 问题；资产包 39 328 B。消费方必须按线索校验通关，不能逐格比对答案；详见 `docs/多解数织-2026-12-02.md`。
 - 数独 `levels/sudoku/pack-01`：100 关（D2 26 / D3 68 / D4 6），gate PASS，唯一解交叉校验 100/100 一致；**基线，不打包发布**。
 - 推箱子 `levels/sokoban/pack-01`：24 关（10×10 两箱 12 关、11×11 三箱 12 关，最短推数 10–23，D2 8 / D3 16），gate PASS（0 block / 1 warn）、`verify` 0 问题、`verify`+`check` 3.8 s；**实验语料，不进发布面**。
 - 数织 PWA `app/nonogram.html`：单文件、零外部请求、三个关卡集各抽样 20 关内联题面与答案（含包校验 chip），五轮真实截图验收（`docs/screenshots/`）。
 - 推箱子 PWA `app/sokoban.html`：单文件、24 关题面 + 最优推法，支持键盘/屏幕方向键、撤回、重来、「看演示」按 solver plan 逐步播放并自动判胜，三轮截图验收。
 - 资产包 `dist/<pack_id>/`：数织 p01（150 899 B）、数织 p02（164 508 B）、数织 p03（169 198 B）、数独（135 846 B）、推箱子（19 510 B）各一份 `bundle.json` + `SHA256SUMS`，均不含答案。
-- 单测 37/37（新增 `test/refute.test.mjs`、`test/capabilities.test.mjs`）。
+- 单测 39/39（新增 `test/refute.test.mjs`、`test/capabilities.test.mjs`）。
 
 ## 已知缺口
 
@@ -42,3 +43,4 @@
 ## 待拍板
 
 已全部拍板，口径见 `docs/决策-2026-12-02.md`：①数织不扩有界反证；②数织难度阈值不重标定（92% 落 D1 是语料容易，不是刻度偏低）；③推箱子「拒收候选也记预算」作为报告指标，`verify` 增 `--max-ms`（默认 2 000 ms）；④推数分档采纳临时口径并标注未人工校准。
+

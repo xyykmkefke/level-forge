@@ -1,0 +1,15 @@
+index,level_id,rows,cols,difficulty_tier,rounds,backtracks,first_step_ratio,clue_count
+0,nonogram-multi-p01-001,10,10,D1,2,0,0.92,12
+1,nonogram-multi-p01-002,10,10,D1,2,0,0.92,9
+2,nonogram-multi-p01-003,10,10,D1,2,0,0.92,12
+3,nonogram-multi-p01-004,10,10,D1,2,0,0.9,21
+4,nonogram-multi-p01-005,10,10,D1,2,0,0.88,20
+5,nonogram-multi-p01-006,10,10,D1,2,0,0.85,18
+6,nonogram-multi-p01-007,10,10,D1,2,0,0.81,15
+7,nonogram-multi-p01-008,10,10,D1,2,0,0.81,15
+8,nonogram-multi-p01-009,10,10,D1,2,0,0.8,16
+9,nonogram-multi-p01-010,10,10,D1,2,0,0.79,20
+10,nonogram-multi-p01-011,10,10,D1,2,0,0.75,22
+11,nonogram-multi-p01-012,10,10,D1,2,0,0.72,19
+12,nonogram-multi-p01-013,10,10,D1,2,0,0.59,19
+13,nonogram-multi-p01-014,10,10,D1,3,0,0.77,18

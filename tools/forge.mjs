@@ -7,11 +7,12 @@ import { readPack, readIndex } from '../src/core/manifest.mjs';
 import { checkPack } from '../src/core/gate.mjs';
 import { tierFor } from '../src/core/difficulty.mjs';
 import { adapter as nonogram } from '../src/types/nonogram.mjs';
+import { adapter as nonogramMulti } from '../src/types/nonogram-multi.mjs';
 import { adapter as sudoku } from '../src/types/sudoku.mjs';
 import { adapter as sokoban } from '../src/types/sokoban.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ADAPTERS = { nonogram, sudoku, sokoban };
+const ADAPTERS = { nonogram, 'nonogram-multi': nonogramMulti, sudoku, sokoban };
 
 function packNumber(packId) {
   return String(packId).split('-').pop();
@@ -44,6 +45,7 @@ function cmdVerify(argv) {
   const packDir = path.resolve(ROOT, argv[0] || '');
   const pack = readPack(packDir);
   const adapter = ADAPTERS[pack.puzzles.type];
+  const answers = loadAnswers(pack.puzzles);
   const problems = [];
   const rejectedByBudget = [];
   const levels = pack.puzzles.levels;
@@ -58,6 +60,24 @@ function cmdVerify(argv) {
   }
   for (const lv of levels) {
     const puzzle = adapter.unpackPuzzle(lv);
+    const m = pack.manifest.levels.find((x) => x.level_id === lv.level_id);
+    if (adapter.capabilities?.uniqueness === 'bounded-multi') {
+      const ans = answers[lv.level_id];
+      if (!ans) { problems.push({ level_id: lv.level_id, issue: '多解包缺答案，无法复算' }); continue; }
+      const self = adapter.propagate(puzzle, { cells: adapter.initialCells(ans) });
+      if (!self.solved || self.contradiction) { problems.push({ level_id: lv.level_id, issue: '答案本身不满足线索' }); continue; }
+      const hash = adapter.hashSolution(self.solution);
+      if (hash !== lv.solution_hash) problems.push({ level_id: lv.level_id, issue: `solution_hash 复算不一致（${hash} ≠ ${lv.solution_hash}）` });
+      const cnt = adapter.countSolutions(puzzle, { limit: adapter.capabilities.maxSolutions + 1, nodeCap: 200000 });
+      if (!cnt.exhausted || cnt.count < 2 || cnt.count > adapter.capabilities.maxSolutions) {
+        problems.push({ level_id: lv.level_id, issue: `解数复算越界（${cnt.count}，上限 ${adapter.capabilities.maxSolutions}）` });
+      } else if (m) {
+        const metrics = adapter.metrics(puzzle, ans);
+        const tier = metrics.tier ?? tierFor(metrics);
+        if (tier !== m.difficulty_tier) problems.push({ level_id: lv.level_id, issue: `难度档复算漂移：${m.difficulty_tier} → ${tier}` });
+      }
+      continue;
+    }
     const res = adapter.propagate(puzzle, VERIFY_BUDGET);
     if (res.timedOut) {
       rejectedByBudget.push({ level_id: lv.level_id, issue: `求解超出 ${VERIFY_BUDGET.maxMs} ms 预算（rejected_by_budget）` });
@@ -71,7 +91,6 @@ function cmdVerify(argv) {
     if (hash !== lv.solution_hash) {
       problems.push({ level_id: lv.level_id, issue: `solution_hash 复算不一致（${hash} ≠ ${lv.solution_hash}）` });
     }
-    const m = pack.manifest.levels.find((x) => x.level_id === lv.level_id);
     if (m) {
       const metrics = adapter.metrics(puzzle, res.solution);
       const tier = metrics.tier ?? tierFor(metrics);
