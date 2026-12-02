@@ -32,6 +32,9 @@ for (const file of files) {
     if (!rowsN || !colsN || !Number.isFinite(Number(r.seconds))) { skippedBad++; continue; }
     rows.push({
       file: path.basename(file),
+      participant: r.participant || path.basename(file, '.csv').replace(/^multi-calibration-/, ''),
+      order: Number(r.order_index || 0),
+      mode: r.order_mode || 'fixed',
       id: r.level_id,
       size: r.size,
       area: rowsN * colsN,
@@ -82,8 +85,23 @@ const correlations = Object.fromEntries(Object.entries(vars).map(([k, v]) => [
   `${k}_vs_seconds`, { rho: spearman(v, seconds), meets_threshold: Math.abs(spearman(v, seconds)) >= THRESHOLD },
 ]));
 const dist = {};
-for (const r of rows) dist[r.id] = (dist[r.id] || 0) + 1;
-
+const byParticipant = {};
+for (const r of rows) {
+  const key = `${r.participant}:${r.id}`;
+  dist[key] = (dist[key] || 0) + 1;
+  const p = byParticipant[r.participant] || (byParticipant[r.participant] = { n: 0, modes: {}, seconds: [] });
+  p.n++;
+  p.modes[r.mode] = (p.modes[r.mode] || 0) + 1;
+  p.seconds.push(r.seconds);
+}
+for (const p of Object.values(byParticipant)) {
+  p.avg_seconds = Number((p.seconds.reduce((a, b) => a + b, 0) / p.seconds.length).toFixed(1));
+  delete p.seconds;
+}
+const diagnostics = {
+  order_index_vs_seconds: spearman(rows.map((r) => r.order), seconds),
+  note: 'order 相关性用于检查顺序/疲劳偏差；不作为分档维度',
+};
 const report = {
   generated_at: new Date().toISOString(),
   files: files.map((f) => path.basename(f)),
@@ -91,8 +109,10 @@ const report = {
   skipped_giveup: skippedGiveup,
   skipped_invalid: skippedBad,
   threshold: THRESHOLD,
+  participants: byParticipant,
   correlations,
-  per_level_seconds: rows.map((r) => ({ id: r.id, size: r.size, solutions: r.solutions, unknown: r.unknown, clues: r.clues, seconds: r.seconds, checks: r.checks })),
+  diagnostics,
+  per_level_seconds: rows.map((r) => ({ participant: r.participant, order: r.order, mode: r.mode, id: r.id, size: r.size, solutions: r.solutions, unknown: r.unknown, clues: r.clues, seconds: r.seconds, checks: r.checks })),
   duplicate_levels: Object.fromEntries(Object.entries(dist).filter(([, n]) => n > 1)),
   verdict: Object.values(correlations).some((c) => c.meets_threshold)
     ? '至少一个候选维度达到 |rho| >= 0.6，可进入分档讨论（仍需检查样本量与人次差异）'
