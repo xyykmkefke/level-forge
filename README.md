@@ -4,7 +4,7 @@
 
 ## 状态
 
-F1（完成）：数织（发布面第一种）+ 数独（基线，不打包发布）各 100 关；推箱子求解器接入并出了 24 关实验语料（不进发布面）；三证（唯一解 / 无猜 / 极小化）按类型能力位落地，单测 41 项；数织单文件 PWA（三个关卡集各 20 关）已做多轮真实截图验收。B 口径（多解）另立类型 `nonogram-multi`：pack-01 14 关 10×10、pack-02 24 关 12×12、pack-03 24 关 15×15（只采 mosaic，23 D1 / 1 D2），解数均 2–8，按线索校验；10×10 追加 30 万种子零增量，12×12 供给稳定，15×15 只有马赛克族能收满。F3（完成）：资产包导出与包间 diff 已落地，并用 `pack-02` / `pack-03` 两次真实发布演练验证保留/退役/新增迁移（diff 0 违规）与回滚字节一致；`pack-03` 因新题题材重复（52 warn）列为演练包暂不发布。门禁已补跨尺寸相似度告警（0.9，只 warn 不 block），三个数织包分别命中 9 / 23 / 52 warn。详见 `STATUS.md`、`docs/F0-执行记录.md`、`docs/F1-执行记录.md`、`docs/发布演练-2026-12-02.md`、`docs/多解数织-2026-12-02.md`。
+F1（完成）：数织（发布面第一种）+ 数独（基线，不打包发布）各 100 关；推箱子求解器接入并出了 24 关实验语料（不进发布面）；三证（唯一解 / 无猜 / 极小化）按类型能力位落地，单测 41 项；数织单文件 PWA（三个关卡集各 20 关）已做多轮真实截图验收。B 口径（多解）另立类型 `nonogram-multi`：pack-01 14 关 10×10、pack-02 24 关 12×12、pack-03 24 关 15×15（只采 mosaic，23 D1 / 1 D2），解数均 2–8，按线索校验；10×10 追加 30 万种子零增量，12×12 供给稳定，15×15 只有马赛克族能收满。F3（完成）：资产包导出与包间 diff 已落地，并用 `pack-02` / `pack-03` 两次真实发布演练验证保留/退役/新增迁移（diff 0 违规）与回滚字节一致；多解三包按增量口径补做 diff（`--additive`，新增 24/24、违规 0），详见 `docs/发布演练-多解-2026-12-02.md`；`pack-03` 因新题题材重复（52 warn）列为演练包暂不发布。门禁已补跨尺寸相似度告警（0.9，只 warn 不 block），三个数织包分别命中 9 / 23 / 52 warn。详见 `STATUS.md`、`docs/F0-执行记录.md`、`docs/F1-执行记录.md`、`docs/发布演练-2026-12-02.md`、`docs/多解数织-2026-12-02.md`。
 
 三类谜题共用一条管线，但 oracle 按类型能力位走：数织/数独跑「传播证明唯一解 + 无猜 + 极小化」，推箱子这类搜索型只跑「最短推法计数」，无猜与极小化显式记 `applicable: false`。
 
@@ -38,10 +38,11 @@ node tools/export-pack.mjs levels/nonogram/pack-02                   # 第二个
 node tools/export-pack.mjs levels/nonogram/pack-03                   # 第三次演练包（20 新增 / 20 退役，质量待定）
 node tools/build-multi-pack.mjs --count 24 --pack 01 --sizes 10      # B 口径多解数织包（解数 2..8）
 node tools/build-multi-pack.mjs --pack 02 --count 24 --sizes 12 --seed-base 800000  # 12×12 第二包
+node tools/build-multi-pack.mjs --pack 03 --count 24 --sizes 15 --families mosaic --seed-base 1300000  # 15×15 第三包
 node tools/build-multi-pack.mjs --append --count 24 --seed-base 900000              # 保留已有 id 续编（10×10 实测零增量）
 node tools/verify-multi-pack.mjs                                     # 多解包逐关重数解数并验答案
 node tools/audit-cross-size.mjs                                      # 跨尺寸相似度审计（重采样 12×12，只诊断不改门禁）
-node tools/diff-pack.mjs dist/nonogram-pack-01 dist/nonogram-pack-02  # 真实发布 diff（--json / --selftest）
+node tools/diff-pack.mjs dist/nonogram-pack-01 dist/nonogram-pack-02  # 真实发布 diff（--json / --selftest / --additive）
 node tools/drill-release.mjs                                         # 从 pack-01 + drill/pool-nonogram 装出 pack-02 并重算门禁
 node tools/drill-release.mjs --from 02 --to 03 --retire 20 --add 20   # 第三包演练
 ```

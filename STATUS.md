@@ -10,7 +10,7 @@
 | F0 | 三类接入 + 100 关基准语料 + 三件套接口 | **完成**：数织 100 关、数独基线 100 关、推箱子求解器与参数化模板跑通 |
 | F1 | 唯一解 / 无猜 / 极小化三证 | **完成**：三证按类型能力位落地，单测 39 项，三包 verify 0 问题（见 `docs/F1-执行记录.md`） |
 | F2 | 难度模型 + 人工计时校准 | 指标已出，阈值未校准 |
-| F3 | 集级门禁 + 资产包 + diff | **完成**：门禁与 two-level manifest、curve.csv 已落地；新增 `tools/export-pack.mjs` 导出版本化 bundle（含 SHA256 校验）与 `tools/diff-pack.mjs`（含 level_id 复用/删除违规检查，自测 PASS）；`pack-02` 真实发布演练跑通（保留 70 / 退役 30 / 新增 30，diff 0 违规） |
+| F3 | 集级门禁 + 资产包 + diff | **完成**：门禁与 two-level manifest、curve.csv 已落地；新增 `tools/export-pack.mjs` 导出版本化 bundle（含 SHA256 校验）与 `tools/diff-pack.mjs`（含 level_id 复用/删除违规检查，自测 PASS；`--additive` 支持并存包增量发布）；`pack-02` 真实发布演练跑通（保留 70 / 退役 30 / 新增 30，diff 0 违规）；多解 p01→p02、p02→p03 增量 diff 均 0 违规 |
 | F4 | PWA + 公开分发 | **部分完成**：数织两个关卡集、推箱子 24 关各有单文件 PWA（私有 dogfood，真实截图验收）；公开分发按立项 §8 私有到 F3 末 |
 
 ## 当前可交付
