@@ -4,12 +4,13 @@
   "thresholds": {
     "maxTierDrop": 2,
     "similarityWarn": 0.8,
+    "crossSizeWarn": 0.9,
     "maxLevelsPerShard": 100,
     "maxShardBytes": 524288
   },
   "summary": {
     "block": 0,
-    "warn": 37,
+    "warn": 52,
     "info": 4,
     "passed": true
   },
@@ -27,13 +28,36 @@
       "details": {}
     },
     {
+      "id": "theme-repeat-cross-size",
+      "severity": "warn",
+      "message": "跨尺寸图案重复：nonogram-p01-001 ≈ nonogram-p01-014（相似度 1.000）",
+      "details": {
+        "a": "nonogram-p01-001",
+        "b": "nonogram-p01-014",
+        "similarity": 1,
+        "crossSize": true
+      }
+    },
+    {
+      "id": "theme-repeat-cross-size",
+      "severity": "warn",
+      "message": "跨尺寸图案重复：nonogram-p01-002 ≈ nonogram-p01-027（相似度 0.944）",
+      "details": {
+        "a": "nonogram-p01-002",
+        "b": "nonogram-p01-027",
+        "similarity": 0.944,
+        "crossSize": true
+      }
+    },
+    {
       "id": "theme-repeat",
       "severity": "warn",
       "message": "图案重复：nonogram-p01-005 ≈ nonogram-p03-305（相似度 0.840）",
       "details": {
         "a": "nonogram-p01-005",
         "b": "nonogram-p03-305",
-        "similarity": 0.84
+        "similarity": 0.84,
+        "crossSize": false
       }
     },
     {
@@ -43,7 +67,19 @@
       "details": {
         "a": "nonogram-p01-005",
         "b": "nonogram-p03-313",
-        "similarity": 0.8
+        "similarity": 0.8,
+        "crossSize": false
+      }
+    },
+    {
+      "id": "theme-repeat-cross-size",
+      "severity": "warn",
+      "message": "跨尺寸图案重复：nonogram-p01-006 ≈ nonogram-p01-021（相似度 1.000）",
+      "details": {
+        "a": "nonogram-p01-006",
+        "b": "nonogram-p01-021",
+        "similarity": 1,
+        "crossSize": true
       }
     },
     {
@@ -53,7 +89,8 @@
       "details": {
         "a": "nonogram-p01-011",
         "b": "nonogram-p03-303",
-        "similarity": 0.84
+        "similarity": 0.84,
+        "crossSize": false
       }
     },
     {
@@ -63,7 +100,8 @@
       "details": {
         "a": "nonogram-p01-011",
         "b": "nonogram-p03-307",
-        "similarity": 0.84
+        "similarity": 0.84,
+        "crossSize": false
       }
     },
     {
@@ -73,7 +111,8 @@
       "details": {
         "a": "nonogram-p01-011",
         "b": "nonogram-p03-309",
-        "similarity": 0.8
+        "similarity": 0.8,
+        "crossSize": false
       }
     },
     {
@@ -83,7 +122,8 @@
       "details": {
         "a": "nonogram-p01-011",
         "b": "nonogram-p03-318",
-        "similarity": 0.88
+        "similarity": 0.88,
+        "crossSize": false
       }
     },
     {
@@ -93,7 +133,8 @@
       "details": {
         "a": "nonogram-p01-017",
         "b": "nonogram-p03-315",
-        "similarity": 0.84
+        "similarity": 0.84,
+        "crossSize": false
       }
     },
     {
@@ -103,7 +144,8 @@
       "details": {
         "a": "nonogram-p01-017",
         "b": "nonogram-p03-316",
-        "similarity": 0.88
+        "similarity": 0.88,
+        "crossSize": false
       }
     },
     {
@@ -113,7 +155,8 @@
       "details": {
         "a": "nonogram-p01-018",
         "b": "nonogram-p03-314",
-        "similarity": 0.84
+        "similarity": 0.84,
+        "crossSize": false
       }
     },
     {
@@ -123,7 +166,8 @@
       "details": {
         "a": "nonogram-p01-018",
         "b": "nonogram-p03-315",
-        "similarity": 0.8
+        "similarity": 0.8,
+        "crossSize": false
       }
     },
     {
@@ -133,7 +177,19 @@
       "details": {
         "a": "nonogram-p01-018",
         "b": "nonogram-p03-319",
-        "similarity": 0.92
+        "similarity": 0.92,
+        "crossSize": false
+      }
+    },
+    {
+      "id": "theme-repeat-cross-size",
+      "severity": "warn",
+      "message": "跨尺寸图案重复：nonogram-p01-019 ≈ nonogram-p03-313（相似度 1.000）",
+      "details": {
+        "a": "nonogram-p01-019",
+        "b": "nonogram-p03-313",
+        "similarity": 1,
+        "crossSize": true
       }
     },
     {
@@ -143,7 +199,8 @@
       "details": {
         "a": "nonogram-p01-020",
         "b": "nonogram-p03-304",
-        "similarity": 0.84
+        "similarity": 0.84,
+        "crossSize": false
       }
     },
     {
@@ -153,7 +210,8 @@
       "details": {
         "a": "nonogram-p01-020",
         "b": "nonogram-p03-310",
-        "similarity": 0.84
+        "similarity": 0.84,
+        "crossSize": false
       }
     },
     {
@@ -163,7 +221,19 @@
       "details": {
         "a": "nonogram-p01-020",
         "b": "nonogram-p03-314",
-        "similarity": 0.84
+        "similarity": 0.84,
+        "crossSize": false
+      }
+    },
+    {
+      "id": "theme-repeat-cross-size",
+      "severity": "warn",
+      "message": "跨尺寸图案重复：nonogram-p01-022 ≈ nonogram-p01-038（相似度 0.917）",
+      "details": {
+        "a": "nonogram-p01-022",
+        "b": "nonogram-p01-038",
+        "similarity": 0.917,
+        "crossSize": true
       }
     },
     {
@@ -173,7 +243,19 @@
       "details": {
         "a": "nonogram-p01-025",
         "b": "nonogram-p03-312",
-        "similarity": 0.8
+        "similarity": 0.8,
+        "crossSize": false
+      }
+    },
+    {
+      "id": "theme-repeat-cross-size",
+      "severity": "warn",
+      "message": "跨尺寸图案重复：nonogram-p01-028 ≈ nonogram-p01-035（相似度 0.917）",
+      "details": {
+        "a": "nonogram-p01-028",
+        "b": "nonogram-p01-035",
+        "similarity": 0.917,
+        "crossSize": true
       }
     },
     {
@@ -183,7 +265,8 @@
       "details": {
         "a": "nonogram-p01-029",
         "b": "nonogram-p03-312",
-        "similarity": 0.88
+        "similarity": 0.88,
+        "crossSize": false
       }
     },
     {
@@ -193,7 +276,8 @@
       "details": {
         "a": "nonogram-p01-032",
         "b": "nonogram-p03-306",
-        "similarity": 0.84
+        "similarity": 0.84,
+        "crossSize": false
       }
     },
     {
@@ -203,7 +287,41 @@
       "details": {
         "a": "nonogram-p01-032",
         "b": "nonogram-p03-313",
-        "similarity": 0.88
+        "similarity": 0.88,
+        "crossSize": false
+      }
+    },
+    {
+      "id": "theme-repeat-cross-size",
+      "severity": "warn",
+      "message": "跨尺寸图案重复：nonogram-p01-033 ≈ nonogram-p01-036（相似度 0.944）",
+      "details": {
+        "a": "nonogram-p01-033",
+        "b": "nonogram-p01-036",
+        "similarity": 0.944,
+        "crossSize": true
+      }
+    },
+    {
+      "id": "theme-repeat-cross-size",
+      "severity": "warn",
+      "message": "跨尺寸图案重复：nonogram-p01-033 ≈ nonogram-p03-320（相似度 1.000）",
+      "details": {
+        "a": "nonogram-p01-033",
+        "b": "nonogram-p03-320",
+        "similarity": 1,
+        "crossSize": true
+      }
+    },
+    {
+      "id": "theme-repeat-cross-size",
+      "severity": "warn",
+      "message": "跨尺寸图案重复：nonogram-p01-034 ≈ nonogram-p03-314（相似度 1.000）",
+      "details": {
+        "a": "nonogram-p01-034",
+        "b": "nonogram-p03-314",
+        "similarity": 1,
+        "crossSize": true
       }
     },
     {
@@ -213,7 +331,8 @@
       "details": {
         "a": "nonogram-p01-036",
         "b": "nonogram-p03-311",
-        "similarity": 0.84
+        "similarity": 0.84,
+        "crossSize": false
       }
     },
     {
@@ -223,7 +342,8 @@
       "details": {
         "a": "nonogram-p01-036",
         "b": "nonogram-p03-313",
-        "similarity": 0.8
+        "similarity": 0.8,
+        "crossSize": false
       }
     },
     {
@@ -233,7 +353,19 @@
       "details": {
         "a": "nonogram-p01-036",
         "b": "nonogram-p03-320",
-        "similarity": 0.92
+        "similarity": 0.92,
+        "crossSize": false
+      }
+    },
+    {
+      "id": "theme-repeat-cross-size",
+      "severity": "warn",
+      "message": "跨尺寸图案重复：nonogram-p01-045 ≈ nonogram-p03-315（相似度 1.000）",
+      "details": {
+        "a": "nonogram-p01-045",
+        "b": "nonogram-p03-315",
+        "similarity": 1,
+        "crossSize": true
       }
     },
     {
@@ -243,7 +375,8 @@
       "details": {
         "a": "nonogram-p01-047",
         "b": "nonogram-p03-301",
-        "similarity": 0.84
+        "similarity": 0.84,
+        "crossSize": false
       }
     },
     {
@@ -253,7 +386,8 @@
       "details": {
         "a": "nonogram-p01-047",
         "b": "nonogram-p03-302",
-        "similarity": 0.84
+        "similarity": 0.84,
+        "crossSize": false
       }
     },
     {
@@ -263,7 +397,8 @@
       "details": {
         "a": "nonogram-p01-047",
         "b": "nonogram-p03-310",
-        "similarity": 0.84
+        "similarity": 0.84,
+        "crossSize": false
       }
     },
     {
@@ -273,7 +408,8 @@
       "details": {
         "a": "nonogram-p01-048",
         "b": "nonogram-p03-313",
-        "similarity": 0.8
+        "similarity": 0.8,
+        "crossSize": false
       }
     },
     {
@@ -283,7 +419,8 @@
       "details": {
         "a": "nonogram-p01-048",
         "b": "nonogram-p03-315",
-        "similarity": 0.88
+        "similarity": 0.88,
+        "crossSize": false
       }
     },
     {
@@ -293,7 +430,8 @@
       "details": {
         "a": "nonogram-p01-048",
         "b": "nonogram-p03-317",
-        "similarity": 0.88
+        "similarity": 0.88,
+        "crossSize": false
       }
     },
     {
@@ -303,7 +441,8 @@
       "details": {
         "a": "nonogram-p01-049",
         "b": "nonogram-p03-314",
-        "similarity": 0.84
+        "similarity": 0.84,
+        "crossSize": false
       }
     },
     {
@@ -313,7 +452,8 @@
       "details": {
         "a": "nonogram-p01-050",
         "b": "nonogram-p03-301",
-        "similarity": 0.84
+        "similarity": 0.84,
+        "crossSize": false
       }
     },
     {
@@ -323,7 +463,30 @@
       "details": {
         "a": "nonogram-p01-050",
         "b": "nonogram-p03-317",
-        "similarity": 0.88
+        "similarity": 0.88,
+        "crossSize": false
+      }
+    },
+    {
+      "id": "theme-repeat-cross-size",
+      "severity": "warn",
+      "message": "跨尺寸图案重复：nonogram-p01-052 ≈ nonogram-p03-301（相似度 1.000）",
+      "details": {
+        "a": "nonogram-p01-052",
+        "b": "nonogram-p03-301",
+        "similarity": 1,
+        "crossSize": true
+      }
+    },
+    {
+      "id": "theme-repeat-cross-size",
+      "severity": "warn",
+      "message": "跨尺寸图案重复：nonogram-p01-053 ≈ nonogram-p01-068（相似度 0.917）",
+      "details": {
+        "a": "nonogram-p01-053",
+        "b": "nonogram-p01-068",
+        "similarity": 0.917,
+        "crossSize": true
       }
     },
     {
@@ -333,7 +496,8 @@
       "details": {
         "a": "nonogram-p01-053",
         "b": "nonogram-p03-308",
-        "similarity": 0.84
+        "similarity": 0.84,
+        "crossSize": false
       }
     },
     {
@@ -343,7 +507,30 @@
       "details": {
         "a": "nonogram-p01-053",
         "b": "nonogram-p03-319",
-        "similarity": 0.84
+        "similarity": 0.84,
+        "crossSize": false
+      }
+    },
+    {
+      "id": "theme-repeat-cross-size",
+      "severity": "warn",
+      "message": "跨尺寸图案重复：nonogram-p01-057 ≈ nonogram-p03-304（相似度 1.000）",
+      "details": {
+        "a": "nonogram-p01-057",
+        "b": "nonogram-p03-304",
+        "similarity": 1,
+        "crossSize": true
+      }
+    },
+    {
+      "id": "theme-repeat-cross-size",
+      "severity": "warn",
+      "message": "跨尺寸图案重复：nonogram-p01-060 ≈ nonogram-p03-306（相似度 1.000）",
+      "details": {
+        "a": "nonogram-p01-060",
+        "b": "nonogram-p03-306",
+        "similarity": 1,
+        "crossSize": true
       }
     },
     {
@@ -353,7 +540,8 @@
       "details": {
         "a": "nonogram-p01-061",
         "b": "nonogram-p03-313",
-        "similarity": 0.8
+        "similarity": 0.8,
+        "crossSize": false
       }
     },
     {
@@ -363,7 +551,8 @@
       "details": {
         "a": "nonogram-p01-063",
         "b": "nonogram-p03-308",
-        "similarity": 0.8
+        "similarity": 0.8,
+        "crossSize": false
       }
     },
     {
@@ -373,7 +562,8 @@
       "details": {
         "a": "nonogram-p01-063",
         "b": "nonogram-p03-309",
-        "similarity": 0.84
+        "similarity": 0.84,
+        "crossSize": false
       }
     },
     {
@@ -383,7 +573,8 @@
       "details": {
         "a": "nonogram-p01-063",
         "b": "nonogram-p03-314",
-        "similarity": 0.88
+        "similarity": 0.88,
+        "crossSize": false
       }
     },
     {
@@ -393,7 +584,19 @@
       "details": {
         "a": "nonogram-p01-063",
         "b": "nonogram-p03-319",
-        "similarity": 0.8
+        "similarity": 0.8,
+        "crossSize": false
+      }
+    },
+    {
+      "id": "theme-repeat-cross-size",
+      "severity": "warn",
+      "message": "跨尺寸图案重复：nonogram-p01-067 ≈ nonogram-p03-303（相似度 0.944）",
+      "details": {
+        "a": "nonogram-p01-067",
+        "b": "nonogram-p03-303",
+        "similarity": 0.944,
+        "crossSize": true
       }
     },
     {

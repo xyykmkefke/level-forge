@@ -5,10 +5,13 @@ export const SEVERITY = { BLOCK: 'block', WARN: 'warn', INFO: 'info' };
 
 const DEFAULT_THRESHOLDS = Object.freeze({
   maxTierDrop: 2, // 相邻关差分超过 2 档即告警
-  similarityWarn: 0.8, // 解指纹相似度 ≥ 0.8 视为主题重复
+  similarityWarn: 0.8, // 同尺寸解指纹相似度 ≥ 0.8 视为主题重复
+  crossSizeWarn: 0.9, // 不同尺寸（重采样到 12×12）相似度 ≥ 0.9 视为同一图案换尺寸重发
   maxLevelsPerShard: 100,
   maxShardBytes: 512 * 1024,
 });
+
+const CROSS_GRID = 12;
 
 function similarity(a, b) {
   const la = a.split('\n');
@@ -24,6 +27,43 @@ function similarity(a, b) {
     }
   }
   return total ? same / total : 0;
+}
+
+// 不同尺寸的解指纹无法逐格比对，按最近邻重采样到 12×12 公共网格再算一致率。
+function resampleFingerprint(fp) {
+  const lines = fp.split('\n');
+  const rows = lines.length;
+  const cols = lines[0].length;
+  const out = [];
+  for (let r = 0; r < CROSS_GRID; r++) {
+    const sr = Math.min(rows - 1, Math.floor((r + 0.5) * rows / CROSS_GRID));
+    for (let c = 0; c < CROSS_GRID; c++) {
+      const sc = Math.min(cols - 1, Math.floor((c + 0.5) * cols / CROSS_GRID));
+      out.push(lines[sr][sc]);
+    }
+  }
+  return out.join('');
+}
+
+function crossSizeSimilarity(a, b) {
+  const ga = resampleFingerprint(a);
+  const gb = resampleFingerprint(b);
+  let same = 0;
+  for (let i = 0; i < ga.length; i++) if (ga[i] === gb[i]) same++;
+  return same / ga.length;
+}
+
+function sameShape(a, b) {
+  const la = a.split('\n');
+  const lb = b.split('\n');
+  return la.length === lb.length && la.every((line, i) => line.length === lb[i].length);
+}
+
+// 只有「多行等宽」的指纹才是棋盘网格（数织/数独）；推箱子是单行推法串，不能跨尺寸重采样。
+function isGridFingerprint(fp) {
+  const lines = fp.split('\n');
+  if (lines.length < 2) return false;
+  return lines.every((line) => line.length === lines[0].length && line.length > 0);
 }
 
 /**
@@ -95,20 +135,32 @@ export function checkPack({
     .filter((lv) => answers[lv.level_id])
     .map((lv) => ({ level_id: lv.level_id, fp: adapter.fingerprint(answers[lv.level_id]) }));
   let similar = 0;
+  let crossSimilar = 0;
   for (let i = 0; i < prints.length; i++) {
     for (let j = i + 1; j < prints.length; j++) {
-      const score = similarity(prints[i].fp, prints[j].fp);
-      if (score >= th.similarityWarn) {
-        similar++;
-        add('theme-repeat', SEVERITY.WARN, `图案重复：${prints[i].level_id} ≈ ${prints[j].level_id}（相似度 ${score.toFixed(3)}）`, {
-          a: prints[i].level_id,
-          b: prints[j].level_id,
-          similarity: Number(score.toFixed(3)),
-        });
+      const same = sameShape(prints[i].fp, prints[j].fp);
+      if (!same && !(isGridFingerprint(prints[i].fp) && isGridFingerprint(prints[j].fp))) continue;
+      const score = same ? similarity(prints[i].fp, prints[j].fp) : crossSizeSimilarity(prints[i].fp, prints[j].fp);
+      const threshold = same ? th.similarityWarn : th.crossSizeWarn;
+      if (score >= threshold) {
+        if (same) similar++;
+        else crossSimilar++;
+        add(
+          same ? 'theme-repeat' : 'theme-repeat-cross-size',
+          SEVERITY.WARN,
+          `${same ? '图案重复' : '跨尺寸图案重复'}：${prints[i].level_id} ≈ ${prints[j].level_id}（相似度 ${score.toFixed(3)}）`,
+          {
+            a: prints[i].level_id,
+            b: prints[j].level_id,
+            similarity: Number(score.toFixed(3)),
+            crossSize: !same,
+          }
+        );
       }
     }
   }
   if (!similar) add('theme-repeat', SEVERITY.INFO, `图案无高相似对（阈值 ${th.similarityWarn}）`);
+  if (!crossSimilar) add('theme-repeat-cross-size', SEVERITY.INFO, `跨尺寸图案无高相似对（阈值 ${th.crossSizeWarn}）`);
 
   // 4. 答案泄露：题面数据里不得出现答案指纹或 solution/answer 字段
   const raw = JSON.stringify(puzzlesJson);

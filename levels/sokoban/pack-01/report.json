@@ -4,13 +4,14 @@
   "thresholds": {
     "maxTierDrop": 2,
     "similarityWarn": 0.8,
+    "crossSizeWarn": 0.9,
     "maxLevelsPerShard": 100,
     "maxShardBytes": 524288
   },
   "summary": {
     "block": 0,
     "warn": 1,
-    "info": 4,
+    "info": 5,
     "passed": true
   },
   "checks": [
@@ -33,8 +34,15 @@
       "details": {
         "a": "sokoban-p01-018",
         "b": "sokoban-p01-019",
-        "similarity": 0.846
+        "similarity": 0.846,
+        "crossSize": false
       }
+    },
+    {
+      "id": "theme-repeat-cross-size",
+      "severity": "info",
+      "message": "跨尺寸图案无高相似对（阈值 0.9）",
+      "details": {}
     },
     {
       "id": "answer-leak",

@@ -7,7 +7,7 @@
   "level_count": 100,
   "gate": {
     "block": 0,
-    "warn": 0,
+    "warn": 9,
     "info": 5,
     "passed": true
   },
@@ -10062,5 +10062,6 @@
         "matchesTarget": true
       }
     }
-  ]
+  ],
+  "retired": []
 }

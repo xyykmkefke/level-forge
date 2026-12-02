@@ -7,7 +7,7 @@
   "level_count": 100,
   "gate": {
     "block": 0,
-    "warn": 13,
+    "warn": 23,
     "info": 4,
     "passed": true
   },

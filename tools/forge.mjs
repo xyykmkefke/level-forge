@@ -32,6 +32,9 @@ function cmdCheck(argv) {
   const answers = loadAnswers(pack.puzzles);
   const globalIndex = readIndex(path.join(ROOT, 'index', 'solution-hashes.json'));
   const report = checkPack({ manifest: pack.manifest, puzzlesJson: pack.puzzles, answers, adapter, globalIndex });
+  if (argv.includes('--write')) {
+    fs.writeFileSync(path.join(packDir, 'report.json'), JSON.stringify(report, null, 2) + '\n', 'utf8');
+  }
   if (argv.includes('--json')) console.log(JSON.stringify(report, null, 2));
   else {
     console.log(`forge check ${pack.manifest.pack_id}（${pack.manifest.type}，${pack.manifest.level_count} 关）`);

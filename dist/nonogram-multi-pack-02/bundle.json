@@ -8,7 +8,7 @@
   "gate": {
     "block": 0,
     "warn": 0,
-    "info": 5,
+    "info": 6,
     "passed": true
   },
   "manifest": {

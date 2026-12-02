@@ -15,17 +15,17 @@
 
 ## 当前可交付
 
-- 数织 `levels/nonogram/pack-01`：100 关（D1 92 / D2 8），gate PASS（0 block / 0 warn），`verify` 0 问题，门禁独立唯一解交叉校验 40/40 一致。
-- 数织 `levels/nonogram/pack-02`：100 活跃关（70 关沿用 p01 + 30 关新 id `p02-101…130`）+ 30 关退役记录，gate PASS（0 block / 13 warn，warn 全为 `theme-repeat`），`verify` 0 问题；`diff-pack` 对 p01 输出新增 30 / 退役 30 / 移除 0 / 变更 0 / 违规 0。
-- 数织 `levels/nonogram/pack-03`：100 活跃关（80 关沿用 p02 + 20 关 `p03-301…320`）+ 20 关退役；diff 0 违规，但新题与旧题相似度 0.84–0.92、warn 37 —— **演练包，质量不达标，暂不发布**。
+- 数织 `levels/nonogram/pack-01`：100 关（D1 92 / D2 8），gate PASS（0 block / 9 warn，全为 `theme-repeat-cross-size`），`verify` 0 问题，门禁独立唯一解交叉校验 40/40 一致。
+- 数织 `levels/nonogram/pack-02`：100 活跃关（70 关沿用 p01 + 30 关新 id `p02-101…130`）+ 30 关退役记录，gate PASS（0 block / 23 warn：13 同尺寸 + 10 跨尺寸），`verify` 0 问题；`diff-pack` 对 p01 输出新增 30 / 退役 30 / 移除 0 / 变更 0 / 违规 0。
+- 数织 `levels/nonogram/pack-03`：100 活跃关（80 关沿用 p02 + 20 关 `p03-301…320`）+ 20 关退役；diff 0 违规，新题与旧题相似度 0.84–0.92，gate PASS 但 **52 warn**（37 同尺寸 + 15 跨尺寸）—— **演练包，质量不达标，暂不发布**。
 - 多解数织（B 口径）：`pack-01` 14 关 10×10（解数 2–8），`pack-02` 24 关 12×12（解数 2–8），均 `bounded-multi`（上限 8），gate PASS、`forge verify` 0 问题；资产包分别 39 328 B / 85 015 B。消费方必须按线索校验通关，不能逐格比对答案；10×10 追加 30 万种子零增量，详见 `docs/多解数织-2026-12-02.md`。
 - 数独 `levels/sudoku/pack-01`：100 关（D2 26 / D3 68 / D4 6），gate PASS，唯一解交叉校验 100/100 一致；**基线，不打包发布**。
 - 推箱子 `levels/sokoban/pack-01`：24 关（10×10 两箱 12 关、11×11 三箱 12 关，最短推数 10–23，D2 8 / D3 16），gate PASS（0 block / 1 warn）、`verify` 0 问题、`verify`+`check` 3.8 s；**实验语料，不进发布面**。
 - 数织 PWA `app/nonogram.html`：单文件、零外部请求、三个关卡集各抽样 20 关内联题面与答案（含包校验 chip），五轮真实截图验收（`docs/screenshots/`）。
 - 多解数织样板 `app/nonogram-multi.html`（`build-pwa.mjs --multi`）：两个包 38 关全量、不内联答案；判定按线索重算连续段，标注「多解 · 解数 N」，宽屏/窄屏/失败/通关七张截图验收。
 - 推箱子 PWA `app/sokoban.html`：单文件、24 关题面 + 最优推法，支持键盘/屏幕方向键、撤回、重来、「看演示」按 solver plan 逐步播放并自动判胜，三轮截图验收。
-- 资产包 `dist/<pack_id>/`：数织 p01（150 899 B）、数织 p02（164 508 B）、数织 p03（169 198 B）、数独（135 846 B）、推箱子（19 510 B）各一份 `bundle.json` + `SHA256SUMS`，均不含答案。
-- 单测 39/39（新增 `test/refute.test.mjs`、`test/capabilities.test.mjs`）。
+- 资产包 `dist/<pack_id>/`：数织 p01（150 916 B）、数织 p02（164 508 B）、数织 p03（169 198 B）、多解 p01（39 328 B）、多解 p02（85 015 B）、数独（135 863 B）、推箱子（19 527 B）各一份 `bundle.json` + `SHA256SUMS`，均不含答案；本轮因门禁摘要变化统一重导。
+- 单测 40/40（新增跨尺寸门禁用例，其余见 `test/refute.test.mjs`、`test/capabilities.test.mjs`）。
 
 ## 已知缺口
 
@@ -38,8 +38,8 @@
 7. 推箱子指纹已改用「盘面规模 + 箱数 + 推箱方向序列」：整盘图下同模板关卡的墙形相似度会把不同关卡判成重复（11×11 三箱只收下 3/12）。
 8. 数织 `capabilities.minimize` 记 `clue-deletion`，但实为空操作（试删必改变解集）；本轮只统一口径，未改变事实。
 9. 远端已建：`xyykmkefke/level-forge`（私有，默认分支 master）；按立项 §8 私有到 F3 末。
-10. `docs/screenshots/` 共 20 张（数织 8 + 多解 7 + 推箱子 5）；PWA 都是私有 dogfood，未做公开分发与真机触摸。
-11. 门禁 `similarity()` 在指纹行列数不同时返回 0：换尺寸（15×15 → 12×12）会把同一题材洗成 0 warn。已用 `tools/audit-cross-size.mjs` 量化（重采样 12×12）：338 关、30 336 组跨尺寸对里 **274 对同包 ≥0.8、34 对 ≥0.9**；pack-01 的 `p01-001`（15×15）与 `p01-014`（10×10）是同一马赛克条带图案、相似度 1。跨包侧也存在 `p01-015 ↔ p02-125` 这类同形新题。修复路径（门禁加 `crossSizeWarn: 0.9` 只报警，或生成期跨尺寸去重并重出 pack-01）待拍板；详见 `docs/实验-跨尺寸相似度-2026-12-02.md`。
+10. `docs/screenshots/` 共 21 张（数织 9 + 多解 7 + 推箱子 5）；PWA 都是私有 dogfood，未做公开分发与真机触摸。
+11. 跨尺寸重复：已按「只报警」落地 `crossSizeWarn: 0.9`（不同尺寸指纹重采样到 12×12 再比，只对多行等宽的棋盘指纹生效）。重刷后各包命中：**pack-01 9、pack-02 23、pack-03 52**（pack-02/03 的 warn 为同尺寸 + 跨尺寸合计）；`pack-01` 的 `p01-001`（15×15）与 `p01-014`（10×10）确认是同一马赛克条带图案、相似度 1。资产包已按新门禁摘要重导。生成期跨尺寸去重仍未做，重复关卡还在，只是现在看得见；详见 `docs/实验-跨尺寸相似度-2026-12-02.md`。
 
 ## 待拍板
 

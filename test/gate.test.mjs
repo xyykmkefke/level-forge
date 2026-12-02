@@ -47,6 +47,22 @@ test('门禁：难度断崖只告警不阻断', () => {
   assert.equal(report.summary.passed, true);
 });
 
+test('门禁：跨尺寸同图案只告警不阻断', () => {
+  const bands = (rows) => (r, c) => {
+    const unit = rows / 5;
+    if (r < unit || r >= rows - unit) return true;
+    return r >= unit * 2 && r < unit * 3 && c >= unit && c < rows - unit;
+  };
+  const big = level(15, 15, bands(15), 'cs-001');
+  const small = level(10, 10, bands(10), 'cs-002');
+  const { puzzles, manifest } = buildPack({ outDir: 'tmp-gate-test', packId: 'gate-test-cross', type: 'nonogram', adapter, levels: [big, small] });
+  const report = checkPack({ manifest, puzzlesJson: puzzles, answers: { 'cs-001': big.solution, 'cs-002': small.solution }, adapter });
+  const cross = report.checks.filter((c) => c.id === 'theme-repeat-cross-size' && c.severity === 'warn');
+  assert.equal(cross.length >= 1, true);
+  assert.equal(cross[0].details.crossSize, true);
+  assert.equal(report.summary.passed, true);
+});
+
 test('manifest diff：加关 / 删关 / 难度漂移', () => {
   const a = level(4, 4, (r, c) => r === 0, 'd-001', 'D1');
   const b = level(4, 4, (r, c) => c === 0, 'd-002', 'D2');

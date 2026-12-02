@@ -4,7 +4,7 @@
 
 ## 状态
 
-F1（完成）：数织（发布面第一种）+ 数独（基线，不打包发布）各 100 关；推箱子求解器接入并出了 24 关实验语料（不进发布面）；三证（唯一解 / 无猜 / 极小化）按类型能力位落地，单测 39 项；数织单文件 PWA（三个关卡集各 20 关）已做多轮真实截图验收。B 口径（多解）另立类型 `nonogram-multi`：pack-01 14 关 10×10、pack-02 24 关 12×12，解数均 2–8，按线索校验；10×10 追加 30 万种子零增量，12×12 才有稳定供给。F3（完成）：资产包导出与包间 diff 已落地，并用 `pack-02` / `pack-03` 两次真实发布演练验证保留/退役/新增迁移（diff 0 违规）与回滚字节一致；`pack-03` 因新题题材重复（37 warn）列为演练包暂不发布。详见 `STATUS.md`、`docs/F0-执行记录.md`、`docs/F1-执行记录.md`、`docs/发布演练-2026-12-02.md`、`docs/多解数织-2026-12-02.md`。
+F1（完成）：数织（发布面第一种）+ 数独（基线，不打包发布）各 100 关；推箱子求解器接入并出了 24 关实验语料（不进发布面）；三证（唯一解 / 无猜 / 极小化）按类型能力位落地，单测 40 项；数织单文件 PWA（三个关卡集各 20 关）已做多轮真实截图验收。B 口径（多解）另立类型 `nonogram-multi`：pack-01 14 关 10×10、pack-02 24 关 12×12，解数均 2–8，按线索校验；10×10 追加 30 万种子零增量，12×12 才有稳定供给。F3（完成）：资产包导出与包间 diff 已落地，并用 `pack-02` / `pack-03` 两次真实发布演练验证保留/退役/新增迁移（diff 0 违规）与回滚字节一致；`pack-03` 因新题题材重复（52 warn）列为演练包暂不发布。门禁已补跨尺寸相似度告警（0.9，只 warn 不 block），三个数织包分别命中 9 / 23 / 52 warn。详见 `STATUS.md`、`docs/F0-执行记录.md`、`docs/F1-执行记录.md`、`docs/发布演练-2026-12-02.md`、`docs/多解数织-2026-12-02.md`。
 
 三类谜题共用一条管线，但 oracle 按类型能力位走：数织/数独跑「传播证明唯一解 + 无猜 + 极小化」，推箱子这类搜索型只跑「最短推法计数」，无猜与极小化显式记 `applicable: false`。
 
@@ -21,6 +21,7 @@ node tools/build-corpus.mjs nonogram --count 100 --pack 01 --sizes 15,15,15,10
 node tools/build-corpus.mjs sudoku --count 100 --pack 01
 node tools/build-corpus.mjs sokoban --count 24 --pack 01 --sizes 10,11
 node tools/forge.mjs check levels/nonogram/pack-01                   # 集级门禁
+node tools/forge.mjs check levels/nonogram/pack-01 --write           # 重算并写回 report.json
 node tools/forge.mjs verify levels/nonogram/pack-01                  # 用当前求解器复算（预算默认 2000 ms）
 node tools/forge.mjs verify levels/sokoban/pack-01 --max-ms 4000     # 复算并把预算抬到 4 s
 node tools/bench.mjs                                                 # 逐关耗时与一致率
