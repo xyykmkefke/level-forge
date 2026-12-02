@@ -11,7 +11,7 @@
 | F1 | 唯一解 / 无猜 / 极小化三证 | **完成**：三证按类型能力位落地，单测 37 项，三包 verify 0 问题（见 `docs/F1-执行记录.md`） |
 | F2 | 难度模型 + 人工计时校准 | 指标已出，阈值未校准 |
 | F3 | 集级门禁 + 资产包 + diff | 门禁与 two-level manifest、curve.csv、diff 已落地 |
-| F4 | PWA + 公开分发 | **部分完成**：数织单文件 PWA（20 关，私有 dogfood）；推箱子未做；公开分发按立项 §8 私有到 F3 末 |
+| F4 | PWA + 公开分发 | **部分完成**：数织 20 关、推箱子 24 关各有单文件 PWA（私有 dogfood，真实截图验收）；公开分发按立项 §8 私有到 F3 末 |
 
 ## 当前可交付
 
@@ -19,6 +19,7 @@
 - 数独 `levels/sudoku/pack-01`：100 关（D2 26 / D3 68 / D4 6），gate PASS，唯一解交叉校验 100/100 一致；**基线，不打包发布**。
 - 推箱子 `levels/sokoban/pack-01`：24 关（10×10 两箱 12 关、11×11 三箱 12 关，最短推数 10–23，D2 8 / D3 16），gate PASS（0 block / 1 warn）、`verify` 0 问题、`verify`+`check` 3.8 s；**实验语料，不进发布面**。
 - 数织 PWA `app/nonogram.html`：单文件、零外部请求、20 关内联题面与答案，三轮真实截图验收（`docs/screenshots/`）。
+- 推箱子 PWA `app/sokoban.html`：单文件、24 关题面 + 最优推法，支持键盘/屏幕方向键、撤回、重来、「看演示」按 solver plan 逐步播放并自动判胜，三轮截图验收。
 - 单测 37/37（新增 `test/refute.test.mjs`、`test/capabilities.test.mjs`）。
 
 ## 已知缺口
@@ -32,7 +33,7 @@
 7. 推箱子指纹已改用「盘面规模 + 箱数 + 推箱方向序列」：整盘图下同模板关卡的墙形相似度会把不同关卡判成重复（11×11 三箱只收下 3/12）。
 8. 数织 `capabilities.minimize` 记 `clue-deletion`，但实为空操作（试删必改变解集）；本轮只统一口径，未改变事实。
 9. 远端已建：`xyykmkefke/level-forge`（私有，默认分支 master）；按立项 §8 私有到 F3 末。
-10. `docs/screenshots/` 只有数织三张，推箱子仍无界面产物。
+10. `docs/screenshots/` 共 6 张（数织 3 + 推箱子 3）；两个 PWA 都是私有 dogfood，未做公开分发与移动端适配。
 
 ## 待拍板
 

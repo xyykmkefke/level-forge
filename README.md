@@ -28,6 +28,7 @@ node tools/probe-rate.mjs 11 3 8 15                                  # 产出率
 node tools/experiment-refute.mjs                                     # 数织有界反证实验（不改默认口径）
 node tools/sample-families.mjs                                       # 22 图案族产出率采样
 node tools/build-pwa.mjs                                             # 生成单文件数织 PWA（app/nonogram.html）
+node tools/build-sokoban-pwa.mjs                                     # 生成单文件推箱子 PWA（app/sokoban.html）
 ```
 
 产物：
@@ -40,7 +41,8 @@ levels/<type>/pack-XX/report.json     门禁报告（block / warn / info）
 answers/<type>/pack-XX.json           答案，仅本地校验用，不进发布包
 index/solution-hashes.json            跨包解哈希索引（查重用）
 app/nonogram.html                     数织单文件 PWA（20 关，内联题面与答案，私有 dogfood）
-docs/screenshots/                     PWA 三轮真实截图验收证据
+app/sokoban.html                      推箱子单文件 PWA（24 关，内联题面与最优推法，含演示播放）
+docs/screenshots/                     PWA 真实截图验收证据（数织 3 张 + 推箱子 3 张）
 ```
 
 ## 目录
