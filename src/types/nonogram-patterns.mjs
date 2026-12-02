@@ -350,8 +350,9 @@ function mosaic(rng, rows, cols) {
 /**
  * 采样一张图案。返回 { family, label, cells(rows*cols 的 0/1), fillRatio }
  * family 固定时只从该族采样（生成器用来保证多族覆盖）。
+ * variant: 'morph' 时在栅格上做笔画级形变（加粗 / 变细 / 断笔），只影响显式开启的调用。
  */
-export function samplePattern(rng, { rows = 15, cols = 15, family: pinned = null } = {}) {
+export function samplePattern(rng, { rows = 15, cols = 15, family: pinned = null, variant = null } = {}) {
   const allIds = ['mosaic', ...FAMILIES.map((f) => f.id)];
   const chosen = pinned || allIds[Math.floor(rng() * allIds.length)];
   if (chosen === 'mosaic') {
@@ -378,8 +379,58 @@ export function samplePattern(rng, { rows = 15, cols = 15, family: pinned = null
     cells = raster(fn, rows, cols);
     if (base.glyph) label = `字形-${base.glyph}`;
   }
-  const filled = cells.reduce((a, b) => a + b, 0);
-  return { family: family.id, label, cells, fillRatio: filled / cells.length };
+  const shaped = variant === 'morph' ? morphCells(cells, rows, cols, rng) : cells;
+  const filled = shaped.reduce((a, b) => a + b, 0);
+  return { family: family.id, label, cells: shaped, fillRatio: filled / shaped.length };
+}
+
+// 笔画级形变：在栅格上改粗细或打断，用来给「同一字形」制造真正的关卡差异
+function morphCells(cells, rows, cols, rng) {
+  const out = cells.slice();
+  const at = (r, c) => (r >= 0 && r < rows && c >= 0 && c < cols ? cells[r * cols + c] : 0);
+  const mode = rng();
+  if (mode < 0.30) return out;
+  if (mode < 0.55) {
+    // 加粗：空位四邻里至少 3 个已填才补，避免把整块填实
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        if (cells[r * cols + c]) continue;
+        const n = at(r - 1, c) + at(r + 1, c) + at(r, c - 1) + at(r, c + 1);
+        if (n >= 3) out[r * cols + c] = 1;
+      }
+    }
+    return out;
+  }
+  if (mode < 0.78) {
+    // 变细：四邻里有 2 个以上空位的边沿格去掉
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        if (!cells[r * cols + c]) continue;
+        const empty = 4 - (at(r - 1, c) + at(r + 1, c) + at(r, c - 1) + at(r, c + 1));
+        if (empty >= 2) out[r * cols + c] = 0;
+      }
+    }
+    return out;
+  }
+  // 断笔：找一段长度 ≥4 的横笔，抹掉中间 1–2 格
+  const runs = [];
+  for (let r = 0; r < rows; r++) {
+    let start = -1;
+    for (let c = 0; c <= cols; c++) {
+      const on = c < cols && cells[r * cols + c];
+      if (on && start < 0) start = c;
+      if (!on && start >= 0) {
+        if (c - start >= 4) runs.push([r, start, c - 1]);
+        start = -1;
+      }
+    }
+  }
+  if (!runs.length) return out;
+  const [r, s, e] = runs[Math.floor(rng() * runs.length)];
+  const len = rng() < 0.5 ? 1 : 2;
+  const from = s + 1 + Math.floor(rng() * Math.max(1, e - s - len));
+  for (let c = from; c <= Math.min(e, from + len - 1); c++) out[r * cols + c] = 0;
+  return out;
 }
 
 export const FAMILY_IDS = ['mosaic', ...FAMILIES.map((f) => f.id)];
