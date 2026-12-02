@@ -39,6 +39,7 @@ node tools/build-multi-pack.mjs --count 24 --pack 01 --sizes 10      # B 口径�
 node tools/build-multi-pack.mjs --pack 02 --count 24 --sizes 12 --seed-base 800000  # 12×12 第二包
 node tools/build-multi-pack.mjs --append --count 24 --seed-base 900000              # 保留已有 id 续编（10×10 实测零增量）
 node tools/verify-multi-pack.mjs                                     # 多解包逐关重数解数并验答案
+node tools/audit-cross-size.mjs                                      # 跨尺寸相似度审计（重采样 12×12，只诊断不改门禁）
 node tools/diff-pack.mjs dist/nonogram-pack-01 dist/nonogram-pack-02  # 真实发布 diff（--json / --selftest）
 node tools/drill-release.mjs                                         # 从 pack-01 + drill/pool-nonogram 装出 pack-02 并重算门禁
 node tools/drill-release.mjs --from 02 --to 03 --retire 20 --add 20   # 第三包演练
