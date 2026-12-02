@@ -19,6 +19,7 @@ const PACK = String(opt('pack', '01'));
 const SIZE = Number(opt('sizes', 10));
 const SEED_BASE = Number(opt('seed-base', 700000));
 const FAMILIES = String(opt('families', 'heart,house,arrow,glyph,ring,star5,hanzi-wang,hanzi-shan,hanzi-ri,hanzi-kou')).split(',');
+const APPEND = args.includes('--append');
 
 function similarity(a, b) {
   const la = a.split('\n');
@@ -38,7 +39,36 @@ function similarity(a, b) {
 
 const picked = [];
 const prints = [];
-const stats = { seeds: 0, rejectedContradiction: 0, rejectedTooMany: 0, rejectedDuplicate: 0, byFamily: {}, byCounts: {} };
+const existingIds = new Set();
+let existingCount = 0;
+if (APPEND) {
+  const packDir = path.join(ROOT, 'levels', 'nonogram-multi', `pack-${PACK}`);
+  const puzzles = JSON.parse(fs.readFileSync(path.join(packDir, 'puzzles.json'), 'utf8'));
+  const manifest = JSON.parse(fs.readFileSync(path.join(packDir, 'manifest.json'), 'utf8'));
+  const answers = JSON.parse(fs.readFileSync(path.join(ROOT, 'answers', 'nonogram-multi', `pack-${PACK}.json`), 'utf8'));
+  const metricsById = Object.fromEntries(manifest.levels.map((lv) => [lv.level_id, lv.metrics]));
+  for (const lv of puzzles.levels) {
+    const solution = answers[lv.level_id];
+    if (!solution) throw new Error('append 缺少答案：' + lv.level_id);
+    picked.push({
+      size: lv.size,
+      puzzle: { ...adapter.unpackPuzzle(lv), meta: { pattern: lv.pattern, label: lv.pattern_label, solutionCount: lv.solution_count } },
+      solution,
+      metrics: metricsById[lv.level_id],
+      tier: lv.difficulty_tier,
+      solutionHash: lv.solution_hash,
+      family: null,
+      solutionCount: lv.solution_count,
+      level_id: lv.level_id,
+      existing: true,
+    });
+    prints.push(fingerprint(solution));
+    existingIds.add(lv.level_id);
+  }
+  existingCount = picked.length;
+  console.log(`append：已有 ${existingCount} 关，目标 ${COUNT}`);
+}
+const stats = { seeds: 0, rejectedContradiction: 0, rejectedUnique: 0, rejectedTooMany: 0, rejectedDuplicate: 0, byFamily: {}, byCounts: {} };
 let seed = 0;
 while (picked.length < COUNT && seed < 300000) {
   const i = seed++;
@@ -51,6 +81,7 @@ while (picked.length < COUNT && seed < 300000) {
   const res = adapter.countSolutions(puzzle, { limit: MAX_SOLUTIONS + 1, nodeCap: 200000 });
   if (!res.exhausted) continue;
   if (res.count === 0) { stats.rejectedContradiction++; continue; }
+  if (res.count < 2) { stats.rejectedUnique++; continue; }
   if (res.count > MAX_SOLUTIONS) { stats.rejectedTooMany++; continue; }
   const solution = { rows: SIZE, cols: SIZE, cells: pattern.cells.slice() };
   const fp = fingerprint(solution);
@@ -76,10 +107,13 @@ while (picked.length < COUNT && seed < 300000) {
 
 if (!picked.length) throw new Error('没有收到任何多解题面');
 
-const sorted = picked
+const fresh = picked.filter((lv) => !lv.existing);
+const sorted = fresh
   .slice()
   .sort((a, b) => difficultyScore(a.metrics) - difficultyScore(b.metrics) || a.solutionHash.localeCompare(b.solutionHash));
-const levels = sorted.map((lv, i) => ({ ...lv, level_id: `nonogram-multi-p${PACK}-${String(i + 1).padStart(3, '0')}` }));
+let seq = existingCount + 1;
+const levels = picked.filter((lv) => lv.existing).slice();
+for (const lv of sorted) levels.push({ ...lv, level_id: `nonogram-multi-p${PACK}-${String(seq++).padStart(3, '0')}` });
 
 const packId = `nonogram-multi-pack-${PACK}`;
 const outDir = path.join(ROOT, 'levels', 'nonogram-multi', `pack-${PACK}`);
@@ -116,11 +150,12 @@ for (const lv of levels) tierCounts[lv.tier] = (tierCounts[lv.tier] || 0) + 1;
 console.log(JSON.stringify({
   pack_id: packId,
   levels: levels.length,
+  added: levels.length - existingCount,
   tiers: tierCounts,
   solutionCounts: stats.byCounts,
   families: stats.byFamily,
   gate: report.summary,
-  stats: { seeds: stats.seeds, rejectedTooMany: stats.rejectedTooMany, rejectedDuplicate: stats.rejectedDuplicate, rejectedContradiction: stats.rejectedContradiction },
+  stats: { seeds: stats.seeds, rejectedUnique: stats.rejectedUnique, rejectedTooMany: stats.rejectedTooMany, rejectedDuplicate: stats.rejectedDuplicate, rejectedContradiction: stats.rejectedContradiction },
   outDir: path.relative(ROOT, outDir),
 }, null, 2));
 if (!report.summary.passed) process.exit(1);
