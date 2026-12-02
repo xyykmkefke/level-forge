@@ -9,8 +9,8 @@
   },
   "summary": {
     "block": 0,
-    "warn": 0,
-    "info": 5,
+    "warn": 1,
+    "info": 4,
     "passed": true
   },
   "checks": [
@@ -28,9 +28,13 @@
     },
     {
       "id": "theme-repeat",
-      "severity": "info",
-      "message": "图案无高相似对（阈值 0.8）",
-      "details": {}
+      "severity": "warn",
+      "message": "图案重复：sokoban-p01-018 ≈ sokoban-p01-019（相似度 0.846）",
+      "details": {
+        "a": "sokoban-p01-018",
+        "b": "sokoban-p01-019",
+        "similarity": 0.846
+      }
     },
     {
       "id": "answer-leak",
@@ -41,10 +45,10 @@
     {
       "id": "shard-capacity",
       "severity": "info",
-      "message": "容量合规：24 关 / 8818B",
+      "message": "容量合规：24 关 / 8716B",
       "details": {
         "level_count": 24,
-        "bytes": 8818
+        "bytes": 8716
       }
     }
   ]
