@@ -4,7 +4,7 @@
 
 ## 状态
 
-F0（进行中）：数织（发布面第一种）+ 数独（基线，不打包发布）已各出 100 关；推箱子求解器已接入，出了 24 关实验语料（不进发布面）。详见 `STATUS.md` 与 `docs/F0-执行记录.md`。
+F1（完成）：数织（发布面第一种）+ 数独（基线，不打包发布）各 100 关；推箱子求解器接入并出了 24 关实验语料（不进发布面）；三证（唯一解 / 无猜 / 极小化）按类型能力位落地，单测 37 项；数织单文件 PWA（20 关）已做三轮真实截图验收。详见 `STATUS.md`、`docs/F0-执行记录.md`、`docs/F1-执行记录.md`。
 
 三类谜题共用一条管线，但 oracle 按类型能力位走：数织/数独跑「传播证明唯一解 + 无猜 + 极小化」，推箱子这类搜索型只跑「最短推法计数」，无猜与极小化显式记 `applicable: false`。
 
@@ -16,7 +16,7 @@ F0（进行中）：数织（发布面第一种）+ 数独（基线，不打包�
 ## 运行方式
 
 ```bash
-npm test                                                             # 28 项单测
+npm test                                                             # 37 项单测
 node tools/build-corpus.mjs nonogram --count 100 --pack 01 --sizes 15,15,15,10
 node tools/build-corpus.mjs sudoku --count 100 --pack 01
 node tools/build-corpus.mjs sokoban --count 24 --pack 01 --sizes 10,11
@@ -25,6 +25,9 @@ node tools/forge.mjs verify levels/nonogram/pack-01                  # 用当前
 node tools/bench.mjs                                                 # 逐关耗时与一致率
 node tools/probe-sokoban-hard.mjs                                    # 推箱子性能墙探针（12×12 四箱）
 node tools/probe-rate.mjs 11 3 8 15                                  # 产出率与拒收分布统计
+node tools/experiment-refute.mjs                                     # 数织有界反证实验（不改默认口径）
+node tools/sample-families.mjs                                       # 22 图案族产出率采样
+node tools/build-pwa.mjs                                             # 生成单文件数织 PWA（app/nonogram.html）
 ```
 
 产物：
@@ -36,6 +39,8 @@ levels/<type>/pack-XX/curve.csv       关卡序号 → 档位 → 三指标
 levels/<type>/pack-XX/report.json     门禁报告（block / warn / info）
 answers/<type>/pack-XX.json           答案，仅本地校验用，不进发布包
 index/solution-hashes.json            跨包解哈希索引（查重用）
+app/nonogram.html                     数织单文件 PWA（20 关，内联题面与答案，私有 dogfood）
+docs/screenshots/                     PWA 三轮真实截图验收证据
 ```
 
 ## 目录
