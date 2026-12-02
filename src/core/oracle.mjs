@@ -71,7 +71,7 @@ export function judge(adapter, { puzzle, solution, minimize = true, nodeCap = 50
   // ③ 极小化（删线索后必须仍唯一且与答案一致，否则视为换了一关）
   let finalPuzzle = puzzle;
   let removed = 0;
-  if (caps.minimize === false) {
+  if (caps.minimize === 'not-applicable' || caps.minimize === 'none') {
     steps.minimize = { applicable: false, reason: caps.minimizeReason || '该类型没有可删的冗余线索' };
   } else if (minimize) {
     const m = adapter.minimize(puzzle, solution);

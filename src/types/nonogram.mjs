@@ -549,10 +549,18 @@ export function unpackPuzzle(packed) {
   };
 }
 
+export const capabilities = Object.freeze({
+  uniqueness: 'propagate',
+  noGuess: true,
+  minimize: 'clue-deletion',
+  minimizeReason: '线索是图案 run-length 的编码，试删必然改变解集，极小化在这里是空操作',
+});
+
 export const adapter = assertAdapter({
   type: TYPE,
   solverVersion: SOLVER_VERSION,
   rulesetHash: RULESET_HASH,
+  capabilities,
   generate,
   propagate,
   countSolutions,

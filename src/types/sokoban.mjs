@@ -669,7 +669,7 @@ export function render(puzzle, options = {}) {
 export const capabilities = Object.freeze({
   uniqueness: 'plan-count',
   noGuess: false,
-  minimize: false,
+  minimize: 'not-applicable',
   noGuessReason: '搜索型谜题没有「传播到不动点」的概念（立项 §1.4：搜索型与非搜索型 oracle 不同）',
   minimizeReason: '地图即题面，删格子等于换关卡，不存在「冗余线索」',
 });

@@ -109,5 +109,5 @@ test('分档口径：按最短推数落档', () => {
 test('契约能力位：搜索型不声明「无猜」与「极小化」', () => {
   assert.equal(adapter.capabilities.uniqueness, 'plan-count');
   assert.equal(adapter.capabilities.noGuess, false);
-  assert.equal(adapter.capabilities.minimize, false);
+  assert.equal(adapter.capabilities.minimize, 'not-applicable');
 });

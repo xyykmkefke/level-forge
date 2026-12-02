@@ -330,10 +330,17 @@ export function render(puzzle, options = {}) {
   return { ascii: lines.join('\n') };
 }
 
+export const capabilities = Object.freeze({
+  uniqueness: 'solver-count',
+  noGuess: true,
+  minimize: 'clue-deletion',
+});
+
 export const adapter = assertAdapter({
   type: TYPE,
   solverVersion: SOLVER_VERSION,
   rulesetHash: RULESET_HASH,
+  capabilities,
   generate,
   propagate,
   countSolutions,
