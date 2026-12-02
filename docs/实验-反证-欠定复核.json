@@ -1,0 +1,183 @@
+{
+  "cases": 60,
+  "byFamily": {
+    "mosaic": {
+      "cases": 5,
+      "multiSolution": 5,
+      "singleSolution": 0,
+      "deepSolved": 0,
+      "deepAmbiguous": 5,
+      "timedOut": 1
+    },
+    "heart": {
+      "cases": 5,
+      "multiSolution": 5,
+      "singleSolution": 0,
+      "deepSolved": 0,
+      "deepAmbiguous": 5,
+      "timedOut": 1
+    },
+    "star5": {
+      "cases": 5,
+      "multiSolution": 5,
+      "singleSolution": 0,
+      "deepSolved": 0,
+      "deepAmbiguous": 5,
+      "timedOut": 1
+    },
+    "house": {
+      "cases": 5,
+      "multiSolution": 5,
+      "singleSolution": 0,
+      "deepSolved": 0,
+      "deepAmbiguous": 5,
+      "timedOut": 0
+    },
+    "tree": {
+      "cases": 5,
+      "multiSolution": 5,
+      "singleSolution": 0,
+      "deepSolved": 0,
+      "deepAmbiguous": 5,
+      "timedOut": 0
+    },
+    "diamond": {
+      "cases": 5,
+      "multiSolution": 5,
+      "singleSolution": 0,
+      "deepSolved": 0,
+      "deepAmbiguous": 5,
+      "timedOut": 3
+    },
+    "cross": {
+      "cases": 5,
+      "multiSolution": 5,
+      "singleSolution": 0,
+      "deepSolved": 0,
+      "deepAmbiguous": 5,
+      "timedOut": 0
+    },
+    "arrow": {
+      "cases": 5,
+      "multiSolution": 5,
+      "singleSolution": 0,
+      "deepSolved": 0,
+      "deepAmbiguous": 5,
+      "timedOut": 0
+    },
+    "butterfly": {
+      "cases": 5,
+      "multiSolution": 5,
+      "singleSolution": 0,
+      "deepSolved": 0,
+      "deepAmbiguous": 5,
+      "timedOut": 0
+    },
+    "ring": {
+      "cases": 5,
+      "multiSolution": 5,
+      "singleSolution": 0,
+      "deepSolved": 0,
+      "deepAmbiguous": 5,
+      "timedOut": 4
+    },
+    "glyph": {
+      "cases": 5,
+      "multiSolution": 5,
+      "singleSolution": 0,
+      "deepSolved": 0,
+      "deepAmbiguous": 5,
+      "timedOut": 2
+    },
+    "blob-mirrorX": {
+      "cases": 5,
+      "multiSolution": 5,
+      "singleSolution": 0,
+      "deepSolved": 0,
+      "deepAmbiguous": 5,
+      "timedOut": 0
+    }
+  },
+  "sample": [
+    {
+      "family": "mosaic",
+      "unknown": 8,
+      "solutionsFound": 3,
+      "exhausted": true,
+      "deepSolved": false,
+      "deepAmbiguous": true,
+      "deepBacktracks": 0,
+      "deepTimedOut": false
+    },
+    {
+      "family": "mosaic",
+      "unknown": 200,
+      "solutionsFound": 3,
+      "exhausted": true,
+      "deepSolved": false,
+      "deepAmbiguous": true,
+      "deepBacktracks": 6,
+      "deepTimedOut": false
+    },
+    {
+      "family": "mosaic",
+      "unknown": 212,
+      "solutionsFound": 3,
+      "exhausted": true,
+      "deepSolved": false,
+      "deepAmbiguous": true,
+      "deepBacktracks": 348,
+      "deepTimedOut": true
+    },
+    {
+      "family": "mosaic",
+      "unknown": 5,
+      "solutionsFound": 3,
+      "exhausted": true,
+      "deepSolved": false,
+      "deepAmbiguous": true,
+      "deepBacktracks": 0,
+      "deepTimedOut": false
+    },
+    {
+      "family": "mosaic",
+      "unknown": 72,
+      "solutionsFound": 3,
+      "exhausted": true,
+      "deepSolved": false,
+      "deepAmbiguous": true,
+      "deepBacktracks": 0,
+      "deepTimedOut": false
+    },
+    {
+      "family": "heart",
+      "unknown": 18,
+      "solutionsFound": 3,
+      "exhausted": true,
+      "deepSolved": false,
+      "deepAmbiguous": true,
+      "deepBacktracks": 1,
+      "deepTimedOut": false
+    },
+    {
+      "family": "heart",
+      "unknown": 12,
+      "solutionsFound": 3,
+      "exhausted": true,
+      "deepSolved": false,
+      "deepAmbiguous": true,
+      "deepBacktracks": 0,
+      "deepTimedOut": false
+    },
+    {
+      "family": "heart",
+      "unknown": 30,
+      "solutionsFound": 3,
+      "exhausted": true,
+      "deepSolved": false,
+      "deepAmbiguous": true,
+      "deepBacktracks": 2,
+      "deepTimedOut": true
+    }
+  ]
+}

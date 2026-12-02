@@ -1,0 +1,632 @@
+{
+  "generatedAt": "2026-12-02T06:13:50.488Z",
+  "config": {
+    "rows": 15,
+    "cols": 15,
+    "samplePerFamily": 100,
+    "budgets": [
+      0,
+      5,
+      20
+    ],
+    "maxMsPerTrial": 80
+  },
+  "totals": {
+    "samples": 1200,
+    "baselineSolved": 16,
+    "rescued": {
+      "0": 0,
+      "5": 1,
+      "20": 2
+    },
+    "uniqueAndMatched": {
+      "0": 0,
+      "5": 1,
+      "20": 2
+    }
+  },
+  "families": [
+    {
+      "family": "mosaic",
+      "label": "块状马赛克",
+      "samples": 100,
+      "baselineSolved": 16,
+      "baselineUnknownAvg": 72.17,
+      "rescued": {
+        "0": 0,
+        "5": 1,
+        "20": 2
+      },
+      "uniqueAndMatched": {
+        "0": 0,
+        "5": 1,
+        "20": 2
+      },
+      "ambiguous": {
+        "0": 56,
+        "5": 71,
+        "20": 77
+      },
+      "timedOut": {
+        "0": 9,
+        "5": 12,
+        "20": 15
+      },
+      "backtracksAvg": {
+        "0": 0,
+        "5": 6,
+        "20": 7
+      },
+      "tiersOfRescued": {
+        "D1": 3
+      },
+      "examples": [
+        {
+          "patternIndex": 0,
+          "unknown": 8,
+          "fillRatio": 0.16
+        },
+        {
+          "patternIndex": 1,
+          "unknown": 200,
+          "fillRatio": 0.4
+        },
+        {
+          "patternIndex": 2,
+          "unknown": 212,
+          "fillRatio": 0.28
+        }
+      ]
+    },
+    {
+      "family": "heart",
+      "label": "心形",
+      "samples": 100,
+      "baselineSolved": 0,
+      "baselineUnknownAvg": 22.61,
+      "rescued": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "uniqueAndMatched": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "ambiguous": {
+        "0": 100,
+        "5": 100,
+        "20": 100
+      },
+      "timedOut": {
+        "0": 41,
+        "5": 92,
+        "20": 92
+      },
+      "backtracksAvg": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "tiersOfRescued": {},
+      "examples": [
+        {
+          "patternIndex": 0,
+          "unknown": 18,
+          "fillRatio": 0.4266666666666667
+        },
+        {
+          "patternIndex": 1,
+          "unknown": 12,
+          "fillRatio": 0.3422222222222222
+        },
+        {
+          "patternIndex": 2,
+          "unknown": 30,
+          "fillRatio": 0.4266666666666667
+        }
+      ]
+    },
+    {
+      "family": "star5",
+      "label": "五角星",
+      "samples": 100,
+      "baselineSolved": 0,
+      "baselineUnknownAvg": 26.09,
+      "rescued": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "uniqueAndMatched": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "ambiguous": {
+        "0": 65,
+        "5": 98,
+        "20": 100
+      },
+      "timedOut": {
+        "0": 11,
+        "5": 16,
+        "20": 52
+      },
+      "backtracksAvg": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "tiersOfRescued": {},
+      "examples": [
+        {
+          "patternIndex": 0,
+          "unknown": 22,
+          "fillRatio": 0.19555555555555557
+        },
+        {
+          "patternIndex": 1,
+          "unknown": 50,
+          "fillRatio": 0.24444444444444444
+        },
+        {
+          "patternIndex": 2,
+          "unknown": 32,
+          "fillRatio": 0.26222222222222225
+        }
+      ]
+    },
+    {
+      "family": "house",
+      "label": "房子",
+      "samples": 100,
+      "baselineSolved": 0,
+      "baselineUnknownAvg": 7.71,
+      "rescued": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "uniqueAndMatched": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "ambiguous": {
+        "0": 100,
+        "5": 100,
+        "20": 100
+      },
+      "timedOut": {
+        "0": 9,
+        "5": 6,
+        "20": 8
+      },
+      "backtracksAvg": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "tiersOfRescued": {},
+      "examples": [
+        {
+          "patternIndex": 0,
+          "unknown": 10,
+          "fillRatio": 0.21777777777777776
+        },
+        {
+          "patternIndex": 1,
+          "unknown": 7,
+          "fillRatio": 0.27111111111111114
+        },
+        {
+          "patternIndex": 2,
+          "unknown": 7,
+          "fillRatio": 0.19555555555555557
+        }
+      ]
+    },
+    {
+      "family": "tree",
+      "label": "树",
+      "samples": 100,
+      "baselineSolved": 0,
+      "baselineUnknownAvg": 15.02,
+      "rescued": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "uniqueAndMatched": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "ambiguous": {
+        "0": 98,
+        "5": 100,
+        "20": 100
+      },
+      "timedOut": {
+        "0": 28,
+        "5": 27,
+        "20": 37
+      },
+      "backtracksAvg": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "tiersOfRescued": {},
+      "examples": [
+        {
+          "patternIndex": 0,
+          "unknown": 20,
+          "fillRatio": 0.2088888888888889
+        },
+        {
+          "patternIndex": 1,
+          "unknown": 14,
+          "fillRatio": 0.21777777777777776
+        },
+        {
+          "patternIndex": 2,
+          "unknown": 10,
+          "fillRatio": 0.13333333333333333
+        }
+      ]
+    },
+    {
+      "family": "diamond",
+      "label": "菱形",
+      "samples": 100,
+      "baselineSolved": 0,
+      "baselineUnknownAvg": 35.84,
+      "rescued": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "uniqueAndMatched": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "ambiguous": {
+        "0": 100,
+        "5": 100,
+        "20": 100
+      },
+      "timedOut": {
+        "0": 100,
+        "5": 100,
+        "20": 100
+      },
+      "backtracksAvg": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "tiersOfRescued": {},
+      "examples": [
+        {
+          "patternIndex": 0,
+          "unknown": 26,
+          "fillRatio": 0.21333333333333335
+        },
+        {
+          "patternIndex": 1,
+          "unknown": 42,
+          "fillRatio": 0.29333333333333333
+        },
+        {
+          "patternIndex": 2,
+          "unknown": 24,
+          "fillRatio": 0.19111111111111112
+        }
+      ]
+    },
+    {
+      "family": "cross",
+      "label": "十字",
+      "samples": 100,
+      "baselineSolved": 0,
+      "baselineUnknownAvg": 6.78,
+      "rescued": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "uniqueAndMatched": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "ambiguous": {
+        "0": 100,
+        "5": 100,
+        "20": 100
+      },
+      "timedOut": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "backtracksAvg": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "tiersOfRescued": {},
+      "examples": [
+        {
+          "patternIndex": 0,
+          "unknown": 9,
+          "fillRatio": 0.16
+        },
+        {
+          "patternIndex": 1,
+          "unknown": 9,
+          "fillRatio": 0.17777777777777778
+        },
+        {
+          "patternIndex": 2,
+          "unknown": 8,
+          "fillRatio": 0.2
+        }
+      ]
+    },
+    {
+      "family": "arrow",
+      "label": "箭头",
+      "samples": 100,
+      "baselineSolved": 0,
+      "baselineUnknownAvg": 11.79,
+      "rescued": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "uniqueAndMatched": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "ambiguous": {
+        "0": 100,
+        "5": 100,
+        "20": 100
+      },
+      "timedOut": {
+        "0": 1,
+        "5": 1,
+        "20": 0
+      },
+      "backtracksAvg": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "tiersOfRescued": {},
+      "examples": [
+        {
+          "patternIndex": 0,
+          "unknown": 12,
+          "fillRatio": 0.16
+        },
+        {
+          "patternIndex": 1,
+          "unknown": 15,
+          "fillRatio": 0.18666666666666668
+        },
+        {
+          "patternIndex": 2,
+          "unknown": 12,
+          "fillRatio": 0.17777777777777778
+        }
+      ]
+    },
+    {
+      "family": "butterfly",
+      "label": "蝴蝶",
+      "samples": 100,
+      "baselineSolved": 0,
+      "baselineUnknownAvg": 11.82,
+      "rescued": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "uniqueAndMatched": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "ambiguous": {
+        "0": 86,
+        "5": 100,
+        "20": 100
+      },
+      "timedOut": {
+        "0": 3,
+        "5": 9,
+        "20": 18
+      },
+      "backtracksAvg": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "tiersOfRescued": {},
+      "examples": [
+        {
+          "patternIndex": 0,
+          "unknown": 6,
+          "fillRatio": 0.17777777777777778
+        },
+        {
+          "patternIndex": 1,
+          "unknown": 8,
+          "fillRatio": 0.16
+        },
+        {
+          "patternIndex": 2,
+          "unknown": 6,
+          "fillRatio": 0.17777777777777778
+        }
+      ]
+    },
+    {
+      "family": "ring",
+      "label": "圆环",
+      "samples": 100,
+      "baselineSolved": 0,
+      "baselineUnknownAvg": 64.55,
+      "rescued": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "uniqueAndMatched": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "ambiguous": {
+        "0": 55,
+        "5": 98,
+        "20": 100
+      },
+      "timedOut": {
+        "0": 42,
+        "5": 63,
+        "20": 69
+      },
+      "backtracksAvg": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "tiersOfRescued": {},
+      "examples": [
+        {
+          "patternIndex": 0,
+          "unknown": 26,
+          "fillRatio": 0.26666666666666666
+        },
+        {
+          "patternIndex": 1,
+          "unknown": 67,
+          "fillRatio": 0.3377777777777778
+        },
+        {
+          "patternIndex": 2,
+          "unknown": 65,
+          "fillRatio": 0.3422222222222222
+        }
+      ]
+    },
+    {
+      "family": "glyph",
+      "label": "字形",
+      "samples": 100,
+      "baselineSolved": 0,
+      "baselineUnknownAvg": 26.03,
+      "rescued": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "uniqueAndMatched": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "ambiguous": {
+        "0": 72,
+        "5": 93,
+        "20": 98
+      },
+      "timedOut": {
+        "0": 1,
+        "5": 11,
+        "20": 20
+      },
+      "backtracksAvg": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "tiersOfRescued": {},
+      "examples": [
+        {
+          "patternIndex": 0,
+          "unknown": 6,
+          "fillRatio": 0.29333333333333333
+        },
+        {
+          "patternIndex": 1,
+          "unknown": 101,
+          "fillRatio": 0.17333333333333334
+        },
+        {
+          "patternIndex": 2,
+          "unknown": 4,
+          "fillRatio": 0.2222222222222222
+        }
+      ]
+    },
+    {
+      "family": "blob-mirrorX",
+      "label": "镜像块",
+      "samples": 100,
+      "baselineSolved": 0,
+      "baselineUnknownAvg": 13.52,
+      "rescued": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "uniqueAndMatched": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "ambiguous": {
+        "0": 81,
+        "5": 98,
+        "20": 99
+      },
+      "timedOut": {
+        "0": 25,
+        "5": 27,
+        "20": 31
+      },
+      "backtracksAvg": {
+        "0": 0,
+        "5": 0,
+        "20": 0
+      },
+      "tiersOfRescued": {},
+      "examples": [
+        {
+          "patternIndex": 0,
+          "unknown": 6,
+          "fillRatio": 0.35555555555555557
+        },
+        {
+          "patternIndex": 1,
+          "unknown": 4,
+          "fillRatio": 0.43555555555555553
+        },
+        {
+          "patternIndex": 2,
+          "unknown": 16,
+          "fillRatio": 0.2577777777777778
+        }
+      ]
+    }
+  ]
+}
