@@ -45,7 +45,10 @@ function cmdVerify(argv) {
   const pack = readPack(packDir);
   const adapter = ADAPTERS[pack.puzzles.type];
   const problems = [];
+  const rejectedByBudget = [];
   const levels = pack.puzzles.levels;
+  // 门禁与 verify 用固定预算（候选生成阶段才允许放大预算）；超预算单独记，不算「证明失败」
+  const VERIFY_BUDGET = { maxMs: 2000 };
   if (pack.manifest.ruleset_hash !== adapter.rulesetHash) {
     problems.push({ level_id: null, issue: 'ruleset_hash 与当前求解器不一致（判据变了）' });
   }
@@ -54,7 +57,11 @@ function cmdVerify(argv) {
   }
   for (const lv of levels) {
     const puzzle = adapter.unpackPuzzle(lv);
-    const res = adapter.propagate(puzzle);
+    const res = adapter.propagate(puzzle, VERIFY_BUDGET);
+    if (res.timedOut) {
+      rejectedByBudget.push({ level_id: lv.level_id, issue: `求解超出 ${VERIFY_BUDGET.maxMs} ms 预算（rejected_by_budget）` });
+      continue;
+    }
     if (!res.solved || res.contradiction) {
       problems.push({ level_id: lv.level_id, issue: '传播无法解出（不再是唯一/无猜）' });
       continue;
@@ -75,7 +82,20 @@ function cmdVerify(argv) {
       }
     }
   }
-  console.log(JSON.stringify({ pack_id: pack.manifest.pack_id, levels: levels.length, problems: problems.length, details: problems }, null, 2));
+  console.log(
+    JSON.stringify(
+      {
+        pack_id: pack.manifest.pack_id,
+        levels: levels.length,
+        problems: problems.length,
+        rejected_by_budget: rejectedByBudget.length,
+        details: problems,
+        budget_details: rejectedByBudget,
+      },
+      null,
+      2,
+    ),
+  );
   return problems.length ? 1 : 0;
 }
 

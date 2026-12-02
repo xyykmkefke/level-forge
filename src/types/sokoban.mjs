@@ -123,7 +123,45 @@ export function buildReachTable(puzzle) {
 // ---------- 搜索 ----------
 
 function boxesKey(boxes) {
-  return boxes.join(',');
+  // 状态键轻量化：每个箱子位置编成一个字符（0x21 起），比 join(',') 少一半以上字符与拼接成本
+  let key = '';
+  for (const b of boxes) key += String.fromCharCode(0x21 + b);
+  return key;
+}
+
+// 冻结死锁：箱子不在目标上，且四个推方向全都不可能——要么落点被堵，要么玩家站不到它背后。
+// 阻挡只认「墙」和「已判定冻结的箱子」，并迭代到不动点；宁可少剪，不能剪错。
+// 只要有一个箱子被冻死就整盘判死（它再也到不了目标）。
+export function frozenDeadlock(puzzle, boxes) {
+  const { rows, cols, floor } = puzzle;
+  const wall = (r, c) => r < 0 || r >= rows || c < 0 || c >= cols || !floor[r * cols + c];
+  const goalSet = new Set();
+  for (let i = 0; i < puzzle.goals.length; i++) if (puzzle.goals[i]) goalSet.add(i);
+  const frozen = new Set();
+
+  for (let changed = true; changed; ) {
+    changed = false;
+    for (const b of boxes) {
+      if (frozen.has(b) || goalSet.has(b)) continue;
+      const r = Math.floor(b / cols);
+      const c = b % cols;
+      const blocked = (r2, c2) => (wall(r2, c2) ? true : frozen.has(r2 * cols + c2));
+      let movable = false;
+      for (const [dr, dc] of DIRS) {
+        const destBlocked = blocked(r + dr, c + dc);
+        const behindBlocked = blocked(r - dr, c - dc);
+        if (!destBlocked && !behindBlocked) {
+          movable = true;
+          break;
+        }
+      }
+      if (!movable) {
+        frozen.add(b);
+        changed = true;
+      }
+    }
+  }
+  return frozen.size > 0;
 }
 
 function reachableRegion(puzzle, boxes, start) {
@@ -153,7 +191,7 @@ function reachableRegion(puzzle, boxes, start) {
 }
 
 // 一次推箱的全部后继（玩家位置用「可达区域最小值」规范化，等价状态合并）
-function successors(puzzle, reachTable, region, boxes) {
+function successors(puzzle, reachTable, region, boxes, freeze = true) {
   const out = [];
   const boxSet = new Set(boxes);
   for (const b of boxes) {
@@ -172,6 +210,7 @@ function successors(puzzle, reachTable, region, boxes) {
       if (!puzzle.floor[dest] || boxSet.has(dest)) continue;
       if (!reachTable[dest]) continue; // 静态死格
       const nextBoxes = boxes.filter((x) => x !== b).concat(dest).sort((x, y) => x - y);
+      if (freeze && frozenDeadlock(puzzle, nextBoxes)) continue;
       out.push({ from: b, dest, dir, nextBoxes, nextPlayer: b });
     }
   }
@@ -187,6 +226,7 @@ export function solve(puzzle, options = {}) {
   const maxNodes = options.maxNodes ?? 400000;
   const maxMs = options.maxMs ?? 3000;
   const countPlans = options.countPlans ?? false;
+  const freeze = options.freeze ?? true;
   const capWays = options.capWays ?? 2;
     const reachTable = buildReachTable(puzzle);
   const start = process.hrtime.bigint();
@@ -231,7 +271,7 @@ export function solve(puzzle, options = {}) {
       continue;
     }
     const region = reachableRegion(puzzle, cur.boxes, cur.player);
-    for (const mv of successors(puzzle, reachTable, region, cur.boxes)) {
+    for (const mv of successors(puzzle, reachTable, region, cur.boxes, freeze)) {
       const nextRegion = reachableRegion(puzzle, mv.nextBoxes, mv.nextPlayer);
       const key = boxesKey(mv.nextBoxes) + '#' + nextRegion.min;
       const nd = cur.d + 1;
@@ -276,16 +316,29 @@ export function solve(puzzle, options = {}) {
       if (st && isGoalState(st.boxes)) sigs.set(key, ['']);
     }
     for (let d = bestDist - 1; d >= 0; d--) {
+      if (Number(process.hrtime.bigint() - start) / 1e6 > maxMs) {
+        timedOut = true;
+        break;
+      }
       for (const key of levels.get(d) || []) {
+        if (timedOut) break;
         const st = states.get(key);
         if (!st) continue;
+        if (Number(process.hrtime.bigint() - start) / 1e6 > maxMs) {
+          timedOut = true;
+          break;
+        }
         const region = reachableRegion(puzzle, st.boxes, st.player);
         const set = new Set();
-        for (const mv of successors(puzzle, reachTable, region, st.boxes)) {
+        for (const mv of successors(puzzle, reachTable, region, st.boxes, freeze)) {
           const nextRegion = reachableRegion(puzzle, mv.nextBoxes, mv.nextPlayer);
           const nk = boxesKey(mv.nextBoxes) + '#' + nextRegion.min;
           if (dist.get(nk) !== d + 1) continue;
-          for (const s of sigs.get(nk) || []) {
+          // 只有「能沿最短路径走到目标」的后继才有签名；其余状态对本层无贡献，
+          // 不做这个过滤的话 DP 会在整张可达图上空转（实测把 2 s 预算吃满）。
+          const nextSigs = sigs.get(nk);
+          if (!nextSigs) continue;
+          for (const s of nextSigs) {
             const tokens = s ? s.split('|') : [];
             tokens.push(`${mv.from}>${mv.dest}`);
             set.add(tokens.sort().join('|'));
@@ -304,7 +357,7 @@ export function solve(puzzle, options = {}) {
     solvable: bestDist !== Infinity,
     pushes: bestDist === Infinity ? null : bestDist,
     ways: totalWays,
-    actions: actionCount,
+    actions: timedOut ? null : actionCount,
     nodes,
     ms: Number(process.hrtime.bigint() - start) / 1e6,
     timedOut,
@@ -539,8 +592,13 @@ export function metrics(puzzle) {
   return metricsOf(puzzle, res);
 }
 
-export function propagate(puzzle) {
-  const res = solve(puzzle, { maxNodes: 200000, maxMs: 2000, countPlans: true });
+export function propagate(puzzle, options = {}) {
+  const res = solve(puzzle, {
+    maxNodes: options.maxNodes ?? 200000,
+    maxMs: options.maxMs ?? 2000,
+    countPlans: true,
+    freeze: options.freeze,
+  });
   const solved = res.solvable && !res.timedOut;
   return {
     cells: null,
@@ -551,6 +609,7 @@ export function propagate(puzzle) {
     rounds: 0,
     firstStepRatio: 0,
     pushes: res.pushes,
+    timedOut: res.timedOut,
   };
 }
 

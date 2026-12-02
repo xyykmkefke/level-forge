@@ -29,10 +29,12 @@ function buildCase(rng, rows = 12, cols = 12, boxes = 4, wallDensity = 0.16) {
 }
 
 const rows = [];
-for (let i = 0; i < 8; i++) {
+const COUNT = Number(process.env.COUNT ?? 8);
+for (let i = 0; i < COUNT; i++) {
   const map = buildCase(mulberry32(7000 + i));
   const puzzle = parseMap(map);
-  const res = solve(puzzle, { maxNodes: 2000000, maxMs: 2000, countPlans: true });
-  rows.push({ i, solvable: res.solvable, pushes: res.pushes, ways: res.ways, nodes: res.nodes, ms: Number(res.ms.toFixed(1)), timedOut: res.timedOut });
+  const freeze = process.env.FREEZE === '1';
+  const res = solve(puzzle, { maxNodes: 2000000, maxMs: 2000, countPlans: true, freeze });
+  rows.push({ i, freeze, solvable: res.solvable, pushes: res.pushes, ways: res.ways, nodes: res.nodes, ms: Number(res.ms.toFixed(1)), timedOut: res.timedOut });
 }
 console.log(JSON.stringify(rows, null, 2));

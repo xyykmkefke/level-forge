@@ -1,7 +1,7 @@
 // 推箱子适配器的硬约束：解析、求解最短推数、静态死格、生成可解且最短解法唯一、计划可复放。
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseMap, toMap, solve, generate, countSolutions, fingerprint, hashSolution, adapter, tierByPushes } from '../src/types/sokoban.mjs';
+import { parseMap, toMap, solve, generate, countSolutions, fingerprint, hashSolution, adapter, tierByPushes, frozenDeadlock } from '../src/types/sokoban.mjs';
 
 const MAP = ['#######', '#     #', '# .$@ #', '#     #', '#######'];
 
@@ -85,6 +85,17 @@ test('指纹取自玩法（盘面规模+箱数+推箱方向序列），不看墙
   // 同关同解必须同指纹；换一条推法（方向序列不同）指纹必须变
   assert.equal(fingerprint({ ...sol, plan: res.plan.map((p) => ({ ...p })) }), fp);
   assert.notEqual(fingerprint({ ...sol, plan: [...res.plan, { box: 0, dest: 0, dir: 'U' }] }), fp);
+});
+
+test('冻结死锁：墙角箱子判死，开阔地箱子不判死，目标上的箱子不判死', () => {
+  const corner = parseMap(['#####', '#@  #', '#$  #', '###.#', '#####']);
+  assert.equal(frozenDeadlock(corner, corner.boxes), true);
+
+  const open = parseMap(['#####', '#@$ #', '#  .#', '#   #', '#####']);
+  assert.equal(frozenDeadlock(open, open.boxes), false);
+
+  const onGoal = parseMap(['#####', '#@  #', '#   #', '###*#', '#####']);
+  assert.equal(frozenDeadlock(onGoal, onGoal.boxes), false);
 });
 
 test('分档口径：按最短推数落档', () => {

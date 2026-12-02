@@ -1,0 +1,242 @@
+[
+  {
+    "i": 0,
+    "freeze": false,
+    "solvable": false,
+    "pushes": null,
+    "ways": 0,
+    "nodes": 34295,
+    "ms": 1733.2,
+    "timedOut": false
+  },
+  {
+    "i": 1,
+    "freeze": false,
+    "solvable": true,
+    "pushes": 15,
+    "ways": 2,
+    "nodes": 39424,
+    "ms": 2025.8,
+    "timedOut": true
+  },
+  {
+    "i": 2,
+    "freeze": false,
+    "solvable": false,
+    "pushes": null,
+    "ways": 0,
+    "nodes": 27904,
+    "ms": 2007.6,
+    "timedOut": true
+  },
+  {
+    "i": 3,
+    "freeze": false,
+    "solvable": false,
+    "pushes": null,
+    "ways": 0,
+    "nodes": 358,
+    "ms": 4.9,
+    "timedOut": false
+  },
+  {
+    "i": 4,
+    "freeze": false,
+    "solvable": false,
+    "pushes": null,
+    "ways": 0,
+    "nodes": 800,
+    "ms": 32.1,
+    "timedOut": false
+  },
+  {
+    "i": 5,
+    "freeze": false,
+    "solvable": false,
+    "pushes": null,
+    "ways": 0,
+    "nodes": 57,
+    "ms": 1.1,
+    "timedOut": false
+  },
+  {
+    "i": 6,
+    "freeze": false,
+    "solvable": false,
+    "pushes": null,
+    "ways": 0,
+    "nodes": 1128,
+    "ms": 44.8,
+    "timedOut": false
+  },
+  {
+    "i": 7,
+    "freeze": false,
+    "solvable": false,
+    "pushes": null,
+    "ways": 0,
+    "nodes": 35992,
+    "ms": 1883.1,
+    "timedOut": false
+  },
+  {
+    "i": 8,
+    "freeze": false,
+    "solvable": false,
+    "pushes": null,
+    "ways": 0,
+    "nodes": 1225,
+    "ms": 37.1,
+    "timedOut": false
+  },
+  {
+    "i": 9,
+    "freeze": false,
+    "solvable": false,
+    "pushes": null,
+    "ways": 0,
+    "nodes": 1,
+    "ms": 0,
+    "timedOut": false
+  },
+  {
+    "i": 10,
+    "freeze": false,
+    "solvable": false,
+    "pushes": null,
+    "ways": 0,
+    "nodes": 1434,
+    "ms": 34.8,
+    "timedOut": false
+  },
+  {
+    "i": 11,
+    "freeze": false,
+    "solvable": false,
+    "pushes": null,
+    "ways": 0,
+    "nodes": 31077,
+    "ms": 1442.4,
+    "timedOut": false
+  },
+  {
+    "i": 12,
+    "freeze": false,
+    "solvable": false,
+    "pushes": null,
+    "ways": 0,
+    "nodes": 36096,
+    "ms": 2012.6,
+    "timedOut": true
+  },
+  {
+    "i": 13,
+    "freeze": false,
+    "solvable": false,
+    "pushes": null,
+    "ways": 0,
+    "nodes": 27936,
+    "ms": 1110.1,
+    "timedOut": false
+  },
+  {
+    "i": 14,
+    "freeze": false,
+    "solvable": false,
+    "pushes": null,
+    "ways": 0,
+    "nodes": 38400,
+    "ms": 2000.3,
+    "timedOut": true
+  },
+  {
+    "i": 15,
+    "freeze": false,
+    "solvable": false,
+    "pushes": null,
+    "ways": 0,
+    "nodes": 34229,
+    "ms": 1550.2,
+    "timedOut": false
+  },
+  {
+    "i": 16,
+    "freeze": false,
+    "solvable": false,
+    "pushes": null,
+    "ways": 0,
+    "nodes": 38656,
+    "ms": 2001.1,
+    "timedOut": true
+  },
+  {
+    "i": 17,
+    "freeze": false,
+    "solvable": false,
+    "pushes": null,
+    "ways": 0,
+    "nodes": 36033,
+    "ms": 1757.4,
+    "timedOut": false
+  },
+  {
+    "i": 18,
+    "freeze": false,
+    "solvable": false,
+    "pushes": null,
+    "ways": 0,
+    "nodes": 1810,
+    "ms": 51.7,
+    "timedOut": false
+  },
+  {
+    "i": 19,
+    "freeze": false,
+    "solvable": false,
+    "pushes": null,
+    "ways": 0,
+    "nodes": 452,
+    "ms": 16.5,
+    "timedOut": false
+  },
+  {
+    "i": 20,
+    "freeze": false,
+    "solvable": false,
+    "pushes": null,
+    "ways": 0,
+    "nodes": 20513,
+    "ms": 731.2,
+    "timedOut": false
+  },
+  {
+    "i": 21,
+    "freeze": false,
+    "solvable": false,
+    "pushes": null,
+    "ways": 0,
+    "nodes": 421,
+    "ms": 8.1,
+    "timedOut": false
+  },
+  {
+    "i": 22,
+    "freeze": false,
+    "solvable": false,
+    "pushes": null,
+    "ways": 0,
+    "nodes": 26299,
+    "ms": 920.5,
+    "timedOut": false
+  },
+  {
+    "i": 23,
+    "freeze": false,
+    "solvable": false,
+    "pushes": null,
+    "ways": 0,
+    "nodes": 33,
+    "ms": 0.3,
+    "timedOut": false
+  }
+]
