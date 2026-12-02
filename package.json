@@ -15,6 +15,8 @@
     "diff": "node tools/diff-pack.mjs",
     "pwa:nonogram": "node tools/build-pwa.mjs",
     "pwa:multi": "node tools/build-pwa.mjs --multi",
+    "calibrate:build": "node tools/build-calibration.mjs",
+    "calibrate:analyze": "node tools/analyze-calibration.mjs",
     "pwa:sokoban": "node tools/build-sokoban-pwa.mjs"
   },
   "engines": {

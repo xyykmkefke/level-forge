@@ -4,7 +4,7 @@
 
 ## 状态
 
-F1（完成）：数织（发布面第一种）+ 数独（基线，不打包发布）各 100 关；推箱子求解器接入并出了 24 关实验语料（不进发布面）；三证（唯一解 / 无猜 / 极小化）按类型能力位落地，单测 41 项；数织单文件 PWA（三个关卡集各 20 关）已做多轮真实截图验收。B 口径（多解）另立类型 `nonogram-multi`：pack-01 14 关 10×10、pack-02 24 关 12×12、pack-03 24 关 15×15（只采 mosaic，23 D1 / 1 D2），解数均 2–8，按线索校验；10×10 追加 30 万种子零增量，12×12 供给稳定，15×15 只有马赛克族能收满。F3（完成）：资产包导出与包间 diff 已落地，并用 `pack-02` / `pack-03` 两次真实发布演练验证保留/退役/新增迁移（diff 0 违规）与回滚字节一致；多解三包按增量口径补做 diff（`--additive`，新增 24/24、违规 0），详见 `docs/发布演练-多解-2026-12-02.md`；`pack-03` 因新题题材重复（52 warn）列为演练包暂不发布。门禁已补跨尺寸相似度告警（0.9，只 warn 不 block），三个数织包分别命中 9 / 23 / 52 warn。详见 `STATUS.md`、`docs/F0-执行记录.md`、`docs/F1-执行记录.md`、`docs/发布演练-2026-12-02.md`、`docs/多解数织-2026-12-02.md`。
+F1（完成）：数织（发布面第一种）+ 数独（基线，不打包发布）各 100 关；推箱子求解器接入并出了 24 关实验语料（不进发布面）；三证（唯一解 / 无猜 / 极小化）按类型能力位落地，单测 41 项；数织单文件 PWA（三个关卡集各 20 关）已做多轮真实截图验收。B 口径（多解）另立类型 `nonogram-multi`：pack-01 14 关 10×10、pack-02 24 关 12×12、pack-03 24 关 15×15（只采 mosaic，23 D1 / 1 D2），解数均 2–8，按线索校验；10×10 追加 30 万种子零增量，12×12 供给稳定，15×15 只有马赛克族能收满。F3（完成）：资产包导出与包间 diff 已落地，并用 `pack-02` / `pack-03` 两次真实发布演练验证保留/退役/新增迁移（diff 0 违规）与回滚字节一致；多解三包按增量口径补做 diff（`--additive`，新增 24/24、违规 0），详见 `docs/发布演练-多解-2026-12-02.md`；`pack-03` 因新题题材重复（52 warn）列为演练包暂不发布。门禁已补跨尺寸相似度告警（0.9，只 warn 不 block），三个数织包分别命中 9 / 23 / 52 warn；多解难度体检证明现有指标与难度不相关，已生成 12 关人工计时校准页与 CSV 分析器（尚无真人数据，暂不改分档）。详见 `STATUS.md`、`docs/F0-执行记录.md`、`docs/F1-执行记录.md`、`docs/发布演练-2026-12-02.md`、`docs/多解数织-2026-12-02.md`。
 
 三类谜题共用一条管线，但 oracle 按类型能力位走：数织/数独跑「传播证明唯一解 + 无猜 + 极小化」，推箱子这类搜索型只跑「最短推法计数」，无猜与极小化显式记 `applicable: false`。
 
@@ -43,6 +43,8 @@ node tools/build-multi-pack.mjs --append --count 24 --seed-base 900000          
 node tools/verify-multi-pack.mjs                                     # 多解包逐关重数解数并验答案
 node tools/audit-cross-size.mjs                                      # 跨尺寸相似度审计（重采样 12×12，只诊断不改门禁）
 node tools/probe-multi-difficulty.mjs                                # 多解难度体检（解数 vs 轮数/提示/未知格，只读）
+node tools/build-calibration.mjs                                      # 生成 12 关人工计时校准页（app/calibrate-multi.html）
+node tools/analyze-calibration.mjs docs/calibration-a.csv             # 合并计时 CSV，算候选维度与耗时的 Spearman
 node tools/diff-pack.mjs dist/nonogram-pack-01 dist/nonogram-pack-02  # 真实发布 diff（--json / --selftest / --additive）
 node tools/drill-release.mjs                                         # 从 pack-01 + drill/pool-nonogram 装出 pack-02 并重算门禁
 node tools/drill-release.mjs --from 02 --to 03 --retire 20 --add 20   # 第三包演练
@@ -59,6 +61,7 @@ answers/<type>/pack-XX.json           答案，仅本地校验用，不进发布
 index/solution-hashes.json            跨包解哈希索引（查重用）
 app/nonogram.html                     数织单文件 PWA（20 关，内联题面与答案，私有 dogfood）
 app/nonogram-multi.html               多解数织样板（三个包 62 关，按行/列线索判定，无答案内联）
+app/calibrate-multi.html              12 关人工计时校准页（计时/检查/放弃/CSV 导出，无答案内联）
 app/sokoban.html                      推箱子单文件 PWA（24 关，内联题面与最优推法，含演示播放）
 docs/screenshots/                     PWA 真实截图验收证据（数织 + 多解 + 推箱子）
 dist/<pack_id>/                       资产包：bundle.json（题面 + metrics，不含答案）+ SHA256SUMS + README.txt
