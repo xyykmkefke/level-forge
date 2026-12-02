@@ -16,12 +16,13 @@
 ## 当前可交付
 
 - 数织 `levels/nonogram/pack-01`：100 关（D1 92 / D2 8），gate PASS（0 block / 0 warn），`verify` 0 问题，门禁独立唯一解交叉校验 40/40 一致。
-- 数织 `levels/nonogram/pack-02`：100 活跃关（70 关沿用 p01 + 30 关新 id `p02-101…130`）+ 30 关退役记录，gate PASS（0 block / 34 warn，warn 全为 `theme-repeat`），`verify` 0 问题；`diff-pack` 对 p01 输出新增 30 / 退役 30 / 移除 0 / 变更 0 / 违规 0。
+- 数织 `levels/nonogram/pack-02`：100 活跃关（70 关沿用 p01 + 30 关新 id `p02-101…130`）+ 30 关退役记录，gate PASS（0 block / 13 warn，warn 全为 `theme-repeat`），`verify` 0 问题；`diff-pack` 对 p01 输出新增 30 / 退役 30 / 移除 0 / 变更 0 / 违规 0。
+- 数织 `levels/nonogram/pack-03`：100 活跃关（80 关沿用 p02 + 20 关 `p03-301…320`）+ 20 关退役；diff 0 违规，但新题与旧题相似度 0.84–0.92、warn 37 —— **演练包，质量不达标，暂不发布**。
 - 数独 `levels/sudoku/pack-01`：100 关（D2 26 / D3 68 / D4 6），gate PASS，唯一解交叉校验 100/100 一致；**基线，不打包发布**。
 - 推箱子 `levels/sokoban/pack-01`：24 关（10×10 两箱 12 关、11×11 三箱 12 关，最短推数 10–23，D2 8 / D3 16），gate PASS（0 block / 1 warn）、`verify` 0 问题、`verify`+`check` 3.8 s；**实验语料，不进发布面**。
-- 数织 PWA `app/nonogram.html`：单文件、零外部请求、两个关卡集各抽样 20 关内联题面与答案（含包校验 chip），四轮真实截图验收（`docs/screenshots/`）。
+- 数织 PWA `app/nonogram.html`：单文件、零外部请求、三个关卡集各抽样 20 关内联题面与答案（含包校验 chip），五轮真实截图验收（`docs/screenshots/`）。
 - 推箱子 PWA `app/sokoban.html`：单文件、24 关题面 + 最优推法，支持键盘/屏幕方向键、撤回、重来、「看演示」按 solver plan 逐步播放并自动判胜，三轮截图验收。
-- 资产包 `dist/<pack_id>/`：数织 p01（150 899 B）、数织 p02（163 121 B）、数独（135 846 B）、推箱子（19 510 B）各一份 `bundle.json` + `SHA256SUMS`，均不含答案。
+- 资产包 `dist/<pack_id>/`：数织 p01（150 899 B）、数织 p02（164 508 B）、数织 p03（169 198 B）、数独（135 846 B）、推箱子（19 510 B）各一份 `bundle.json` + `SHA256SUMS`，均不含答案。
 - 单测 37/37（新增 `test/refute.test.mjs`、`test/capabilities.test.mjs`）。
 
 ## 已知缺口
