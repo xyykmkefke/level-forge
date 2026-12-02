@@ -5,10 +5,16 @@
   "type": "module",
   "description": "谜题关卡工厂：唯一解/无猜/极小化/难度 + 集级发行门禁",
   "scripts": {
-    "test": "node --test test/nonogram.test.mjs test/sudoku.test.mjs test/gate.test.mjs",
+    "test": "node --test test/nonogram.test.mjs test/sudoku.test.mjs test/gate.test.mjs test/sokoban.test.mjs test/sokoban-templates.test.mjs test/refute.test.mjs test/capabilities.test.mjs",
     "build:nonogram": "node tools/build-corpus.mjs nonogram --count 100 --pack 01 --sizes 15,15,15,10",
     "build:sudoku": "node tools/build-corpus.mjs sudoku --count 100 --pack 01",
-    "bench": "node tools/bench.mjs"
+    "bench": "node tools/bench.mjs",
+    "export:nonogram": "node tools/export-pack.mjs levels/nonogram/pack-01",
+    "export:sudoku": "node tools/export-pack.mjs levels/sudoku/pack-01",
+    "export:sokoban": "node tools/export-pack.mjs levels/sokoban/pack-01",
+    "diff": "node tools/diff-pack.mjs",
+    "pwa:nonogram": "node tools/build-pwa.mjs",
+    "pwa:sokoban": "node tools/build-sokoban-pwa.mjs"
   },
   "engines": {
     "node": ">=22"

@@ -10,7 +10,7 @@
 | F0 | 三类接入 + 100 关基准语料 + 三件套接口 | **完成**：数织 100 关、数独基线 100 关、推箱子求解器与参数化模板跑通 |
 | F1 | 唯一解 / 无猜 / 极小化三证 | **完成**：三证按类型能力位落地，单测 37 项，三包 verify 0 问题（见 `docs/F1-执行记录.md`） |
 | F2 | 难度模型 + 人工计时校准 | 指标已出，阈值未校准 |
-| F3 | 集级门禁 + 资产包 + diff | 门禁与 two-level manifest、curve.csv、diff 已落地 |
+| F3 | 集级门禁 + 资产包 + diff | **完成**：门禁与 two-level manifest、curve.csv 已落地；新增 `tools/export-pack.mjs` 导出版本化 bundle（含 SHA256 校验）与 `tools/diff-pack.mjs`（含 level_id 复用/删除违规检查，自测 PASS） |
 | F4 | PWA + 公开分发 | **部分完成**：数织 20 关、推箱子 24 关各有单文件 PWA（私有 dogfood，真实截图验收）；公开分发按立项 §8 私有到 F3 末 |
 
 ## 当前可交付
@@ -20,6 +20,7 @@
 - 推箱子 `levels/sokoban/pack-01`：24 关（10×10 两箱 12 关、11×11 三箱 12 关，最短推数 10–23，D2 8 / D3 16），gate PASS（0 block / 1 warn）、`verify` 0 问题、`verify`+`check` 3.8 s；**实验语料，不进发布面**。
 - 数织 PWA `app/nonogram.html`：单文件、零外部请求、20 关内联题面与答案，三轮真实截图验收（`docs/screenshots/`）。
 - 推箱子 PWA `app/sokoban.html`：单文件、24 关题面 + 最优推法，支持键盘/屏幕方向键、撤回、重来、「看演示」按 solver plan 逐步播放并自动判胜，三轮截图验收。
+- 资产包 `dist/<pack_id>/`：数织（150 899 B）、数独（135 846 B）、推箱子（19 510 B）各一份 `bundle.json` + `SHA256SUMS`，均不含答案。
 - 单测 37/37（新增 `test/refute.test.mjs`、`test/capabilities.test.mjs`）。
 
 ## 已知缺口
