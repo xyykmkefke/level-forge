@@ -1,0 +1,321 @@
+// 生成单文件数织 PWA：内联 20 关题面与答案（私有 dogfood，不进发布包）。
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const puzzles = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels', 'nonogram', 'pack-01', 'puzzles.json'), 'utf8'));
+const answers = JSON.parse(fs.readFileSync(path.join(ROOT, 'answers', 'nonogram', 'pack-01.json'), 'utf8'));
+
+const picked = [];
+const byTier = { D1: [], D2: [], D3: [], D4: [], D5: [] };
+for (const lv of puzzles.levels) {
+  const ans = answers[lv.level_id];
+  if (!ans) continue;
+  (byTier[lv.difficulty_tier] || byTier.D1).push({ ...lv, answer: ans.cells });
+}
+// 样板要能看出难度差别：D1 取 10 关、D2 取 10 关，按关卡序号排
+for (const tier of ['D1', 'D2']) {
+  const bucket = byTier[tier] || [];
+  const step = Math.max(1, Math.floor(bucket.length / 10));
+  for (let i = 0; i < bucket.length && picked.filter((x) => x.difficulty_tier === tier).length < 10; i += step) {
+    picked.push(bucket[i]);
+  }
+}
+picked.sort((a, b) => a.index - b.index);
+// D2 只有 8 关，凑不满 20 时用 D1 补齐，保证样板有 20 关可点
+if (picked.length < 20) {
+  for (const lv of puzzles.levels) {
+    if (picked.length >= 20) break;
+    if (picked.some((p) => p.level_id === lv.level_id)) continue;
+    const ans = answers[lv.level_id];
+    if (ans) picked.push({ ...lv, answer: ans.cells });
+  }
+  picked.sort((a, b) => a.index - b.index);
+}
+
+const data = {
+  pack_id: puzzles.pack_id,
+  solver_version: puzzles.solver_version,
+  ruleset_hash: puzzles.ruleset_hash,
+  built_from: 'levels/nonogram/pack-01',
+  levels: picked,
+};
+
+const html = `<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#12141a" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>数织 · level-forge 样板</title>
+<style>
+  :root {
+    --bg: #12141a;
+    --panel: #1b1e27;
+    --line: #2c3140;
+    --ink: #e8ecf4;
+    --dim: #8b93a7;
+    --accent: #6ea8fe;
+    --filled: #dce6ff;
+    --wrong: #ff6b81;
+    --mark: #7d879c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 -apple-system, "Segoe UI", "Noto Sans SC", sans-serif; }
+  body { padding: 20px 16px 40px; }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  h1 { font-size: 20px; margin: 0; letter-spacing: .5px; }
+  .sub { color: var(--dim); font-size: 12px; }
+  .bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+  .chip { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 3px 10px; font-size: 12px; color: var(--dim); }
+  .chip b { color: var(--ink); font-weight: 600; }
+  button { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; cursor: pointer; }
+  button:hover { border-color: #3d4557; }
+  button.on { border-color: var(--accent); color: #dfe9ff; box-shadow: 0 0 0 1px rgba(110,168,254,.25) inset; }
+  button.ghost { background: transparent; }
+  .stage { display: grid; grid-template-columns: 66px max-content; grid-template-rows: 86px max-content; gap: 6px 8px; align-items: start; justify-items: start; margin-top: 6px; }
+  .spacer { }
+  .colstrip { display: grid; grid-template-columns: repeat(var(--cols), 28px); gap: 0; }
+  .colclue { width: 28px; height: 86px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 1px; color: var(--dim); font-size: 12px; line-height: 1.1; }
+  .rowstrip { display: grid; grid-template-rows: repeat(var(--rows), 28px); gap: 0; width: 66px; }
+  .rowclue { display: flex; align-items: center; justify-content: flex-end; gap: 5px; color: var(--dim); font-size: 12px; padding-right: 4px; }
+  .board { display: grid; grid-template-columns: repeat(var(--cols), 26px); grid-template-rows: repeat(var(--rows), 26px); gap: 2px; }
+  .cell { background: #232836; border: 1px solid #1a1e28; border-radius: 3px; cursor: pointer; position: relative; }
+  .cell:hover { outline: 1px solid #3b4557; }
+  .cell.filled { background: var(--filled); }
+  .cell.marked::after { content: "×"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--mark); font-size: 13px; }
+  .cell.wrong { background: var(--wrong); }
+  .cell.hint { outline: 2px solid var(--accent); }
+  .toast { margin-top: 14px; min-height: 24px; font-size: 13px; color: var(--dim); }
+  .done { border: 1px solid #2f5f43; background: #14251b; color: #a9f0c3; border-radius: 10px; padding: 10px 12px; margin-top: 12px; display: none; }
+  footer { margin-top: 26px; color: var(--dim); font-size: 12px; line-height: 1.7; }
+  kbd { border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>数织 · level-forge 样板</h1>
+    <span class="sub" id="meta"></span>
+  </header>
+
+  <div class="bar">
+    <button id="prev" class="ghost">← 上一关</button>
+    <span class="chip">第 <b id="lvidx">1</b> / <b id="lvtot">20</b> 关</span>
+    <span class="chip" id="lvname">—</span>
+    <span class="chip">难度 <b id="lvtier">—</b></span>
+    <span class="chip" id="lvpattern">—</span>
+    <button id="next" class="ghost">下一关 →</button>
+  </div>
+
+  <div class="bar">
+    <button id="modeFill" class="on">填格</button>
+    <button id="modeMark">标空</button>
+    <button id="check">检查</button>
+    <button id="reset" class="ghost">清空</button>
+    <span class="chip">已填 <b id="filledCount">0</b> 格 · 用时 <b id="timer">00:00</b></span>
+  </div>
+
+  <div class="stage">
+    <div class="spacer"></div>
+    <div class="colstrip" id="colClues"></div>
+    <div class="rowstrip" id="rowClues"></div>
+    <div class="board" id="board"></div>
+  </div>
+
+  <div class="done" id="done"></div>
+  <div class="toast" id="toast">左键填格，右键标空；也可用下方按钮切换模式。</div>
+
+  <footer>
+    数据来自 <code>levels/nonogram/pack-01</code>（20 关抽样，含答案，仅私有 dogfood）；求解器 <span id="solver"></span>。<br />
+    单文件、零外部请求；安装到桌面需要托管在 http(s) 下（file:// 不能注册 Service Worker）。
+  </footer>
+</div>
+
+<script>
+const DATA = ${JSON.stringify(data)};
+const S = { idx: 0, cells: [], marks: [], mode: 'fill', startedAt: 0, timerId: null, wrong: new Set() };
+
+const $ = (id) => document.getElementById(id);
+const lv = () => DATA.levels[S.idx];
+
+function savedKey(i) { return 'nono:' + DATA.pack_id + ':' + DATA.levels[i].level_id; }
+
+function loadLevel(i) {
+  S.idx = i;
+  const level = DATA.levels[i];
+  S.cells = new Array(level.rows * level.cols).fill(0);
+  S.marks = new Array(level.rows * level.cols).fill(0);
+  S.wrong = new Set();
+  const saved = localStorage.getItem(savedKey(i));
+  if (saved) {
+    try {
+      const p = JSON.parse(saved);
+      if (p.cells && p.cells.length === S.cells.length) S.cells = p.cells;
+      if (p.marks && p.marks.length === S.marks.length) S.marks = p.marks;
+    } catch {}
+  }
+  S.startedAt = Date.now();
+  $('lvidx').textContent = String(i + 1);
+  $('lvtot').textContent = String(DATA.levels.length);
+  $('lvname').textContent = level.level_id;
+  $('lvtier').textContent = level.difficulty_tier;
+  $('lvpattern').textContent = level.pattern_label || level.pattern || '—';
+  $('done').style.display = 'none';
+  $('toast').textContent = '左键填格，右键标空；也可用下方按钮切换模式。';
+  render();
+  startTimer();
+}
+
+function startTimer() {
+  if (S.timerId) clearInterval(S.timerId);
+  const tick = () => {
+    const s = Math.floor((Date.now() - S.startedAt) / 1000);
+    $('timer').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  };
+  tick();
+  S.timerId = setInterval(tick, 1000);
+}
+
+function render() {
+  const level = lv();
+  const board = $('board');
+  board.style.setProperty('--cols', level.cols);
+  board.style.setProperty('--rows', level.rows);
+  const clues = $('colClues');
+  clues.style.setProperty('--cols', level.cols);
+  clues.innerHTML = '';
+  level.col_clues.forEach((cl) => {
+    const d = document.createElement('div');
+    d.className = 'colclue';
+    d.innerHTML = cl.map((n) => '<span>' + n + '</span>').join('');
+    clues.appendChild(d);
+  });
+  const rows = $('rowClues');
+  rows.style.setProperty('--rows', level.rows);
+  rows.innerHTML = '';
+  level.row_clues.forEach((cl, r) => {
+    const d = document.createElement('div');
+    d.className = 'rowclue';
+    d.style.gridRow = String(r + 1);
+    d.innerHTML = cl.map((n) => '<span>' + n + '</span>').join('');
+    rows.appendChild(d);
+  });
+  board.innerHTML = '';
+  for (let p = 0; p < level.rows * level.cols; p++) {
+    const cell = document.createElement('div');
+    cell.className = 'cell';
+    cell.dataset.p = String(p);
+    paint(cell, p);
+    board.appendChild(cell);
+  }
+  updateCount();
+}
+
+function paint(cell, p) {
+  cell.classList.toggle('filled', S.cells[p] === 1);
+  cell.classList.toggle('marked', S.marks[p] === 1 && S.cells[p] !== 1);
+  cell.classList.toggle('wrong', S.wrong.has(p));
+}
+
+function updateCount() {
+  let n = 0;
+  for (const v of S.cells) if (v === 1) n++;
+  $('filledCount').textContent = String(n);
+}
+
+function persist() {
+  localStorage.setItem(savedKey(S.idx), JSON.stringify({ cells: S.cells, marks: S.marks }));
+}
+
+function toggle(p, eraseMode) {
+  if (eraseMode === 'mark') {
+    S.marks[p] = S.marks[p] === 1 ? 0 : 1;
+    if (S.marks[p]) S.cells[p] = 0;
+  } else {
+    S.cells[p] = S.cells[p] === 1 ? 0 : 1;
+    if (S.cells[p]) S.marks[p] = 0;
+  }
+  S.wrong.delete(p);
+  const cell = $('board').querySelector('[data-p="' + p + '"]');
+  if (cell) paint(cell, p);
+  updateCount();
+  persist();
+}
+
+$('board').addEventListener('contextmenu', (e) => e.preventDefault());
+let dragging = null;
+$('board').addEventListener('pointerdown', (e) => {
+  const t = e.target.closest('.cell');
+  if (!t) return;
+  e.preventDefault();
+  dragging = S.mode === 'mark' || e.button === 2 ? 'mark' : 'fill';
+  toggle(Number(t.dataset.p), dragging);
+});
+$('board').addEventListener('pointerover', (e) => {
+  if (!dragging) return;
+  const t = e.target.closest('.cell');
+  if (!t) return;
+  const p = Number(t.dataset.p);
+  if (dragging === 'mark' ? S.marks[p] === 1 : S.cells[p] === 1) return;
+  toggle(p, dragging);
+});
+window.addEventListener('pointerup', () => { dragging = null; });
+
+function check() {
+  const level = lv();
+  S.wrong = new Set();
+  let wrong = 0;
+  let over = 0;
+  for (let p = 0; p < S.cells.length; p++) {
+    const want = level.answer[p] === 1;
+    const got = S.cells[p] === 1;
+    if (want && !got) over++;
+    if (!want && got) { wrong++; S.wrong.add(p); }
+  }
+  $('board').querySelectorAll('.cell').forEach((cell) => paint(cell, Number(cell.dataset.p)));
+  if (wrong || over) {
+    $('toast').innerHTML = '<span style="color:var(--wrong)">红格 ' + wrong + ' 处填错了</span>，另有 <b>' + over + '</b> 格该填没填。';
+    $('done').style.display = 'none';
+  } else {
+    const secs = Math.floor((Date.now() - S.startedAt) / 1000);
+    $('toast').textContent = '';
+    $('done').style.display = 'block';
+    $('done').textContent = '完成 ' + level.level_id + '（' + level.difficulty_tier + '），用时 ' + Math.floor(secs / 60) + ' 分 ' + (secs % 60) + ' 秒。';
+  }
+}
+
+$('check').addEventListener('click', check);
+$('reset').addEventListener('click', () => {
+  S.cells = new Array(lv().rows * lv().cols).fill(0);
+  S.marks = new Array(lv().rows * lv().cols).fill(0);
+  S.wrong = new Set();
+  S.startedAt = Date.now();
+  persist();
+  render();
+  $('toast').textContent = '已清空本关。';
+});
+$('prev').addEventListener('click', () => loadLevel((S.idx + DATA.levels.length - 1) % DATA.levels.length));
+$('next').addEventListener('click', () => loadLevel((S.idx + 1) % DATA.levels.length));
+$('modeFill').addEventListener('click', () => setMode('fill'));
+$('modeMark').addEventListener('click', () => setMode('mark'));
+function setMode(m) {
+  S.mode = m;
+  $('modeFill').classList.toggle('on', m === 'fill');
+  $('modeMark').classList.toggle('on', m === 'mark');
+}
+
+$('meta').textContent = DATA.pack_id + ' · ' + DATA.levels.length + ' 关';
+$('solver').textContent = DATA.solver_version;
+loadLevel(0);
+</script>
+</body>
+</html>
+`;
+
+fs.mkdirSync(path.join(ROOT, 'app'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'app', 'nonogram.html'), html, 'utf8');
+console.log(JSON.stringify({ out: 'app/nonogram.html', levels: picked.length, bytes: Buffer.byteLength(html), pack: data.pack_id }));

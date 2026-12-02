@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#12141a" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>数织 · level-forge 样板</title>
+<style>
+  :root {
+    --bg: #12141a;
+    --panel: #1b1e27;
+    --line: #2c3140;
+    --ink: #e8ecf4;
+    --dim: #8b93a7;
+    --accent: #6ea8fe;
+    --filled: #dce6ff;
+    --wrong: #ff6b81;
+    --mark: #7d879c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 -apple-system, "Segoe UI", "Noto Sans SC", sans-serif; }
+  body { padding: 20px 16px 40px; }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  h1 { font-size: 20px; margin: 0; letter-spacing: .5px; }
+  .sub { color: var(--dim); font-size: 12px; }
+  .bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+  .chip { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 3px 10px; font-size: 12px; color: var(--dim); }
+  .chip b { color: var(--ink); font-weight: 600; }
+  button { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; cursor: pointer; }
+  button:hover { border-color: #3d4557; }
+  button.on { border-color: var(--accent); color: #dfe9ff; box-shadow: 0 0 0 1px rgba(110,168,254,.25) inset; }
+  button.ghost { background: transparent; }
+  .stage { display: grid; grid-template-columns: 66px max-content; grid-template-rows: 86px max-content; gap: 6px 8px; align-items: start; justify-items: start; margin-top: 6px; }
+  .spacer { }
+  .colstrip { display: grid; grid-template-columns: repeat(var(--cols), 28px); gap: 0; }
+  .colclue { width: 28px; height: 86px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 1px; color: var(--dim); font-size: 12px; line-height: 1.1; }
+  .rowstrip { display: grid; grid-template-rows: repeat(var(--rows), 28px); gap: 0; width: 66px; }
+  .rowclue { display: flex; align-items: center; justify-content: flex-end; gap: 5px; color: var(--dim); font-size: 12px; padding-right: 4px; }
+  .board { display: grid; grid-template-columns: repeat(var(--cols), 26px); grid-template-rows: repeat(var(--rows), 26px); gap: 2px; }
+  .cell { background: #232836; border: 1px solid #1a1e28; border-radius: 3px; cursor: pointer; position: relative; }
+  .cell:hover { outline: 1px solid #3b4557; }
+  .cell.filled { background: var(--filled); }
+  .cell.marked::after { content: "×"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--mark); font-size: 13px; }
+  .cell.wrong { background: var(--wrong); }
+  .cell.hint { outline: 2px solid var(--accent); }
+  .toast { margin-top: 14px; min-height: 24px; font-size: 13px; color: var(--dim); }
+  .done { border: 1px solid #2f5f43; background: #14251b; color: #a9f0c3; border-radius: 10px; padding: 10px 12px; margin-top: 12px; display: none; }
+  footer { margin-top: 26px; color: var(--dim); font-size: 12px; line-height: 1.7; }
+  kbd { border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>数织 · level-forge 样板</h1>
+    <span class="sub" id="meta"></span>
+  </header>
+
+  <div class="bar">
+    <button id="prev" class="ghost">← 上一关</button>
+    <span class="chip">第 <b id="lvidx">1</b> / <b id="lvtot">20</b> 关</span>
+    <span class="chip" id="lvname">—</span>
+    <span class="chip">难度 <b id="lvtier">—</b></span>
+    <span class="chip" id="lvpattern">—</span>
+    <button id="next" class="ghost">下一关 →</button>
+  </div>
+
+  <div class="bar">
+    <button id="modeFill" class="on">填格</button>
+    <button id="modeMark">标空</button>
+    <button id="check">检查</button>
+    <button id="reset" class="ghost">清空</button>
+    <span class="chip">已填 <b id="filledCount">0</b> 格 · 用时 <b id="timer">00:00</b></span>
+  </div>
+
+  <div class="stage">
+    <div class="spacer"></div>
+    <div class="colstrip" id="colClues"></div>
+    <div class="rowstrip" id="rowClues"></div>
+    <div class="board" id="board"></div>
+  </div>
+
+  <div class="done" id="done"></div>
+  <div class="toast" id="toast">左键填格，右键标空；也可用下方按钮切换模式。</div>
+
+  <footer>
+    数据来自 <code>levels/nonogram/pack-01</code>（20 关抽样，含答案，仅私有 dogfood）；求解器 <span id="solver"></span>。<br />
+    单文件、零外部请求；安装到桌面需要托管在 http(s) 下（file:// 不能注册 Service Worker）。
+  </footer>
+</div>
+
+<script>
+const DATA = {"pack_id":"nonogram-pack-01","solver_version":"nonogram-solver/0.1.0","ruleset_hash":"sha256:5c4f93d6b038bda335cbecb8e42d20577f9b03b48d348112541c1b2cc69c9c6d","built_from":"levels/nonogram/pack-01","levels":[{"level_id":"nonogram-p01-001","index":0,"size":{"rows":15,"cols":15},"difficulty_tier":"D1","solution_hash":"sha256:01c73bfdfc046b79edeb88b66d5c17b0592cc5b3524efe88ad539e323e693e25","rows":15,"cols":15,"row_clues":[[15],[15],[15],[],[],[],[9],[9],[9],[],[],[],[15],[15],[15]],"col_clues":[[3,3],[3,3],[3,3],[3,3,3],[3,3,3],[3,3,3],[3,3,3],[3,3,3],[3,3,3],[3,3,3],[3,3,3],[3,3,3],[3,3],[3,3],[3,3]],"pattern":"mosaic","pattern_label":"块状马赛克","answer":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]},{"level_id":"nonogram-p01-002","index":1,"size":{"rows":15,"cols":15},"difficulty_tier":"D1","solution_hash":"sha256:022a8a6e0f78dc91fc63198d83db26cb0c94afd607800c9ba7b448f61cf5e516","rows":15,"cols":15,"row_clues":[[],[],[],[15],[15],[15],[],[],[],[],[],[],[3],[3],[3]],"col_clues":[[3],[3],[3],[3],[3],[3],[3,3],[3,3],[3,3],[3],[3],[3],[3],[3],[3]],"pattern":"mosaic","pattern_label":"块状马赛克","answer":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0]},{"level_id":"nonogram-p01-003","index":2,"size":{"rows":10,"cols":10},"difficulty_tier":"D1","solution_hash":"sha256:038184fed62a2fa376db03f16002ac3e7d5585ae58ad603ba42cb67b62d76f66","rows":10,"cols":10,"row_clues":[[],[],[2,2],[2,2],[],[],[2,2],[2,2],[],[]],"col_clues":[[2,2],[2,2],[],[],[],[],[],[],[2,2],[2,2]],"pattern":"mosaic","pattern_label":"块状马赛克","answer":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"level_id":"nonogram-p01-010","index":9,"size":{"rows":10,"cols":10},"difficulty_tier":"D1","solution_hash":"sha256:4133ca435e2bc5a65b7731dce86e44b6e621e5b0cec38be4ceda2f25353e4381","rows":10,"cols":10,"row_clues":[[],[],[2],[2],[],[],[2,2,2],[2,2,2],[2,2,2],[2,2,2]],"col_clues":[[4],[4],[],[],[2,4],[2,4],[],[],[4],[4]],"pattern":"mosaic","pattern_label":"块状马赛克","answer":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,1,0,0,1,1,1,1,0,0,1,1,0,0,1,1,1,1,0,0,1,1,0,0,1,1,1,1,0,0,1,1,0,0,1,1]},{"level_id":"nonogram-p01-019","index":18,"size":{"rows":10,"cols":10},"difficulty_tier":"D1","solution_hash":"sha256:7fe6b3e2254f95b6a8dd881b127aa3c78e5ce82973948768807de6907d39c903","rows":10,"cols":10,"row_clues":[[2,2],[2,2],[],[],[10],[10],[],[],[2,2],[2,2]],"col_clues":[[2,2,2],[2,2,2],[2],[2],[2],[2],[2],[2],[2,2,2],[2,2,2]],"pattern":"mosaic","pattern_label":"块状马赛克","answer":[1,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,1,1]},{"level_id":"nonogram-p01-028","index":27,"size":{"rows":10,"cols":10},"difficulty_tier":"D1","solution_hash":"sha256:c5a59ff9d8572fd2afc1ddd2ac302be43f604d3620420350657fcebbf9411d08","rows":10,"cols":10,"row_clues":[[],[],[2,2],[2,2],[2,2],[2,2],[2,2],[2,2],[],[]],"col_clues":[[],[],[6],[6],[],[],[6],[6],[],[]],"pattern":"mosaic","pattern_label":"块状马赛克","answer":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0,1,1,0,0,1,1,0,0,0,0,1,1,0,0,1,1,0,0,0,0,1,1,0,0,1,1,0,0,0,0,1,1,0,0,1,1,0,0,0,0,1,1,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"level_id":"nonogram-p01-037","index":36,"size":{"rows":15,"cols":15},"difficulty_tier":"D1","solution_hash":"sha256:ed9aa6d011bc3a3ed224d6f853064964edf5f18fda00a524c3bca8eab45f4b77","rows":15,"cols":15,"row_clues":[[6,3],[6,3],[6,3],[],[],[],[3,3],[3,3],[3,3],[],[],[],[6,3],[6,3],[6,3]],"col_clues":[[],[],[],[3,3],[3,3],[3,3],[3,3,3],[3,3,3],[3,3,3],[],[],[],[3,3,3],[3,3,3],[3,3,3]],"pattern":"mosaic","pattern_label":"块状马赛克","answer":[0,0,0,1,1,1,1,1,1,0,0,0,1,1,1,0,0,0,1,1,1,1,1,1,0,0,0,1,1,1,0,0,0,1,1,1,1,1,1,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,1,1,1,0,0,0,1,1,1,1,1,1,0,0,0,1,1,1,0,0,0,1,1,1,1,1,1,0,0,0,1,1,1]},{"level_id":"nonogram-p01-046","index":45,"size":{"rows":10,"cols":10},"difficulty_tier":"D1","solution_hash":"sha256:fef338396e675ea3fb4220d526e8138ba4e308168b42a9515e2cb5170bf2dee1","rows":10,"cols":10,"row_clues":[[],[],[4,4],[4,4],[],[],[6],[6],[6],[6]],"col_clues":[[2],[2],[2,4],[2,4],[4],[4],[2,4],[2,4],[2],[2]],"pattern":"mosaic","pattern_label":"块状马赛克","answer":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,1,1,1,1,1,1,1,1,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,1,1,1,1,1,1,0,0,0,0,1,1,1,1,1,1,0,0,0,0,1,1,1,1,1,1,0,0]},{"level_id":"nonogram-p01-055","index":54,"size":{"rows":15,"cols":15},"difficulty_tier":"D1","solution_hash":"sha256:a3331d5896e5f16dffe0708306a787808cbb0d5fd5f257bd561c4a8746b85da7","rows":15,"cols":15,"row_clues":[[3],[3],[3],[3],[3],[3],[3,3],[3,3],[3,3],[3],[3],[3],[3],[3],[3]],"col_clues":[[],[],[],[15],[15],[15],[],[],[],[],[],[],[3],[3],[3]],"pattern":"mosaic","pattern_label":"块状马赛克","answer":[0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0]},{"level_id":"nonogram-p01-064","index":63,"size":{"rows":15,"cols":15},"difficulty_tier":"D1","solution_hash":"sha256:3ffa6be996ee156d8a55b93cbff51d9aa6edb0c7409bf65ae42dd9a7a32d8a0d","rows":15,"cols":15,"row_clues":[[3],[3],[3],[3,3],[3,3],[3,3],[3,3,3],[3,3,3],[3,3,3],[],[],[],[3],[3],[3]],"col_clues":[[6],[6],[6],[],[],[],[3,3,3],[3,3,3],[3,3,3],[],[],[],[6],[6],[6]],"pattern":"mosaic","pattern_label":"块状马赛克","answer":[0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,1,1,1,0,0,0,1,1,1,1,1,1,0,0,0,1,1,1,0,0,0,1,1,1,1,1,1,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0]},{"level_id":"nonogram-p01-073","index":72,"size":{"rows":15,"cols":15},"difficulty_tier":"D1","solution_hash":"sha256:8744e9c4209ae0453ac04c832689f9e2614e2d3540eb5fec1195c5c43e450e90","rows":15,"cols":15,"row_clues":[[3,3],[3,3],[3,3],[3],[3],[3],[6,3],[6,3],[6,3],[3],[3],[3],[3,3],[3,3],[3,3]],"col_clues":[[3],[3],[3],[3,3,3],[3,3,3],[3,3,3],[],[],[],[],[],[],[15],[15],[15]],"pattern":"mosaic","pattern_label":"块状马赛克","answer":[0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1]},{"level_id":"nonogram-p01-082","index":81,"size":{"rows":10,"cols":10},"difficulty_tier":"D1","solution_hash":"sha256:35885faeef3caaa9e1f9ae45023005edb0cb7545de110d88dd6d73515f0a489e","rows":10,"cols":10,"row_clues":[[4],[4],[4],[4],[2],[2],[4],[4],[4],[4]],"col_clues":[[],[],[2],[2],[],[],[4,4],[4,4],[4,4],[4,4]],"pattern":"mosaic","pattern_label":"块状马赛克","answer":[0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,1,1,1,1,0,0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,1,1,1,1]},{"level_id":"nonogram-p01-093","index":92,"size":{"rows":10,"cols":10},"difficulty_tier":"D2","solution_hash":"sha256:bfca6ac5fcfcc2ccc0734934da0c0f621714f5c9bc0919ffe1c52d2b93ad3a0b","rows":10,"cols":10,"row_clues":[[2],[2],[2],[2],[2],[2],[2,2],[2,2],[2],[2]],"col_clues":[[],[],[2,2],[2,2],[],[],[],[],[8],[8]],"pattern":"mosaic","pattern_label":"块状马赛克","answer":[0,0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0,1,1,0,0,1,1,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1]},{"level_id":"nonogram-p01-094","index":93,"size":{"rows":15,"cols":15},"difficulty_tier":"D2","solution_hash":"sha256:e8961ed2113259f71df78e7974d72e4a4aab44ceab418a6392cf0b30359ea0aa","rows":15,"cols":15,"row_clues":[[],[],[],[3],[3],[3],[3,3],[3,3],[3,3],[],[],[],[9],[9],[9]],"col_clues":[[3],[3],[3],[3],[3],[3],[6,3],[6,3],[6,3],[3],[3],[3],[],[],[]],"pattern":"mosaic","pattern_label":"块状马赛克","answer":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0]},{"level_id":"nonogram-p01-095","index":94,"size":{"rows":15,"cols":15},"difficulty_tier":"D2","solution_hash":"sha256:9a5dd8811b56c9a239fdb0327cac6d6788b00cb1f1e2c547f9eea2008adeb24e","rows":15,"cols":15,"row_clues":[[],[],[],[3,3],[3,3],[3,3],[3],[3],[3],[3,3],[3,3],[3,3],[3],[3],[3]],"col_clues":[[3,3],[3,3],[3,3],[],[],[],[6,3],[6,3],[6,3],[],[],[],[3],[3],[3]],"pattern":"mosaic","pattern_label":"块状马赛克","answer":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0]},{"level_id":"nonogram-p01-096","index":95,"size":{"rows":10,"cols":10},"difficulty_tier":"D2","solution_hash":"sha256:f2803f3a8e305fbbe0cf126abf6d85db6a7deb2484c6d146b4b832b38f836799","rows":10,"cols":10,"row_clues":[[2],[2],[2],[2],[2,2],[2,2],[2],[2],[2,2],[2,2]],"col_clues":[[4,4],[4,4],[],[],[2,2],[2,2],[],[],[2],[2]],"pattern":"mosaic","pattern_label":"块状马赛克","answer":[1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0,1,1,0,0,1,1,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0,1,1,0,0,1,1,0,0,0,0]},{"level_id":"nonogram-p01-097","index":96,"size":{"rows":15,"cols":15},"difficulty_tier":"D2","solution_hash":"sha256:4baf8485895ac8298cdff1b1524b83eca058db0e861e1eccc67a936ce6faea10","rows":15,"cols":15,"row_clues":[[3],[3],[3],[3],[3],[3],[6],[6],[6],[],[],[],[3,3],[3,3],[3,3]],"col_clues":[[3,3],[3,3],[3,3],[3],[3],[3],[3],[3],[3],[6],[6],[6],[],[],[]],"pattern":"mosaic","pattern_label":"块状马赛克","answer":[0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,0,0,0]},{"level_id":"nonogram-p01-098","index":97,"size":{"rows":15,"cols":15},"difficulty_tier":"D2","solution_hash":"sha256:c5540c8327fc6edc6bca9447aa34e1a39d8a320295867d39a8a1d2cd82b51b2f","rows":15,"cols":15,"row_clues":[[3],[3],[3],[3],[3],[3],[6],[6],[6],[3],[3],[3],[3,6],[3,6],[3,6]],"col_clues":[[3,6],[3,6],[3,6],[],[],[],[],[],[],[3,3],[3,3],[3,3],[3,3,3],[3,3,3],[3,3,3]],"pattern":"mosaic","pattern_label":"块状马赛克","answer":[0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1]},{"level_id":"nonogram-p01-099","index":98,"size":{"rows":15,"cols":15},"difficulty_tier":"D2","solution_hash":"sha256:99dd02638b76480d956c2d17b6fad48e0438cee2af22fe7ac6ff65b38511931c","rows":15,"cols":15,"row_clues":[[6],[6],[6],[3],[3],[3],[3],[3],[3],[3],[3],[3],[6],[6],[6]],"col_clues":[[],[],[],[3,3],[3,3],[3,3],[],[],[],[3,3],[3,3],[3,3],[3,3,3],[3,3,3],[3,3,3]],"pattern":"mosaic","pattern_label":"块状马赛克","answer":[0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1]},{"level_id":"nonogram-p01-100","index":99,"size":{"rows":10,"cols":10},"difficulty_tier":"D2","solution_hash":"sha256:0f570b911f88f01495f57ea51bd13d5cbb7d537b5f1b950ebe680546e474575d","rows":10,"cols":10,"row_clues":[[2],[2],[2],[2],[2],[2],[6],[6],[2],[2]],"col_clues":[[2],[2],[2,2],[2,2],[2],[2],[],[],[2,2,2],[2,2,2]],"pattern":"mosaic","pattern_label":"块状马赛克","answer":[0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1]}]};
+const S = { idx: 0, cells: [], marks: [], mode: 'fill', startedAt: 0, timerId: null, wrong: new Set() };
+
+const $ = (id) => document.getElementById(id);
+const lv = () => DATA.levels[S.idx];
+
+function savedKey(i) { return 'nono:' + DATA.pack_id + ':' + DATA.levels[i].level_id; }
+
+function loadLevel(i) {
+  S.idx = i;
+  const level = DATA.levels[i];
+  S.cells = new Array(level.rows * level.cols).fill(0);
+  S.marks = new Array(level.rows * level.cols).fill(0);
+  S.wrong = new Set();
+  const saved = localStorage.getItem(savedKey(i));
+  if (saved) {
+    try {
+      const p = JSON.parse(saved);
+      if (p.cells && p.cells.length === S.cells.length) S.cells = p.cells;
+      if (p.marks && p.marks.length === S.marks.length) S.marks = p.marks;
+    } catch {}
+  }
+  S.startedAt = Date.now();
+  $('lvidx').textContent = String(i + 1);
+  $('lvtot').textContent = String(DATA.levels.length);
+  $('lvname').textContent = level.level_id;
+  $('lvtier').textContent = level.difficulty_tier;
+  $('lvpattern').textContent = level.pattern_label || level.pattern || '—';
+  $('done').style.display = 'none';
+  $('toast').textContent = '左键填格，右键标空；也可用下方按钮切换模式。';
+  render();
+  startTimer();
+}
+
+function startTimer() {
+  if (S.timerId) clearInterval(S.timerId);
+  const tick = () => {
+    const s = Math.floor((Date.now() - S.startedAt) / 1000);
+    $('timer').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  };
+  tick();
+  S.timerId = setInterval(tick, 1000);
+}
+
+function render() {
+  const level = lv();
+  const board = $('board');
+  board.style.setProperty('--cols', level.cols);
+  board.style.setProperty('--rows', level.rows);
+  const clues = $('colClues');
+  clues.style.setProperty('--cols', level.cols);
+  clues.innerHTML = '';
+  level.col_clues.forEach((cl) => {
+    const d = document.createElement('div');
+    d.className = 'colclue';
+    d.innerHTML = cl.map((n) => '<span>' + n + '</span>').join('');
+    clues.appendChild(d);
+  });
+  const rows = $('rowClues');
+  rows.style.setProperty('--rows', level.rows);
+  rows.innerHTML = '';
+  level.row_clues.forEach((cl, r) => {
+    const d = document.createElement('div');
+    d.className = 'rowclue';
+    d.style.gridRow = String(r + 1);
+    d.innerHTML = cl.map((n) => '<span>' + n + '</span>').join('');
+    rows.appendChild(d);
+  });
+  board.innerHTML = '';
+  for (let p = 0; p < level.rows * level.cols; p++) {
+    const cell = document.createElement('div');
+    cell.className = 'cell';
+    cell.dataset.p = String(p);
+    paint(cell, p);
+    board.appendChild(cell);
+  }
+  updateCount();
+}
+
+function paint(cell, p) {
+  cell.classList.toggle('filled', S.cells[p] === 1);
+  cell.classList.toggle('marked', S.marks[p] === 1 && S.cells[p] !== 1);
+  cell.classList.toggle('wrong', S.wrong.has(p));
+}
+
+function updateCount() {
+  let n = 0;
+  for (const v of S.cells) if (v === 1) n++;
+  $('filledCount').textContent = String(n);
+}
+
+function persist() {
+  localStorage.setItem(savedKey(S.idx), JSON.stringify({ cells: S.cells, marks: S.marks }));
+}
+
+function toggle(p, eraseMode) {
+  if (eraseMode === 'mark') {
+    S.marks[p] = S.marks[p] === 1 ? 0 : 1;
+    if (S.marks[p]) S.cells[p] = 0;
+  } else {
+    S.cells[p] = S.cells[p] === 1 ? 0 : 1;
+    if (S.cells[p]) S.marks[p] = 0;
+  }
+  S.wrong.delete(p);
+  const cell = $('board').querySelector('[data-p="' + p + '"]');
+  if (cell) paint(cell, p);
+  updateCount();
+  persist();
+}
+
+$('board').addEventListener('contextmenu', (e) => e.preventDefault());
+let dragging = null;
+$('board').addEventListener('pointerdown', (e) => {
+  const t = e.target.closest('.cell');
+  if (!t) return;
+  e.preventDefault();
+  dragging = S.mode === 'mark' || e.button === 2 ? 'mark' : 'fill';
+  toggle(Number(t.dataset.p), dragging);
+});
+$('board').addEventListener('pointerover', (e) => {
+  if (!dragging) return;
+  const t = e.target.closest('.cell');
+  if (!t) return;
+  const p = Number(t.dataset.p);
+  if (dragging === 'mark' ? S.marks[p] === 1 : S.cells[p] === 1) return;
+  toggle(p, dragging);
+});
+window.addEventListener('pointerup', () => { dragging = null; });
+
+function check() {
+  const level = lv();
+  S.wrong = new Set();
+  let wrong = 0;
+  let over = 0;
+  for (let p = 0; p < S.cells.length; p++) {
+    const want = level.answer[p] === 1;
+    const got = S.cells[p] === 1;
+    if (want && !got) over++;
+    if (!want && got) { wrong++; S.wrong.add(p); }
+  }
+  $('board').querySelectorAll('.cell').forEach((cell) => paint(cell, Number(cell.dataset.p)));
+  if (wrong || over) {
+    $('toast').innerHTML = '<span style="color:var(--wrong)">红格 ' + wrong + ' 处填错了</span>，另有 <b>' + over + '</b> 格该填没填。';
+    $('done').style.display = 'none';
+  } else {
+    const secs = Math.floor((Date.now() - S.startedAt) / 1000);
+    $('toast').textContent = '';
+    $('done').style.display = 'block';
+    $('done').textContent = '完成 ' + level.level_id + '（' + level.difficulty_tier + '），用时 ' + Math.floor(secs / 60) + ' 分 ' + (secs % 60) + ' 秒。';
+  }
+}
+
+$('check').addEventListener('click', check);
+$('reset').addEventListener('click', () => {
+  S.cells = new Array(lv().rows * lv().cols).fill(0);
+  S.marks = new Array(lv().rows * lv().cols).fill(0);
+  S.wrong = new Set();
+  S.startedAt = Date.now();
+  persist();
+  render();
+  $('toast').textContent = '已清空本关。';
+});
+$('prev').addEventListener('click', () => loadLevel((S.idx + DATA.levels.length - 1) % DATA.levels.length));
+$('next').addEventListener('click', () => loadLevel((S.idx + 1) % DATA.levels.length));
+$('modeFill').addEventListener('click', () => setMode('fill'));
+$('modeMark').addEventListener('click', () => setMode('mark'));
+function setMode(m) {
+  S.mode = m;
+  $('modeFill').classList.toggle('on', m === 'fill');
+  $('modeMark').classList.toggle('on', m === 'mark');
+}
+
+$('meta').textContent = DATA.pack_id + ' · ' + DATA.levels.length + ' 关';
+$('solver').textContent = DATA.solver_version;
+loadLevel(0);
+</script>
+</body>
+</html>
