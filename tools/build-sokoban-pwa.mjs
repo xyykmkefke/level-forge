@@ -29,8 +29,7 @@ const levels = puzzles.levels.map((lv) => {
   };
 });
 
-const html = `<!doctype html>
-<html lang="zh-CN">
+const html = `<!doctype html><html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>推箱子 · level-forge 样板</title>
@@ -137,11 +136,18 @@ const html = `<!doctype html>
     font-size: 14px;
   }
   .note { margin-top: 26px; font-size: 12px; color: #6b7789; line-height: 1.8; }
+  @media (max-width: 820px) {
+    .wrap { margin-top: 16px; }
+    .stage { grid-template-columns: 1fr; }
+    .board { grid-template-columns: repeat(var(--cols), 26px); grid-template-rows: repeat(var(--rows), 26px); gap: 3px; padding: 8px; }
+    .pad { grid-template-columns: repeat(3, 52px); grid-template-rows: repeat(3, 52px); }
+    .pad button { font-size: 20px; }
+  }
 </style>
 <body>
 <div class="wrap">
   <h1>推箱子 · level-forge 样板</h1>
-  <div class="sub">sokoban-pack-01 · 24 关 · 实验语料（不进发布面）</div>
+  <div class="sub" id="meta">sokoban-pack-01 · 24 关 · 实验语料（不进发布面）</div>
 
   <div class="bar">
     <button id="prev">← 上一关</button>
@@ -183,13 +189,14 @@ const html = `<!doctype html>
 </div>
 
 <script>
-const DATA = ${JSON.stringify({ pack: puzzles.pack_id, levels }, null, 0)};
+const DATA = ${JSON.stringify({ pack: puzzles.pack_id, solver: puzzles.solver_version, ruleset: puzzles.ruleset_hash, total: puzzles.level_count, levels }, null, 0)};
 
 const DELTA = { U: [-1, 0], D: [1, 0], L: [0, -1], R: [0, 1] };
 const OPP = { U: 'D', D: 'U', L: 'R', R: 'L' };
 const $ = (id) => document.getElementById(id);
 
 const S = { idx: 0, cells: [], boxes: new Set(), goals: new Set(), player: 0, pushes: 0, moves: 0, history: [], playing: false, timer: null };
+let swipe = null;
 
 function lv() { return DATA.levels[S.idx]; }
 
@@ -421,7 +428,14 @@ window.addEventListener('keydown', (e) => {
   if (k === 'r') loadLevel(S.idx);
 });
 
-$('board').addEventListener('pointerdown', () => $('board').focus());
+$('board').addEventListener('pointerdown', (e) => { $('board').focus(); swipe = { x: e.clientX, y: e.clientY }; });
+$('board').addEventListener('pointerup', (e) => {
+  if (!swipe) return;
+  const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
+  swipe = null;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+  move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'R' : 'L') : (dy > 0 ? 'D' : 'U'));
+});
 document.querySelectorAll('[data-dir]').forEach((b) => b.addEventListener('click', () => move(b.dataset.dir)));
 $('prev').addEventListener('click', () => loadLevel(S.idx - 1));
 $('next').addEventListener('click', () => loadLevel(S.idx + 1));
@@ -429,6 +443,7 @@ $('undo').addEventListener('click', undo);
 $('reset').addEventListener('click', () => loadLevel(S.idx));
 $('demo').addEventListener('click', startDemo);
 
+$('meta').textContent = DATA.pack + ' · 收录 ' + DATA.levels.length + '/' + DATA.total + ' 关 · ruleset ' + DATA.ruleset.slice(0, 14) + '… · ' + DATA.solver;
 loadLevel(0);
 </script>
 </body>

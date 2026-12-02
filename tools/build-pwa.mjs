@@ -38,6 +38,7 @@ const data = {
   pack_id: puzzles.pack_id,
   solver_version: puzzles.solver_version,
   ruleset_hash: puzzles.ruleset_hash,
+  total_count: puzzles.level_count,
   built_from: 'levels/nonogram/pack-01',
   levels: picked,
 };
@@ -308,7 +309,7 @@ function setMode(m) {
   $('modeMark').classList.toggle('on', m === 'mark');
 }
 
-$('meta').textContent = DATA.pack_id + ' · ' + DATA.levels.length + ' 关';
+$('meta').textContent = DATA.pack_id + ' · 收录 ' + DATA.levels.length + '/' + DATA.total_count + ' 关 · ruleset ' + DATA.ruleset_hash.slice(0, 14) + '…';
 $('solver').textContent = DATA.solver_version;
 loadLevel(0);
 </script>
