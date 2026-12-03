@@ -20,6 +20,7 @@ const minPushes = Number(arg('min', 25));
 const maxTries = Number(arg('max-tries', 800));
 const budgetMs = Number(arg('budget', 3000)) * 1000;
 const seedBase = Number(arg('seed-base', 400000));
+const seedOffset = Number(arg('seed-offset', Date.now()));
 const rows = 11;
 const cols = 11;
 const boxes = 3;
@@ -81,7 +82,7 @@ let tries = 0;
 while (levels.length < target && tries < maxTries && Date.now() - started < budgetMs) {
   tries++;
   const g = generate({
-    seed: `d4-resume-${packNo}-${seedBase}-${tries}`,
+    seed: `d4-resume-${packNo}-${seedBase}-${seedOffset}-${tries}`,
     rows,
     cols,
     boxes,
@@ -125,6 +126,7 @@ console.log(JSON.stringify({
   levels: levels.length,
   target,
   tries,
+  seedOffset,
   byPushes,
   ms: Date.now() - started,
 }, null, 2));

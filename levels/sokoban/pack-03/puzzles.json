@@ -3,7 +3,7 @@
   "type": "sokoban",
   "ruleset_hash": "sha256:25e4e0b2e9f3b6c9c8a25cc5b2217fb3ee8f3b3c418810dd91090a76d7fcf3e6",
   "solver_version": "sokoban-solver/0.2.0",
-  "level_count": 17,
+  "level_count": 24,
   "shard": {
     "index": 0,
     "of": 1
@@ -431,6 +431,181 @@
         "#  #   #  #",
         "#  $@  #$ #",
         "#         #",
+        "###########"
+      ]
+    },
+    {
+      "level_id": "sokoban-p03-018",
+      "index": 17,
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "difficulty_tier": "D4",
+      "solution_hash": "sha256:3fd679a926aebab6fbdd3dd1866241377387acd6e3ddb9b72f9572cb5c02ef3e",
+      "rows": 11,
+      "cols": 11,
+      "map": [
+        "###########",
+        "#      #  #",
+        "#     $#  #",
+        "#  #  @#. #",
+        "#  #  $# .#",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#. #   #  #",
+        "#$ #      #",
+        "#  #      #",
+        "###########"
+      ]
+    },
+    {
+      "level_id": "sokoban-p03-019",
+      "index": 18,
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "difficulty_tier": "D4",
+      "solution_hash": "sha256:4f4188f770ddbe38dd68ca3083cc075440928c557ef03e1c4e74c1712f7aa314",
+      "rows": 11,
+      "cols": 11,
+      "map": [
+        "###########",
+        "#      #  #",
+        "#      # .#",
+        "#  #   #. #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "# $#   #$$#",
+        "# @#.     #",
+        "###########"
+      ]
+    },
+    {
+      "level_id": "sokoban-p03-020",
+      "index": 19,
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "difficulty_tier": "D4",
+      "solution_hash": "sha256:9f44cccad3df84d7d36d5cb7d4c156061da6228bd55e4ea199513b6c3a82f45c",
+      "rows": 11,
+      "cols": 11,
+      "map": [
+        "###########",
+        "# @#.  #  #",
+        "# $#   # .#",
+        "#  #   #  #",
+        "#  #   #. #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#      #$$#",
+        "#         #",
+        "###########"
+      ]
+    },
+    {
+      "level_id": "sokoban-p03-021",
+      "index": 20,
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "difficulty_tier": "D4",
+      "solution_hash": "sha256:ae17b66f67b9305736fdbef20aa1b7ec5309c78a2cd9ebd8e8c9246c86436b89",
+      "rows": 11,
+      "cols": 11,
+      "map": [
+        "###########",
+        "#      #  #",
+        "#      #$ #",
+        "#  #   #  #",
+        "#  #   # .#",
+        "#  #   #  #",
+        "#  # . #  #",
+        "#  #   #  #",
+        "# $#   # $#",
+        "#  #  .  @#",
+        "###########"
+      ]
+    },
+    {
+      "level_id": "sokoban-p03-022",
+      "index": 21,
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "difficulty_tier": "D4",
+      "solution_hash": "sha256:043159eeaa46936dd2b212af551ccd74ba903945946f64bfde0996ad88f87dd1",
+      "rows": 11,
+      "cols": 11,
+      "map": [
+        "###########",
+        "#    @ # .#",
+        "#    $ #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "# .#   #  #",
+        "#  #$  # $#",
+        "#  # .    #",
+        "###########"
+      ]
+    },
+    {
+      "level_id": "sokoban-p03-023",
+      "index": 22,
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "difficulty_tier": "D4",
+      "solution_hash": "sha256:5cc7c551a7ad9b71552a0c57ffdf17d803cd9231d0c83407c130bdc7d88dabef",
+      "rows": 11,
+      "cols": 11,
+      "map": [
+        "###########",
+        "# @#.  #  #",
+        "# $#   #$ #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #$  #. #",
+        "#  #   #  #",
+        "#        .#",
+        "###########"
+      ]
+    },
+    {
+      "level_id": "sokoban-p03-024",
+      "index": 23,
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "difficulty_tier": "D4",
+      "solution_hash": "sha256:fd27c967631d42a6175b5ed4c9dca3d8a65f8b6b1369c20846d11395652785dc",
+      "rows": 11,
+      "cols": 11,
+      "map": [
+        "###########",
+        "#  #   #  #",
+        "# $#   #  #",
+        "# @#   #  #",
+        "# $#.  # .#",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #      #",
+        "#       .$#",
+        "#      #  #",
         "###########"
       ]
     }
