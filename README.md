@@ -35,7 +35,8 @@ node tools/build-pwa.mjs --multi                                     # 生成多
 node tools/build-sokoban-pwa.mjs                                     # 生成单文件推箱子 PWA（app/sokoban.html，两包可选）
 node tools/build-corpus.mjs sokoban --count 48 --pack 02 --sizes 10,11 --seed-base 300000  # 推箱子扩量包
 node tools/build-corpus.mjs sokoban --count 24 --pack 03 --sizes 11 --min-pushes 25 --seed-base 400000  # D4 样本包（唯一最短解供给稀疏）
-node tools/build-sokoban-d4.mjs --pack 03 --target 24 --min 25 --budget 2400 --seed-offset 20001  # D4 可续跑：每接受一关落盘，续跑换种子段
+node tools/build-sokoban-d4.mjs --pack 03 --target 24 --min 25 --budget 2400 --seed-offset 20001  # 高推力可续跑：每接受一关落盘，续跑换种子段
+node tools/build-sokoban-d4.mjs --pack 04 --target 24 --min 41 --gen-min 34 --seed-prefix d4-11-34 --seed-offset 0  # D5：低门槛生成、只收 ≥41 推
 node tools/probe-sokoban-d4.mjs --count 40 --min 25 --budget 300                       # 高推力供给探测
 node tools/probe-sokoban-d4.mjs --count 30 --min 38 --budget 600 --judge               # 加唯一最短解复核
 node tools/export-pack.mjs levels/nonogram/pack-01                   # 导出资产包（dist/<pack_id>/bundle.json + SHA256SUMS）

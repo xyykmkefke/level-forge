@@ -1,5 +1,7 @@
-// D4 可续跑生成器：每接受一关就落盘，进程被断也不会丢掉已收的关。
-// 用法：node tools/build-sokoban-d4.mjs [--pack 03] [--target 24] [--min 25] [--max-tries 800] [--budget 3000]
+// 推箱子高推力可续跑生成器：每接受一关就落盘，进程被断也不会丢掉已收的关。
+// 用法：node tools/build-sokoban-d4.mjs [--pack 03] [--target 24] [--min 25] [--gen-min 25] [--max-tries 800] [--budget 3000]
+//       --gen-min 可低于 --min：用低门槛种子段生成候选，只接受推数 ≥ --min 的关（用于 D5 扩量）。
+//       --seed-prefix 可复用探测阶段的高产种子段，如 d4-11-34，种子为 <prefix>-<offset+tries>。
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,10 +19,12 @@ function arg(name, fallback) {
 const packNo = String(arg('pack', '03')).padStart(2, '0');
 const target = Number(arg('target', 24));
 const minPushes = Number(arg('min', 25));
+const genMinPushes = Number(arg('gen-min', minPushes));
 const maxTries = Number(arg('max-tries', 800));
 const budgetMs = Number(arg('budget', 3000)) * 1000;
 const seedBase = Number(arg('seed-base', 400000));
 const seedOffset = Number(arg('seed-offset', Date.now()));
+const seedPrefix = arg('seed-prefix', '');
 const rows = 11;
 const cols = 11;
 const boxes = 3;
@@ -81,8 +85,11 @@ const started = Date.now();
 let tries = 0;
 while (levels.length < target && tries < maxTries && Date.now() - started < budgetMs) {
   tries++;
+  const seed = seedPrefix
+    ? `${seedPrefix}-${seedOffset + tries}`
+    : `d4-resume-${packNo}-${seedBase}-${seedOffset}-${tries}`;
   const g = generate({
-    seed: `d4-resume-${packNo}-${seedBase}-${seedOffset}-${tries}`,
+    seed,
     rows,
     cols,
     boxes,
@@ -91,10 +98,11 @@ while (levels.length < target && tries < maxTries && Date.now() - started < budg
     wallDensity: 0.14,
     template: 'double',
     strategy: 'beam',
-    minPushes,
+    minPushes: genMinPushes,
     maxPushes: 60,
   });
   if (!g) continue;
+  if (g.metrics.pushes < minPushes) continue;
   const j = judge(sokoban, { puzzle: g.puzzle, solution: g.solution });
   if (!j.ok) {
     // 绝大多数 D4 候选死在这里：最短解动作序列不唯一
@@ -125,6 +133,9 @@ console.log(JSON.stringify({
   pack: packId,
   levels: levels.length,
   target,
+  minPushes,
+  genMinPushes,
+  seedPrefix: seedPrefix || null,
   tries,
   seedOffset,
   byPushes,
