@@ -1,0 +1,63 @@
+{
+  "pack_id": "sokoban-pack-03",
+  "type": "sokoban",
+  "ruleset_hash": "sha256:25e4e0b2e9f3b6c9c8a25cc5b2217fb3ee8f3b3c418810dd91090a76d7fcf3e6",
+  "solver_version": "sokoban-solver/0.2.0",
+  "level_count": 2,
+  "shard": {
+    "index": 0,
+    "of": 1
+  },
+  "levels": [
+    {
+      "level_id": "sokoban-p03-001",
+      "index": 0,
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "difficulty_tier": "D4",
+      "solution_hash": "sha256:54e1262550ba3aaec06e95831e681752402de5a782e92f0e8ec9c4543cce8b32",
+      "rows": 11,
+      "cols": 11,
+      "map": [
+        "###########",
+        "#  #      #",
+        "# $#      #",
+        "# @#   # .#",
+        "# $#   #  #",
+        "#  #.  #  #",
+        "#  # . #  #",
+        "#  #   #  #",
+        "#      # $#",
+        "#      #  #",
+        "###########"
+      ]
+    },
+    {
+      "level_id": "sokoban-p03-002",
+      "index": 1,
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "difficulty_tier": "D4",
+      "solution_hash": "sha256:b9677ae3051d2518d3218bbff12466dfc7561be3573f32546c5571390a38bb31",
+      "rows": 11,
+      "cols": 11,
+      "map": [
+        "###########",
+        "#..#   #  #",
+        "#  #$  # .#",
+        "#  #   #  #",
+        "#  #      #",
+        "#  #      #",
+        "#  #   #  #",
+        "#      #  #",
+        "#$     # $#",
+        "#  #   # @#",
+        "###########"
+      ]
+    }
+  ]
+}

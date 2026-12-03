@@ -543,6 +543,10 @@
     "pack_id": "sudoku-pack-01",
     "level_id": "sudoku-p01-047"
   },
+  "sha256:54e1262550ba3aaec06e95831e681752402de5a782e92f0e8ec9c4543cce8b32": {
+    "pack_id": "sokoban-pack-03",
+    "level_id": "sokoban-p03-001"
+  },
   "sha256:54f2b2dc01467675832f00b706e238210464e535757ad428bb3e179145935cf7": {
     "pack_id": "nonogram-pack-01",
     "level_id": "nonogram-p01-081"
@@ -1186,6 +1190,10 @@
   "sha256:b95ebe1124c3ef675ca91cd234130d5eeb33a77ab1a69f315d3cb15699faf1f5": {
     "pack_id": "nonogram-pack-03",
     "level_id": "nonogram-p01-027"
+  },
+  "sha256:b9677ae3051d2518d3218bbff12466dfc7561be3573f32546c5571390a38bb31": {
+    "pack_id": "sokoban-pack-03",
+    "level_id": "sokoban-p03-002"
   },
   "sha256:bb8268e22caa8cb4a26f990cfcd1c73ed38b9982da94e34c9985b846cc1c93c3": {
     "pack_id": "sokoban-pack-02",

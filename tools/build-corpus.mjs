@@ -17,7 +17,7 @@ import { adapter as sokoban, solve as sokobanSolve } from '../src/types/sokoban.
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 function parseArgs(argv) {
-  const out = { type: argv[0], count: 100, pack: '01', sizes: [15], seedBase: 100000 };
+  const out = { type: argv[0], count: 100, pack: '01', sizes: [15], seedBase: 100000, minPushes: null };
   for (let i = 1; i < argv.length; i++) {
     const k = argv[i];
     const v = argv[i + 1];
@@ -26,6 +26,7 @@ function parseArgs(argv) {
     if (k === '--sizes') out.sizes = v.split(',').map(Number);
     if (k === '--family') out.family = v;
     if (k === '--seed-base') out.seedBase = Number(v);
+    if (k === '--min-pushes') out.minPushes = Number(v);
   }
   return out;
 }
@@ -93,7 +94,7 @@ const TYPE_MAP = {
   nonogram: { adapter: nonogram, build: buildNonogram },
   sokoban: {
     adapter: sokoban,
-    build: ({ count, sizes, pack, seedBase }) => {
+    build: ({ count, sizes, pack, seedBase, minPushes: minPushesOverride }) => {
       const candidates = [];
       const prints = [];
       const hashes = new Set();
@@ -123,7 +124,7 @@ const TYPE_MAP = {
             template: rows >= 11 ? 'double' : 'room',
             strategy: 'beam',
             // 11×11 抬到 15 推，直接把产出的重心压到 D3（9–14 是 D2，15–24 才是 D3）
-            minPushes: rows >= 11 ? 15 : 10,
+            minPushes: minPushesOverride ?? (rows >= 11 ? 15 : 10),
             maxPushes: 60,
           });
           if (!g) continue;
