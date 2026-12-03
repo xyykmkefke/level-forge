@@ -1,5 +1,5 @@
 // 推箱子高推力供给探测：固定 11×11 / 三箱，抬高最短推数下限，扫种子看能不能出目标区间。
-// 用法：node tools/probe-sokoban-d4.mjs [--count 50] [--min 25] [--budget 300] [--judge]
+// 用法：node tools/probe-sokoban-d4.mjs [--count 50] [--min 25] [--budget 300] [--rows 11] [--cols 11] [--boxes 3] [--judge]
 //       --judge 额外跑唯一最短解判定，report unique 数与唯一解的推数分布。
 import { judge } from '../src/core/oracle.mjs';
 import { adapter as sokoban, generate } from '../src/types/sokoban.mjs';
@@ -16,14 +16,17 @@ const template = arg('template', 'double');
 const wallDensity = Number(arg('wall-density', 0.14));
 const withJudge = process.argv.includes('--judge');
 const started = Date.now();
-const rows = 11;
-const cols = 11;
-const boxes = 3;
+const rows = Number(arg('rows', 11));
+const cols = Number(arg('cols', 11));
+const boxes = Number(arg('boxes', 3));
 const accepted = [];
 let tried = 0;
 
 while (tried < count && Date.now() - started < budgetMs) {
-  const seed = `d4-${rows}-${minPushes}-${tried}`;
+  // 11×11 三箱沿用旧种子格式，保证 d4-11-34-* 这类已记录的种子段可复现
+  const seed = rows === 11 && cols === 11 && boxes === 3
+    ? `d4-11-${minPushes}-${tried}`
+    : `d4-${rows}x${cols}-b${boxes}-${minPushes}-${tried}`;
   tried++;
   const g = generate({
     seed,
