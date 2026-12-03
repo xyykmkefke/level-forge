@@ -1,14 +1,14 @@
 {
   "pack_id": "sokoban-pack-03",
   "type": "sokoban",
-  "level_count": 96,
+  "level_count": 100,
   "ruleset_hash": "sha256:25e4e0b2e9f3b6c9c8a25cc5b2217fb3ee8f3b3c418810dd91090a76d7fcf3e6",
   "solver_version": "sokoban-solver/0.2.0",
   "generator_version": "level-forge/0.1.0",
-  "created_at": "2026-12-03T09:58:51.589Z",
+  "created_at": "2026-12-03T10:34:29.499Z",
   "difficulty_curve": {
     "tiers": {
-      "D4": 96
+      "D4": 100
     }
   },
   "levels": [
@@ -2119,6 +2119,94 @@
         "planWays": 2,
         "planActions": 1,
         "nodes": 5971,
+        "boxes": 3,
+        "tier": "D4"
+      },
+      "retired": false
+    },
+    {
+      "index": 96,
+      "level_id": "sokoban-p03-097",
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "solution_hash": "sha256:137c9aa97e5cc2989757f772365269a26fe63e2e728403367d513b164f1040b8",
+      "difficulty_tier": "D4",
+      "metrics": {
+        "rounds": 0,
+        "backtracks": 0,
+        "firstStepRatio": 0,
+        "pushes": 29,
+        "planWays": 2,
+        "planActions": 1,
+        "nodes": 7568,
+        "boxes": 3,
+        "tier": "D4"
+      },
+      "retired": false
+    },
+    {
+      "index": 97,
+      "level_id": "sokoban-p03-098",
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "solution_hash": "sha256:e4a7de3d8dc2f29b9d82ba3850b570215bbfe6b6c3b4a69a172d8727e4e73645",
+      "difficulty_tier": "D4",
+      "metrics": {
+        "rounds": 0,
+        "backtracks": 0,
+        "firstStepRatio": 0,
+        "pushes": 25,
+        "planWays": 2,
+        "planActions": 1,
+        "nodes": 14861,
+        "boxes": 3,
+        "tier": "D4"
+      },
+      "retired": false
+    },
+    {
+      "index": 98,
+      "level_id": "sokoban-p03-099",
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "solution_hash": "sha256:17e9c7568763a9b05625374615324ceb80e171a025b2d84bc8453557c9ecc72c",
+      "difficulty_tier": "D4",
+      "metrics": {
+        "rounds": 0,
+        "backtracks": 0,
+        "firstStepRatio": 0,
+        "pushes": 28,
+        "planWays": 2,
+        "planActions": 1,
+        "nodes": 11227,
+        "boxes": 3,
+        "tier": "D4"
+      },
+      "retired": false
+    },
+    {
+      "index": 99,
+      "level_id": "sokoban-p03-100",
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "solution_hash": "sha256:1e7582f43c3db044fc0909ad13c9dee387b3328e1bfeab940903b68aa0e0b592",
+      "difficulty_tier": "D4",
+      "metrics": {
+        "rounds": 0,
+        "backtracks": 0,
+        "firstStepRatio": 0,
+        "pushes": 25,
+        "planWays": 2,
+        "planActions": 1,
+        "nodes": 10631,
         "boxes": 3,
         "tier": "D4"
       },
