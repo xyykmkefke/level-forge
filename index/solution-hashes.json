@@ -1,11 +1,23 @@
 {
+  "sha256:006d82f69af8fd63d32469605bd43beea5e29aad49b7882c37a8530d23e1eb95": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-090"
+  },
   "sha256:006f7a2702e0f0adf1f0781f8652cc0fece934ec649f929895e18ddb0b67277b": {
     "pack_id": "sokoban-pack-06",
     "level_id": "sokoban-p06-098"
   },
+  "sha256:008afa47e64911698b4ef01fbb903a1c72010b70eb2fcf7d5e39bae2fa4a71aa": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-056"
+  },
   "sha256:0097185e9b8e9e4642d64c30babf0ed3c7a1bf135eb3e88efa43c4147b72db65": {
     "pack_id": "sudoku-pack-01",
     "level_id": "sudoku-p01-009"
+  },
+  "sha256:011e7d48a2a86876fc7074dece5e97211022455d0a8ad59fd4a11d52771daa49": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-004"
   },
   "sha256:0150bda8146982c133942fda77b9cc6f47ece82af717a75b3df29d9155dc0166": {
     "pack_id": "nonogram-pack-03",
@@ -26,6 +38,10 @@
   "sha256:03af3ef79eb583d0fa044ca098e722a56e64bf3e379523b58685f5c06d100995": {
     "pack_id": "sudoku-pack-01",
     "level_id": "sudoku-p01-083"
+  },
+  "sha256:03efc623102310e137a0bbe093b12bcd1d54beecb2be8c4d4c18a69af9000daf": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-082"
   },
   "sha256:03f3472fcd962492cd4457bbec9197889f1b5bafae7256eb6205ad3e81ad207e": {
     "pack_id": "sokoban-pack-06",
@@ -59,6 +75,10 @@
     "pack_id": "nonogram-pack-01",
     "level_id": "nonogram-p01-071"
   },
+  "sha256:064cc01a628e5ba9a47251309c4399b2de478d60a36a4b27695101c906e52d73": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-072"
+  },
   "sha256:066a0c09aabd785a88393fcc8a6ee1004b3c77e2db0948aaf67eb5ee7ce19ee5": {
     "pack_id": "sokoban-pack-03",
     "level_id": "sokoban-p03-030"
@@ -67,9 +87,17 @@
     "pack_id": "nonogram-pack-02",
     "level_id": "nonogram-p02-114"
   },
+  "sha256:082262835dd1ddddf956826df9bd299a7f1abe4676ef5a90a81961cb930c198d": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-049"
+  },
   "sha256:092afb6e10aa09caaf2addd6e019119725e698f7bf465485bbefb83539569604": {
     "pack_id": "sokoban-pack-06",
     "level_id": "sokoban-p06-083"
+  },
+  "sha256:094e1be3fe25ccde85dca9b01b9494608dcfd9a520b796a58f793c515e95c885": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-033"
   },
   "sha256:096419079c842cea78581214cdb491c2d10ac0c2126eb12927cd5bcd24e7173c": {
     "pack_id": "nonogram-pack-03",
@@ -94,6 +122,14 @@
   "sha256:0a3b5fdbc3790e0125a85c6a53e16a5ca78c28174cc8bee7be925cbb18812508": {
     "pack_id": "nonogram-pack-03",
     "level_id": "nonogram-p02-102"
+  },
+  "sha256:0b1224425eca244f8f5fc90a58cd63e83f2ad2c7b7e902bd3e1f4063540594c3": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-055"
+  },
+  "sha256:0b16b7f17a01e29b5795b1e6d6c9a681a29a8b7629de5e970e0eaab07d73e162": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-041"
   },
   "sha256:0ca709c58ffeb79a2790b223111ede311c5e0957099d168b066ade18e80fadcb": {
     "pack_id": "nonogram-pack-01",
@@ -126,6 +162,10 @@
   "sha256:0f6907b0fc449ac6dbffab41f95f0668853656c824f5561589fc98712527731f": {
     "pack_id": "sudoku-pack-01",
     "level_id": "sudoku-p01-089"
+  },
+  "sha256:0fbaf3f82047da2bec783434323577e4fd1155e5865ca07c5175261291fad4dc": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-010"
   },
   "sha256:0fcd6931169d82b316922a03854980c993c76e4e943a64d64c6f046439c59f3d": {
     "pack_id": "sudoku-pack-01",
@@ -199,6 +239,10 @@
     "pack_id": "sokoban-pack-05",
     "level_id": "sokoban-p05-098"
   },
+  "sha256:15d0bc711141be8f65e55cfed1ca7ec2f92d5127e3cf49fbe2d437f994700515": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-027"
+  },
   "sha256:15d1119806d279ba3e99bae3689b5ce92484e89fe564c3f95e75a3aeb96c71e3": {
     "pack_id": "nonogram-multi-pack-04",
     "level_id": "nonogram-multi-p04-016"
@@ -271,6 +315,10 @@
     "pack_id": "nonogram-pack-03",
     "level_id": "nonogram-p01-065"
   },
+  "sha256:1dc6f75676c1dd9145c0bc28fb15ac2b9b9528e181db1da9a93d01fb4b102af7": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-012"
+  },
   "sha256:1dcad9b9bfab013b489bc8f3257f256a8a2fe0177fc8663949c4baef80102d33": {
     "pack_id": "sudoku-pack-01",
     "level_id": "sudoku-p01-053"
@@ -278,6 +326,10 @@
   "sha256:1dec2843e69304697ba1a017c97d16cf3fab479e47c9cd01adbd08f3bfeaf868": {
     "pack_id": "sokoban-pack-06",
     "level_id": "sokoban-p06-068"
+  },
+  "sha256:1e59a2020d56c7c2b8e68a0c5f98671cc67b4f6b8a1c5306c77b891a7f01eb4e": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-069"
   },
   "sha256:1e7582f43c3db044fc0909ad13c9dee387b3328e1bfeab940903b68aa0e0b592": {
     "pack_id": "sokoban-pack-03",
@@ -303,9 +355,17 @@
     "pack_id": "sokoban-pack-05",
     "level_id": "sokoban-p05-063"
   },
+  "sha256:202e18dad38f32a392f314627476dff628b2cb4275f048b696dddfb555254dd3": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-067"
+  },
   "sha256:20663bfe6208853a2c24374631bfad762d6feff023969e5179cafab0c3cd261b": {
     "pack_id": "sokoban-pack-03",
     "level_id": "sokoban-p03-065"
+  },
+  "sha256:20e51679223f5769c4016da383fa16e1d187903af7df9bbf63d1a03255d3a4c2": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-073"
   },
   "sha256:20e96e4df2ca6b55e8f0ab6988c1e492277bd0e6ddb64cc546a9faf45bb76049": {
     "pack_id": "sudoku-pack-01",
@@ -439,6 +499,14 @@
     "pack_id": "sokoban-pack-06",
     "level_id": "sokoban-p06-030"
   },
+  "sha256:2addaf9d7ac13a9227a004e7284e78751e0c7bbecfec65272982f7ac47762832": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-035"
+  },
+  "sha256:2b454d404c4712e472a805605430ee37654163b0dccf18dc77b573aca70d1615": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-070"
+  },
   "sha256:2b53f2adf59be696ccc9b99b4372126d4496eff5323c7adf6908e4a8d18ad822": {
     "pack_id": "sokoban-pack-05",
     "level_id": "sokoban-p05-058"
@@ -547,6 +615,14 @@
     "pack_id": "sokoban-pack-01",
     "level_id": "sokoban-p01-005"
   },
+  "sha256:33978d90bd9ad3a27cafa291d37cb46185caa186b5180904efcf93c23b83dc23": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-036"
+  },
+  "sha256:33b27f281f58fc63c8ea19d4930e95a4e0b13ddbb9565740073f98c24cb228eb": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-063"
+  },
   "sha256:344d985c0d9b8ca3fa782926496c62a3477bfd574435406f0a1f4fdf1088456d": {
     "pack_id": "sokoban-pack-02",
     "level_id": "sokoban-p02-039"
@@ -611,6 +687,10 @@
     "pack_id": "sokoban-pack-05",
     "level_id": "sokoban-p05-072"
   },
+  "sha256:3812fc2bf03512be4f59b816f8e2df0606b0fad3f862f03cf61d131daa343865": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-002"
+  },
   "sha256:38251e69cf64460883924a50e7550f71e32d8a5c2f44966f53d32cf1db7350fa": {
     "pack_id": "sokoban-pack-03",
     "level_id": "sokoban-p03-085"
@@ -622,6 +702,10 @@
   "sha256:384b6d5e0bcd5327f387c2deb1f46979fb261972fa0202f1f4260585b88a3318": {
     "pack_id": "sokoban-pack-02",
     "level_id": "sokoban-p02-005"
+  },
+  "sha256:3864ec748c73b3c298ad11dada6c155ee7a836a1e5d05e1e94565c1e4e59a0cc": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-087"
   },
   "sha256:3867f18178f9f881cb15e0a68daf79dde7603098293004fa69e42c5e06e9c234": {
     "pack_id": "nonogram-pack-01",
@@ -635,6 +719,10 @@
     "pack_id": "sokoban-pack-02",
     "level_id": "sokoban-p02-040"
   },
+  "sha256:38e0a5ae446080c73d6385a395d574e89946bdd70782d8e223a214c5d102a1d0": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-047"
+  },
   "sha256:3942dab7623bb11eb1a71f373f2427f37f38c726918bcbd8392a2098f3d8857a": {
     "pack_id": "sokoban-pack-01",
     "level_id": "sokoban-p01-012"
@@ -642,6 +730,10 @@
   "sha256:394884e6a818cf8e3ead313c596a96d00af2264f0fdff0bd653347d9e0664594": {
     "pack_id": "sudoku-pack-01",
     "level_id": "sudoku-p01-028"
+  },
+  "sha256:39b167697df81af93e010aec6c3ec2ccb4f3e43827ab5b7eb420a83e94e0090e": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-029"
   },
   "sha256:39c759b11951507b5b67e5f474194c3c1cdbaca760ba6465b8f9b992025282b5": {
     "pack_id": "sudoku-pack-01",
@@ -663,9 +755,17 @@
     "pack_id": "nonogram-multi-pack-03",
     "level_id": "nonogram-multi-p03-022"
   },
+  "sha256:3b2bf8e5466d2d3527b4f2a5d44bbbf600c858be3b952fac94a71c8ee2416e2c": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-092"
+  },
   "sha256:3b6a5812ce79b96f85bf7fe4f452417342d9977095a6124a2a291cf229640408": {
     "pack_id": "sokoban-pack-05",
     "level_id": "sokoban-p05-045"
+  },
+  "sha256:3bd318c87909974d3b7577c5f50838ffa07e471ad57f1000616824b7f8b0eceb": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-064"
   },
   "sha256:3c99c8542e849468812b63f137621b7dca889cf90caa5142ff25460513e46939": {
     "pack_id": "nonogram-multi-pack-03",
@@ -674,6 +774,14 @@
   "sha256:3ce596e3cf35c4d201009e816ca894b4f40a9652853e88b7cd50db32af188a1e": {
     "pack_id": "sokoban-pack-03",
     "level_id": "sokoban-p03-082"
+  },
+  "sha256:3d27144909069fbe0cb8522bc48768779ed43022ef3211d7143c12e9c12b2c75": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-026"
+  },
+  "sha256:3d2bb07ee1ac345726115864c674073bd5813dc3a0fc28c037a1840dc40d9e69": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-068"
   },
   "sha256:3d3ef293dd458abbf2c81556d5368713eac3387ed7e5c84c292360dcadd7d81a": {
     "pack_id": "sokoban-pack-05",
@@ -779,9 +887,17 @@
     "pack_id": "nonogram-pack-02",
     "level_id": "nonogram-p02-124"
   },
+  "sha256:4405156063f6f66879c5d1e8625e3f24ca527558d0f047b7a4a2eab179d7a490": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-089"
+  },
   "sha256:44096af48f81b8f2e53cd3c97246b4c6523ce98e74cd19071ff8988c268c33b6": {
     "pack_id": "nonogram-multi-pack-04",
     "level_id": "nonogram-multi-p04-007"
+  },
+  "sha256:446e01e18b785478594c62df89505662cf8b45e7390f6d91e51678b853ad82a4": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-091"
   },
   "sha256:44f7c1195c2c31abad392b219d585f299e2ed257ba95082cad543dbb9ef7fcc5": {
     "pack_id": "sokoban-pack-05",
@@ -799,6 +915,10 @@
     "pack_id": "sokoban-pack-03",
     "level_id": "sokoban-p03-034"
   },
+  "sha256:464e0ef4431f0ac37a7c56355a2c7697a4fe848b2db78eaee2fbd573751d783a": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-022"
+  },
   "sha256:465a526f82bae31b437055626b39e344fe74c73150184cb47ebaafec1755cc20": {
     "pack_id": "sokoban-pack-06",
     "level_id": "sokoban-p06-060"
@@ -810,6 +930,10 @@
   "sha256:484226c9fb8b38bef3cfcd4c4926fa3745f5775fa3bfb12e8d8059eb9b40dbab": {
     "pack_id": "sokoban-pack-05",
     "level_id": "sokoban-p05-073"
+  },
+  "sha256:489b9a0f43ab946274f5ea4d40ad2d53ac5754714156cc3b2e90dc65fe6f5c67": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-037"
   },
   "sha256:48c0f7cfb6272d8b4fe3be2c528b99c6cba9d3da528861595d56ffefe1a124f7": {
     "pack_id": "sudoku-pack-01",
@@ -863,6 +987,10 @@
     "pack_id": "nonogram-pack-01",
     "level_id": "nonogram-p01-097"
   },
+  "sha256:4c6b8ce0de7dbdc359b308a69b11ea8aea91479a2bb9fe71811d9713d9aa9478": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-085"
+  },
   "sha256:4c72092bbc7a8326d8133b0b1781b40af4b25695920856795c260c288424ba35": {
     "pack_id": "nonogram-multi-pack-03",
     "level_id": "nonogram-multi-p03-004"
@@ -898,6 +1026,14 @@
   "sha256:4f57e2c74b843916aeb9356724b042ec50465451988223110c168207a18669bd": {
     "pack_id": "sokoban-pack-06",
     "level_id": "sokoban-p06-043"
+  },
+  "sha256:4f778102dbdde571bc3f9dc7f708c9fc30681babd20aa07fdf371eccbc3405a7": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-014"
+  },
+  "sha256:500747da220f15bfedaa4ef6a020e9d23c447fd696e93ed56a8e0f09d5243b18": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-095"
   },
   "sha256:501072ec5d7d9f8ac8b51f1284375bb9824ba67ba7023f47a553b077adfa7083": {
     "pack_id": "sokoban-pack-02",
@@ -942,6 +1078,10 @@
   "sha256:5247b1e1949cf953338398a2de2b335fe3a0a637bddf74595a9d6e5752360e3d": {
     "pack_id": "sokoban-pack-02",
     "level_id": "sokoban-p02-043"
+  },
+  "sha256:52b106182980d1b5cf544901a0f4310134e91958ab74a0421d489a6728080be7": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-024"
   },
   "sha256:52d3ec4dd2c963eb008155d9829d8624140d116ebe81af9f6ca3dea7b5f79eb7": {
     "pack_id": "sokoban-pack-06",
@@ -999,6 +1139,10 @@
     "pack_id": "nonogram-multi-pack-04",
     "level_id": "nonogram-multi-p04-011"
   },
+  "sha256:58f6dcf1c901378355cbe077b1008c281c64c6ee979b6dabd87b9eb0ce492b9a": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-077"
+  },
   "sha256:597a0568c155aa8d1fa30fa33abe2be2af5be8ea3aa6853e25c58cd20c13d779": {
     "pack_id": "sokoban-pack-06",
     "level_id": "sokoban-p06-087"
@@ -1039,9 +1183,17 @@
     "pack_id": "sokoban-pack-03",
     "level_id": "sokoban-p03-023"
   },
+  "sha256:5d150239b206acbc83cd82a5f421cfe0d097555a88efc47fd528b40cce2b44cc": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-086"
+  },
   "sha256:5d231ae73875a067ebeacc182330a651250aefb81fb9730a8d11967fd9e97fae": {
     "pack_id": "sokoban-pack-06",
     "level_id": "sokoban-p06-088"
+  },
+  "sha256:5d23cc39c4543aa3f7eee0d5d4289eaf359e82d9071ee35988b0390a69509111": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-021"
   },
   "sha256:5dce7346b82854d544ce94aa340a48eb93fe83ae8da671f5e68ae26922e6a855": {
     "pack_id": "nonogram-multi-pack-03",
@@ -1087,6 +1239,10 @@
     "pack_id": "nonogram-pack-03",
     "level_id": "nonogram-p01-012"
   },
+  "sha256:61104a23f39b86c34542ffb951bd557f8802d9d91d22fef96d7c021df49d79dd": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-075"
+  },
   "sha256:6177eb9eecab5fb73c0127c5cac19d6bbffeb0efbe19e8d4463376c93c05d068": {
     "pack_id": "sokoban-pack-02",
     "level_id": "sokoban-p02-046"
@@ -1123,6 +1279,14 @@
     "pack_id": "nonogram-pack-03",
     "level_id": "nonogram-p01-061"
   },
+  "sha256:647e202377ab7a669366813085c91a3e80efe0683ebe1b415cb60c42c37ce591": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-040"
+  },
+  "sha256:64d32ba59478a83bd69c30a4bf11aa0ac24a015242976acfa492e20926843c3a": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-066"
+  },
   "sha256:64eacb73db39a6001023dda58de2bcdc9fc51f1432ebc08c8b446691c31bd134": {
     "pack_id": "sudoku-pack-01",
     "level_id": "sudoku-p01-005"
@@ -1138,6 +1302,10 @@
   "sha256:67952355a4c0b2eaafdf8642e968adbdbc9bae6075604a17ce0075f89164b987": {
     "pack_id": "sokoban-pack-01",
     "level_id": "sokoban-p01-010"
+  },
+  "sha256:685db412ee2e438dd81d3ff8dd98ae2b685ed7ebd96084c21c74eddc074286f2": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-034"
   },
   "sha256:689054e7be311d0bd3ffc716b096927e808d3eeda671a4839d70d266b2196dc2": {
     "pack_id": "sokoban-pack-01",
@@ -1211,9 +1379,21 @@
     "pack_id": "sokoban-pack-03",
     "level_id": "sokoban-p03-072"
   },
+  "sha256:6d6ae1a16bcceef24e13e2ed73b02fea4f002c16ec36590887825a59e492a0e9": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-039"
+  },
   "sha256:6d7cb92d0d12953cecf71539a410f1ac2fbb7838b0d5db268b42d940904ddc8a": {
     "pack_id": "sokoban-pack-02",
     "level_id": "sokoban-p02-024"
+  },
+  "sha256:6d9242cdc151393d060050c7629cac1c27cd8a4df07a18b53175465578d1f5c6": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-097"
+  },
+  "sha256:6e7ce30c6ddffdd5b9ac07564293bf731afc84964b2fa946e36a977f7a48b7cf": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-046"
   },
   "sha256:6eca853d8e6f8db1f4f838f3a523864d247855b4e0a063c44cfca2c929c7f5d2": {
     "pack_id": "sokoban-pack-03",
@@ -1226,6 +1406,10 @@
   "sha256:6f479c3a8bea490972c05b9762de30ec546f03e812f6466b30757ef1d16fb7d1": {
     "pack_id": "sokoban-pack-06",
     "level_id": "sokoban-p06-067"
+  },
+  "sha256:6f72057bfdd217491a6d80c34a0fde499b2930160a1f214a2339b29ba9ebf21d": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-015"
   },
   "sha256:6fab3555ab49ba6161e513f7fc0ea6cce52069742643ecc962ce4f1aee6ed9bf": {
     "pack_id": "sokoban-pack-05",
@@ -1267,9 +1451,21 @@
     "pack_id": "sokoban-pack-01",
     "level_id": "sokoban-p01-019"
   },
+  "sha256:7251ef389ecb9af1d5641abcd22c28fc908140db87fff1171fa4fcee50998638": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-023"
+  },
+  "sha256:72670f22f06b6d814c2d654cb58edfdcb84ac88681621e1fb771e388afe96568": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-016"
+  },
   "sha256:727145a4005e572f7d1fd7d13286c3e2a91014d0f62e7774bfc7a067da0d0865": {
     "pack_id": "sokoban-pack-06",
     "level_id": "sokoban-p06-079"
+  },
+  "sha256:7297e814d442b348868b06c277d76b13bb01e6e57a2c6a2739632a2d579b50a8": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-065"
   },
   "sha256:72bd2512ea3e81f94da8e23ba9d0f9302d90de43c8fd2bb1091dd8ad7c238e39": {
     "pack_id": "nonogram-pack-01",
@@ -1287,6 +1483,10 @@
     "pack_id": "sokoban-pack-03",
     "level_id": "sokoban-p03-092"
   },
+  "sha256:74b3ef1a843b9c01be9dffaa34e65b8362ea8e9db73f9d0521dcda8de4b0fe1b": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-025"
+  },
   "sha256:75166fc887da2d068920e6c0619ae7afe8ee311ab397a257350c96b9aa9c5669": {
     "pack_id": "sokoban-pack-05",
     "level_id": "sokoban-p05-026"
@@ -1299,6 +1499,10 @@
     "pack_id": "nonogram-pack-03",
     "level_id": "nonogram-p01-067"
   },
+  "sha256:76167dbb295231c12900bf03bd432799e4bceca914e39d5ff9301fbeb2e03130": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-061"
+  },
   "sha256:761960f758a2c7e5bfafb955b123513d39409b82e0e082be219aca5a44169d9c": {
     "pack_id": "nonogram-multi-pack-03",
     "level_id": "nonogram-multi-p03-013"
@@ -1310,6 +1514,10 @@
   "sha256:7635d2e30fc7d5862b110e7c2509b9497c701d7d08bd10cd5b7bf0f8031d605d": {
     "pack_id": "sudoku-pack-01",
     "level_id": "sudoku-p01-097"
+  },
+  "sha256:772a36950dc1a4e57d83d8a4b95ee4d1f87cdd6b1c4abe17eef025e049a05a65": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-078"
   },
   "sha256:77440b05ac1f184fffa191480e400139af96f8cb874d84e9ca4465f1aab3be9f": {
     "pack_id": "sokoban-pack-06",
@@ -1359,6 +1567,10 @@
     "pack_id": "nonogram-pack-03",
     "level_id": "nonogram-p01-016"
   },
+  "sha256:7b0d57eced7d5014744b4f31ad787cf430ff3fb19595e7f697afd27134741ef3": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-093"
+  },
   "sha256:7b47aaf7edcf7957a73523d03f52b2222517b2b019aeb35278821164e38b03f6": {
     "pack_id": "sokoban-pack-05",
     "level_id": "sokoban-p05-006"
@@ -1386,6 +1598,10 @@
   "sha256:7e1225a31fc6a7a47c3034503cc522fd151ab45ad2c2fb269986cf7d548fc665": {
     "pack_id": "nonogram-pack-03",
     "level_id": "nonogram-p03-313"
+  },
+  "sha256:7e2eb0d9f46387a5d196455eca7b4f7b31ef4cdc0871f31cd4b2f00afaf6c741": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-006"
   },
   "sha256:7e3352f43b000862d7500920462128cfe7ec6bf8784fde7ae9d319da3a3a03c0": {
     "pack_id": "sokoban-pack-05",
@@ -1447,6 +1663,10 @@
     "pack_id": "sokoban-pack-05",
     "level_id": "sokoban-p05-057"
   },
+  "sha256:81a7dea07694607401523886d228f9916e40da5cb7f127fb38629a981140a6fe": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-079"
+  },
   "sha256:81f578caf98840f738b61da5806dbb93d7b61edab498fb3b68fe03a7e0e135aa": {
     "pack_id": "nonogram-multi-pack-02",
     "level_id": "nonogram-multi-p02-005"
@@ -1463,9 +1683,17 @@
     "pack_id": "sokoban-pack-05",
     "level_id": "sokoban-p05-096"
   },
+  "sha256:82cc7fc43b0cf6d7b340d9e914a8d8b875b8970d4713bd25c11906d415cdb04e": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-100"
+  },
   "sha256:82dc325998e0cec26e5a9c17ba5ebe910a549a819e2f34084d1d0491efa582f9": {
     "pack_id": "nonogram-multi-pack-03",
     "level_id": "nonogram-multi-p03-018"
+  },
+  "sha256:834c671bffd4b1c56af26085212642be4ed6708fe789294959c222f1f3479a92": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-098"
   },
   "sha256:8541cb40ad32f9b5d54898cef8941c57f60f890570fb9015fb2e958a4f632852": {
     "pack_id": "nonogram-multi-pack-03",
@@ -1478,6 +1706,10 @@
   "sha256:861b385a57d7d0932160f0bae4a178547ba3de29afe4102d29535c902403db12": {
     "pack_id": "sokoban-pack-03",
     "level_id": "sokoban-p03-041"
+  },
+  "sha256:863539acfa8b21a548cae04628692e8e3b7b9e5a76abf08cfe6fddca79d99dea": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-062"
   },
   "sha256:864c494a4340b081448f574aaa03df1910e1c7710c1f4a8bc22125ae9b1b1839": {
     "pack_id": "nonogram-pack-03",
@@ -1538,6 +1770,10 @@
   "sha256:8b925dd287a95cd6de307eedc504f424bd4232fdc5c4d946fd14545516b5ac3e": {
     "pack_id": "nonogram-multi-pack-02",
     "level_id": "nonogram-multi-p02-010"
+  },
+  "sha256:8b9eed5b93a4e1120dfb0af92da77c31991c38c0d33e2e44412576d3812dfb9d": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-019"
   },
   "sha256:8bcef25ef6c826d6e3bf8a1c22112748f000388be45118e5a2374ca90c0b377f": {
     "pack_id": "sokoban-pack-02",
@@ -1602,6 +1838,10 @@
   "sha256:8ff0dbc14a1215f3ce10e99fe6483f99566dc9912a4d009f0e4494a039ee4e0d": {
     "pack_id": "nonogram-multi-pack-01",
     "level_id": "nonogram-multi-p01-002"
+  },
+  "sha256:8ff8f9215e26490f5dbfedc66315c405e3c2951e1c059cf9bb587ab3776cf798": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-071"
   },
   "sha256:9054a7beebe853bef6dc577c8104fef77703b5e6fc9de585351681bfb6e1720d": {
     "pack_id": "nonogram-pack-03",
@@ -1679,6 +1919,10 @@
     "pack_id": "nonogram-pack-01",
     "level_id": "nonogram-p01-072"
   },
+  "sha256:96cfcff00e8c0416b72e8891d9202114e34b0dc33db2c888ea063223ec474ee6": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-080"
+  },
   "sha256:96de0e3659300c4d25e0386f599f25023497910feda64f43e3e51b6a2caefb7c": {
     "pack_id": "nonogram-pack-03",
     "level_id": "nonogram-p03-314"
@@ -1703,9 +1947,17 @@
     "pack_id": "sokoban-pack-03",
     "level_id": "sokoban-p03-036"
   },
+  "sha256:98a3e46d7687afbea2425498cb87c70e3b8ab3e761cce95948be303c02fb66a9": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-050"
+  },
   "sha256:98a996e22e37f985efb70a324c7e60d497c554d3a49417d4e7aad53d8645292e": {
     "pack_id": "sokoban-pack-03",
     "level_id": "sokoban-p03-049"
+  },
+  "sha256:99ab227594c12810c9a3bcd762338e2c96f498cf906e062ec59459f5d99250e3": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-001"
   },
   "sha256:99dd02638b76480d956c2d17b6fad48e0438cee2af22fe7ac6ff65b38511931c": {
     "pack_id": "nonogram-pack-01",
@@ -1743,9 +1995,17 @@
     "pack_id": "sokoban-pack-01",
     "level_id": "sokoban-p01-024"
   },
+  "sha256:9c81e8e7a83dc9e594b3b85aac601fc925a5fc8ebc9ee49386b32d1e2647900f": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-048"
+  },
   "sha256:9caa1ed0594b9ad77a0c050169cf32608945aaaef4b496388594ab95654ef4f9": {
     "pack_id": "sokoban-pack-05",
     "level_id": "sokoban-p05-099"
+  },
+  "sha256:9d39cf18faa86f834df268a85be7338e4633f31727baaf7d38d897ce94ce2d70": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-084"
   },
   "sha256:9d5e35262c3aec8a20c86a2b7c88c7c9c8ca5fea443ed78630d1eae207d9eedb": {
     "pack_id": "sokoban-pack-03",
@@ -1775,9 +2035,25 @@
     "pack_id": "sokoban-pack-05",
     "level_id": "sokoban-p05-055"
   },
+  "sha256:a02ae7f3f194fa0ec2972f25d28abe9b21f27df88e018c8a50f51c9e61bb6d4f": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-011"
+  },
   "sha256:a04cf86f29772bcefa4bd8e50d52f0a018127e53d54c1c20bc990934ac2d745e": {
     "pack_id": "sokoban-pack-01",
     "level_id": "sokoban-p01-023"
+  },
+  "sha256:a0512e6832cfad59364581725d712abd6108f5a69b1f3bc73f0ad35275816673": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-044"
+  },
+  "sha256:a077e88812f5f64c4d3f39adc8999df1cc6711af37130a23f8237e5de311cfa2": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-045"
+  },
+  "sha256:a0f24bd5a179ac16a5e60e5e3537f84b3f5c7ebbab7d3973a07b083738658839": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-009"
   },
   "sha256:a0ffa36e741a9a7780f22e50f1e8e35067a8f4017a1494e77dddc2191535c0ef": {
     "pack_id": "nonogram-pack-03",
@@ -1827,6 +2103,10 @@
     "pack_id": "sokoban-pack-05",
     "level_id": "sokoban-p05-085"
   },
+  "sha256:a42be105409ce3e525a24644fab00aeb56d40a642104b8eae76d58531ba72dda": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-043"
+  },
   "sha256:a6224766d337535ba3067a58263d33d36eaddab70e961037dca7e0c036e464a4": {
     "pack_id": "sokoban-pack-02",
     "level_id": "sokoban-p02-036"
@@ -1866,6 +2146,10 @@
   "sha256:a90e12dcb7f2da1f4e01f84af08fed5c8367bbf074fa73011121be48d7e5f93c": {
     "pack_id": "sudoku-pack-01",
     "level_id": "sudoku-p01-035"
+  },
+  "sha256:a95947861de84e354c6ae9246d41d1ede1da4ddd1593c7f3ca70ec03787a4e9b": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-017"
   },
   "sha256:a96a7a4420feb513f2f29bae1141763b674361f4485b890343b92a177c8d00b5": {
     "pack_id": "nonogram-multi-pack-01",
@@ -1919,9 +2203,21 @@
     "pack_id": "sokoban-pack-03",
     "level_id": "sokoban-p03-021"
   },
+  "sha256:ae4612782b6fa5cbf754b179e6474ea2e4d029cd641b44070972ea501aaa1f8a": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-030"
+  },
   "sha256:ae9a3d47057e5243c0e7ee08246d8849b79edc432c2740f012abc4d0463e01b0": {
     "pack_id": "nonogram-pack-03",
     "level_id": "nonogram-p01-066"
+  },
+  "sha256:aeddc79ad99773dab0d6376aab1479a2c8d35fd9f413824b5206c1e727b04337": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-074"
+  },
+  "sha256:af471d594139cf6b0b3e29a6089c9cc49ad6c12c765fc857f251a9722d060a45": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-076"
   },
   "sha256:af8daaad208e5015772b1e3a9b8d9cb03b5b2b3a9537cb9f6def60066e426573": {
     "pack_id": "nonogram-multi-pack-02",
@@ -1943,9 +2239,17 @@
     "pack_id": "sudoku-pack-01",
     "level_id": "sudoku-p01-075"
   },
+  "sha256:b09dabac1cf8c699dd269282fa2109640fb1e03b6eb002cea3f2c12d7220037d": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-003"
+  },
   "sha256:b0b81e0af755b422134efade5e7080ccabda9c968cb35eb8293866ae28708e95": {
     "pack_id": "sokoban-pack-05",
     "level_id": "sokoban-p05-089"
+  },
+  "sha256:b0e0e59b0ae179b55b492ed11be57e392ff9a474e51bda6e7a218d866be1f049": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-094"
   },
   "sha256:b0e63e610350595d5605876d37c9870a22ea865eed6da53c8a44634d2cbeccf8": {
     "pack_id": "sokoban-pack-06",
@@ -1995,6 +2299,10 @@
     "pack_id": "sokoban-pack-06",
     "level_id": "sokoban-p06-093"
   },
+  "sha256:b5226725505b6a841d33fff58dd4fff2a48e92ef25f84f68652488d202cb11bd": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-053"
+  },
   "sha256:b5952a46140f036696508f29a220d870ab167e22eca9fccfb1d30eb00fb0f4c1": {
     "pack_id": "sudoku-pack-01",
     "level_id": "sudoku-p01-031"
@@ -2010,6 +2318,10 @@
   "sha256:b6ded3480af25e3b6e4461057bd94035140a3c18902f5da058528e1eb77a886a": {
     "pack_id": "nonogram-pack-03",
     "level_id": "nonogram-p02-108"
+  },
+  "sha256:b6ef39de087d1905f0d1e391b3f03b192d699bcbff8fd6ec14bdf510ac4ebab3": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-057"
   },
   "sha256:b7ac8d55864b9d570d6fc66b68c87ee00097ac086a0d498349a78a08c59c3a85": {
     "pack_id": "nonogram-pack-03",
@@ -2063,6 +2375,10 @@
     "pack_id": "sokoban-pack-06",
     "level_id": "sokoban-p06-002"
   },
+  "sha256:bdf7a9e5baf0e355e7d36b064a0647e39a27aa4153f4827f5c0102d814f36e10": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-032"
+  },
   "sha256:beb7b3058d610ca39c0dca0e798e1d3bf25bbb0179fb8b447c3195f52b8ca26a": {
     "pack_id": "sokoban-pack-05",
     "level_id": "sokoban-p05-018"
@@ -2095,6 +2411,10 @@
     "pack_id": "sudoku-pack-01",
     "level_id": "sudoku-p01-046"
   },
+  "sha256:c1e68ccd3edf648319b2d2424a58ac8190710581f1469e40358c2edb61407c2c": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-096"
+  },
   "sha256:c1e8d53763b333defe2c43ade519a89f1b79340a5a5a508a53c7e0b31c741b70": {
     "pack_id": "sokoban-pack-06",
     "level_id": "sokoban-p06-076"
@@ -2114,6 +2434,10 @@
   "sha256:c378ab21dd0fe0899e1e0c7d567f31ae0ac1efe82f1de840fd968cd3a13a1b49": {
     "pack_id": "sokoban-pack-02",
     "level_id": "sokoban-p02-016"
+  },
+  "sha256:c3b424023feb4794dd6ee259ecd9596c87adc68ab23ab352b7ddc831a995ab6d": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-013"
   },
   "sha256:c4351d74e42d81d4fec23c0e5eab1b2d58022edb297bbf2ff8d56e4e56ad2935": {
     "pack_id": "sokoban-pack-03",
@@ -2211,6 +2535,10 @@
     "pack_id": "nonogram-pack-03",
     "level_id": "nonogram-p02-109"
   },
+  "sha256:cb707c4a97f40d7f2edab76cd27e6d230121373de3fed37763825cd84d0a5517": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-005"
+  },
   "sha256:cbbad19a35806346f48179185703412a8b98adab507d121bff971b3e7d4b80a8": {
     "pack_id": "sudoku-pack-01",
     "level_id": "sudoku-p01-008"
@@ -2299,6 +2627,10 @@
     "pack_id": "sokoban-pack-06",
     "level_id": "sokoban-p06-072"
   },
+  "sha256:d358d9a78603d8bd5cc312217ab6badae075f52030bdfbd50915c480677c1f32": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-028"
+  },
   "sha256:d389a6459e7ff5002bf4cbb6e5b575ae0dfc88ac89316fc91866a155eecb2930": {
     "pack_id": "nonogram-multi-pack-02",
     "level_id": "nonogram-multi-p02-013"
@@ -2318,6 +2650,10 @@
   "sha256:d586ad05259bc23dc0e8ed542cb5406c045e95e394ca7ecf13a2b2300dafc6d9": {
     "pack_id": "sokoban-pack-05",
     "level_id": "sokoban-p05-066"
+  },
+  "sha256:d59b6d0cae1770ac899fcf1b4dd840ccb5675c2ded42597659b2fb5bda27d3ad": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-054"
   },
   "sha256:d5a6f96db723415aa3637349db8f9c3b9c8af1be53ff17f72b39d75245168e79": {
     "pack_id": "sokoban-pack-02",
@@ -2339,6 +2675,10 @@
     "pack_id": "nonogram-pack-02",
     "level_id": "nonogram-p02-130"
   },
+  "sha256:d708544afd7b6dbad03e1f5be50965ef01d49ba24d815cf6879055177b0501c1": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-083"
+  },
   "sha256:d7ce1e6d24b489dffb85c643795c3427aa5ebc22401a3d11d1a558a3fd41944b": {
     "pack_id": "nonogram-multi-pack-04",
     "level_id": "nonogram-multi-p04-023"
@@ -2355,6 +2695,10 @@
     "pack_id": "sudoku-pack-01",
     "level_id": "sudoku-p01-070"
   },
+  "sha256:dc24e6bfa95613f21afa9f436cffa40ce1b9c418eea540825f988140a95afca6": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-081"
+  },
   "sha256:dc63bcd392984f2a57e09ab586d6db51dacc109cc6ce6aa1616c4fe6805abaf4": {
     "pack_id": "sokoban-pack-03",
     "level_id": "sokoban-p03-014"
@@ -2370,6 +2714,10 @@
   "sha256:de0fa17c33f941c78f4d67af2d2af0ac7f3e770d1a0407d77537eeaf7e566065": {
     "pack_id": "sudoku-pack-01",
     "level_id": "sudoku-p01-019"
+  },
+  "sha256:de2ac072ba82e710c38d9263c6ab5571bc4e0ef5a4db3b9cae36a856aa529020": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-018"
   },
   "sha256:de3981dfeb1b04ab7b05d51ffc282ce971f24bb7d08efab29f3798687ccc47ca": {
     "pack_id": "sokoban-pack-03",
@@ -2403,9 +2751,17 @@
     "pack_id": "sokoban-pack-05",
     "level_id": "sokoban-p05-007"
   },
+  "sha256:e07ed58326972a5f5e01849676db07cf8e58637b4c4355d0e9952db574042d7c": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-031"
+  },
   "sha256:e1035bed806e45e87fe4fea70216e820c8f75f85a3b96021add69850d89dcfaa": {
     "pack_id": "sokoban-pack-01",
     "level_id": "sokoban-p01-002"
+  },
+  "sha256:e15b15d21e7b89fdfb55e9034224ca73832401e76f43b14e511a9ca6667da872": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-038"
   },
   "sha256:e178ba78ce584e50daa928e72e58be6662e186e38c3f72d931ff67eedb228691": {
     "pack_id": "sokoban-pack-06",
@@ -2455,6 +2811,10 @@
     "pack_id": "sudoku-pack-01",
     "level_id": "sudoku-p01-027"
   },
+  "sha256:e3d81cf448793311b9f4c53457d76414e5f376996278991f07929b7c6366b379": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-051"
+  },
   "sha256:e3ff80d86925bea2a79d43ead00b215e78d172a285316b5180134bdd19e188b4": {
     "pack_id": "sudoku-pack-01",
     "level_id": "sudoku-p01-069"
@@ -2483,6 +2843,10 @@
     "pack_id": "sokoban-pack-01",
     "level_id": "sokoban-p01-003"
   },
+  "sha256:e59ede2cc229a16ab4299583f71bb3b93e481f79fb046e08f9d42932e3229011": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-088"
+  },
   "sha256:e64142dd514ba4213091912cf7edb4671f37272f0e2191986c7715e6b2268c12": {
     "pack_id": "sokoban-pack-02",
     "level_id": "sokoban-p02-033"
@@ -2495,9 +2859,17 @@
     "pack_id": "sokoban-pack-06",
     "level_id": "sokoban-p06-013"
   },
+  "sha256:e6e419efb9ff3fbe491ec463effec0a2e3b0462b2a2250fd189e271f9c95f016": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-042"
+  },
   "sha256:e7c17ede6efbbaeb502e7effcf4df8d1a080fbef216d5f835a27ffd598fffb3a": {
     "pack_id": "sudoku-pack-01",
     "level_id": "sudoku-p01-092"
+  },
+  "sha256:e854786706d79c338ed78da083c0cccf38e56a537419bb28cc43939dadf250b2": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-058"
   },
   "sha256:e8961ed2113259f71df78e7974d72e4a4aab44ceab418a6392cf0b30359ea0aa": {
     "pack_id": "nonogram-pack-01",
@@ -2519,6 +2891,10 @@
     "pack_id": "sudoku-pack-01",
     "level_id": "sudoku-p01-095"
   },
+  "sha256:ea8e90fc396375dc010a7c4e53279d060bb0c8602f75fe2970d8778ba2558fd4": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-020"
+  },
   "sha256:ea9342888a146eb1a83e0d8ccf42ea335f6399ab28b74058710b600abd159153": {
     "pack_id": "sokoban-pack-05",
     "level_id": "sokoban-p05-053"
@@ -2538,6 +2914,14 @@
   "sha256:eb6339660764897c8b0ec9813be3e53476a0ee0db1acafa20e4d3a61ec9a746e": {
     "pack_id": "nonogram-pack-03",
     "level_id": "nonogram-p01-033"
+  },
+  "sha256:eb7ed0e3a04121281ec4ab49a0716ac9d9f6d384a18878a2c188425d06052694": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-007"
+  },
+  "sha256:ebd7795f58a20cfc34a36c8002d9eb7274b58c281a37c7b5d0d060558305b1df": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-059"
   },
   "sha256:ec0c8987bcfdc5317c8d7ea3c6e5d8acffe203a51dafe85b7a1a1322521a75da": {
     "pack_id": "nonogram-pack-03",
@@ -2586,6 +2970,10 @@
   "sha256:ee2fc375d80b6766e9b8414f946abed940d38376129212bc4ff280320175687f": {
     "pack_id": "nonogram-pack-03",
     "level_id": "nonogram-p01-039"
+  },
+  "sha256:ee39ae93e796b8c50b1b5d77afecad5325cfc53e5c06ee6081c8632d10830e51": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-099"
   },
   "sha256:ee8d4b16f39dad8c0b0a767adf59dba197cd5f8c3de09ce4333660db8cc169f4": {
     "pack_id": "sokoban-pack-05",
@@ -2642,6 +3030,10 @@
   "sha256:f1dbc40d2be4d3aed28389c659c045212ef5ecba3c24d4fdd3d3c4f41964f0e8": {
     "pack_id": "sokoban-pack-05",
     "level_id": "sokoban-p05-030"
+  },
+  "sha256:f1fc426d26b121c5525df08e3fbef26f310fb8b4f7c3dca3b8d75000d04967f7": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-060"
   },
   "sha256:f212f3a410ae0d0989479774a7b8d81b408bfae40660e41da0ba20a63760aae8": {
     "pack_id": "sudoku-pack-01",
@@ -2719,6 +3111,10 @@
     "pack_id": "sudoku-pack-01",
     "level_id": "sudoku-p01-079"
   },
+  "sha256:f713462d70db5b95861315b3a87d4dbf3d78f20af278fe81b986e6030f428cb0": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-052"
+  },
   "sha256:f79b020b959e4a8c8e566b4e033086f1a2f04a9408e0458397af0ba53e95a13c": {
     "pack_id": "nonogram-pack-03",
     "level_id": "nonogram-p01-035"
@@ -2762,6 +3158,10 @@
   "sha256:fb18ba81a3fa8813e021f101a5228ba819a306705a627b39240631f0653c88eb": {
     "pack_id": "sudoku-pack-01",
     "level_id": "sudoku-p01-021"
+  },
+  "sha256:fb2517c4c964967a928cbddc1991fc13b0c352d22c23cb90e7bcd886e552513a": {
+    "pack_id": "sokoban-pack-07",
+    "level_id": "sokoban-p07-008"
   },
   "sha256:fcc897c0157f82ac773772ef66119236c9859d3e32e87365ec147479ae10cbf9": {
     "pack_id": "sudoku-pack-01",
