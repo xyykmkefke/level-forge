@@ -8,8 +8,9 @@ export const JUDGE_STEPS = ['unique', 'noguess', 'minimize', 'difficulty'];
  * @param puzzle 待判关卡
  * @param solution 出题时记录的答案（用于比对，不进发布包）
  */
-export function judge(adapter, { puzzle, solution, minimize = true, nodeCap = 5000 }) {
+export function judge(adapter, { puzzle, solution, minimize = true, nodeCap = null }) {
   const caps = adapter.capabilities || {};
+  const cap = nodeCap ?? caps.nodeCap ?? 5000;
   const target = adapter.fingerprint(solution);
   const steps = {};
   let prop = adapter.propagate(puzzle);
@@ -26,7 +27,7 @@ export function judge(adapter, { puzzle, solution, minimize = true, nodeCap = 50
     const seedCells = adapter.initialCells ? adapter.initialCells(solution) : undefined;
     const self = adapter.propagate(puzzle, seedCells ? { cells: seedCells } : undefined);
     const selfOk = !self.contradiction && self.solution && adapter.fingerprint(self.solution) === target;
-    const res = adapter.countSolutions(puzzle, { limit: caps.maxSolutions + 1, nodeCap });
+    const res = adapter.countSolutions(puzzle, { limit: caps.maxSolutions + 1, nodeCap: cap });
     count = res.count;
     nodes = res.nodes;
     exhausted = res.exhausted;
@@ -34,7 +35,7 @@ export function judge(adapter, { puzzle, solution, minimize = true, nodeCap = 50
   } else if (caps.uniqueness === 'plan-count') {
     // 搜索型：唯一性 = 最短解序列唯一，只能靠计数
     method = 'plan-count';
-    const res = adapter.countSolutions(puzzle, { limit: 2, nodeCap });
+    const res = adapter.countSolutions(puzzle, { limit: 2, nodeCap: cap });
     count = res.count;
     nodes = res.nodes;
     exhausted = res.exhausted;
@@ -43,7 +44,7 @@ export function judge(adapter, { puzzle, solution, minimize = true, nodeCap = 50
     uniqueOk = adapter.fingerprint(prop.solution) === target;
   } else {
     method = 'search';
-    const res = adapter.countSolutions(puzzle, { limit: 2, nodeCap });
+    const res = adapter.countSolutions(puzzle, { limit: 2, nodeCap: cap });
     count = res.count;
     nodes = res.nodes;
     exhausted = res.exhausted;

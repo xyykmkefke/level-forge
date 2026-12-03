@@ -668,6 +668,7 @@ export function render(puzzle, options = {}) {
 
 export const capabilities = Object.freeze({
   uniqueness: 'plan-count',
+  nodeCap: 20000,
   noGuess: false,
   minimize: 'not-applicable',
   noGuessReason: '搜索型谜题没有「传播到不动点」的概念（立项 §1.4：搜索型与非搜索型 oracle 不同）',
