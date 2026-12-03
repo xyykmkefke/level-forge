@@ -17,7 +17,7 @@ import { adapter as sokoban, solve as sokobanSolve } from '../src/types/sokoban.
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 function parseArgs(argv) {
-  const out = { type: argv[0], count: 100, pack: '01', sizes: [15], seedBase: 100000, minPushes: null };
+  const out = { type: argv[0], count: 100, pack: '01', sizes: [15], seedBase: 100000, minPushes: null, sizeBudgetSec: 420 };
   for (let i = 1; i < argv.length; i++) {
     const k = argv[i];
     const v = argv[i + 1];
@@ -27,6 +27,7 @@ function parseArgs(argv) {
     if (k === '--family') out.family = v;
     if (k === '--seed-base') out.seedBase = Number(v);
     if (k === '--min-pushes') out.minPushes = Number(v);
+    if (k === '--size-budget') out.sizeBudgetSec = Number(v);
   }
   return out;
 }
@@ -94,7 +95,7 @@ const TYPE_MAP = {
   nonogram: { adapter: nonogram, build: buildNonogram },
   sokoban: {
     adapter: sokoban,
-    build: ({ count, sizes, pack, seedBase, minPushes: minPushesOverride }) => {
+    build: ({ count, sizes, pack, seedBase, minPushes: minPushesOverride, sizeBudgetSec }) => {
       const candidates = [];
       const prints = [];
       const hashes = new Set();
@@ -106,7 +107,7 @@ const TYPE_MAP = {
         const maxTries = quotaPerSize * 30;
         const sizeStart = Date.now();
         // 12×12 四箱单次 generate 可能跑满两分钟，必须给每个尺寸一个时间上限，否则会挂死
-        const sizeBudgetMs = 420000;
+        const sizeBudgetMs = (sizeBudgetSec ?? 420) * 1000;
         while (made < quotaPerSize && tries < maxTries && Date.now() - sizeStart < sizeBudgetMs) {
           tries++;
           stats.tries++;

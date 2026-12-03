@@ -1,0 +1,130 @@
+// D4 可续跑生成器：每接受一关就落盘，进程被断也不会丢掉已收的关。
+// 用法：node tools/build-sokoban-d4.mjs [--pack 03] [--target 24] [--min 25] [--max-tries 800] [--budget 3000]
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildPack, makeLevelId } from '../src/core/manifest.mjs';
+import { judge } from '../src/core/oracle.mjs';
+import { adapter as sokoban, generate, parseMap } from '../src/types/sokoban.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+function arg(name, fallback) {
+  const i = process.argv.indexOf(`--${name}`);
+  return i > -1 ? process.argv[i + 1] : fallback;
+}
+
+const packNo = String(arg('pack', '03')).padStart(2, '0');
+const target = Number(arg('target', 24));
+const minPushes = Number(arg('min', 25));
+const maxTries = Number(arg('max-tries', 800));
+const budgetMs = Number(arg('budget', 3000)) * 1000;
+const seedBase = Number(arg('seed-base', 400000));
+const rows = 11;
+const cols = 11;
+const boxes = 3;
+
+const outDir = path.join(ROOT, 'levels', 'sokoban', `pack-${packNo}`);
+const answersPath = path.join(ROOT, 'answers', 'sokoban', `pack-${packNo}.json`);
+const packId = `sokoban-pack-${packNo}`;
+
+let levels = [];
+let nextIndex = 1;
+if (fs.existsSync(path.join(outDir, 'puzzles.json')) && fs.existsSync(answersPath)) {
+  const puzzles = JSON.parse(fs.readFileSync(path.join(outDir, 'puzzles.json'), 'utf8'));
+  const manifest = JSON.parse(fs.readFileSync(path.join(outDir, 'manifest.json'), 'utf8'));
+  const answers = JSON.parse(fs.readFileSync(answersPath, 'utf8'));
+  const metricsById = Object.fromEntries(manifest.levels.map((lv) => [lv.level_id, lv]));
+  levels = puzzles.levels.map((lv) => ({
+    level_id: lv.level_id,
+    size: lv.size,
+    puzzle: parseMap(lv.map),
+    solution: answers[lv.level_id],
+    metrics: metricsById[lv.level_id].metrics,
+    tier: lv.difficulty_tier,
+    solutionHash: lv.solution_hash,
+  }));
+  nextIndex = levels.length + 1;
+  console.log(`resume：已有 ${levels.length} 关，目标 ${target}`);
+} else {
+  console.log(`新建：目标 ${target}`);
+}
+
+const prints = levels.map((lv) => ({ fp: sokoban.fingerprint(lv.solution) }));
+const hashes = new Set(levels.map((lv) => lv.solutionHash));
+
+function similarity(a, b) {
+  if (a.length !== b.length) return 0;
+  let same = 0;
+  for (let i = 0; i < a.length; i++) if (a[i] === b[i]) same++;
+  return same / a.length;
+}
+
+function write() {
+  const { puzzles, manifest } = buildPack({
+    outDir,
+    packId,
+    type: 'sokoban',
+    adapter: sokoban,
+    levels,
+    generatorVersion: 'level-forge/0.1.0',
+  });
+  const answers = {};
+  for (const lv of levels) answers[lv.level_id] = lv.solution;
+  fs.mkdirSync(path.dirname(answersPath), { recursive: true });
+  fs.writeFileSync(answersPath, JSON.stringify(answers) + '\n', 'utf8');
+  console.log(`checkpoint：${levels.length} 关已落盘（${puzzles.level_count}）`);
+}
+
+const started = Date.now();
+let tries = 0;
+while (levels.length < target && tries < maxTries && Date.now() - started < budgetMs) {
+  tries++;
+  const g = generate({
+    seed: `d4-resume-${packNo}-${seedBase}-${tries}`,
+    rows,
+    cols,
+    boxes,
+    pulls: 100,
+    attempts: 60,
+    wallDensity: 0.14,
+    template: 'double',
+    strategy: 'beam',
+    minPushes,
+    maxPushes: 60,
+  });
+  if (!g) continue;
+  const j = judge(sokoban, { puzzle: g.puzzle, solution: g.solution });
+  if (!j.ok) {
+    // 绝大多数 D4 候选死在这里：最短解动作序列不唯一
+    continue;
+  }
+  const fp = sokoban.fingerprint(g.solution);
+  if (hashes.has(j.solutionHash) || prints.some((p) => similarity(p.fp, fp) >= 0.8)) continue;
+  const lv = {
+    level_id: makeLevelId('sokoban', Number(packNo), nextIndex),
+    size: { rows, cols },
+    puzzle: j.puzzle,
+    solution: g.solution,
+    metrics: j.metrics,
+    tier: j.tier,
+    solutionHash: j.solutionHash,
+  };
+  levels.push(lv);
+  prints.push({ fp });
+  hashes.add(j.solutionHash);
+  nextIndex++;
+  console.log(`accepted ${lv.level_id} pushes=${j.metrics.pushes}（${levels.length}/${target}）`);
+  write();
+}
+
+const byPushes = {};
+for (const lv of levels) byPushes[lv.metrics.pushes] = (byPushes[lv.metrics.pushes] || 0) + 1;
+console.log(JSON.stringify({
+  pack: packId,
+  levels: levels.length,
+  target,
+  tries,
+  byPushes,
+  ms: Date.now() - started,
+}, null, 2));

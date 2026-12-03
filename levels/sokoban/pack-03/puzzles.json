@@ -3,7 +3,7 @@
   "type": "sokoban",
   "ruleset_hash": "sha256:25e4e0b2e9f3b6c9c8a25cc5b2217fb3ee8f3b3c418810dd91090a76d7fcf3e6",
   "solver_version": "sokoban-solver/0.2.0",
-  "level_count": 2,
+  "level_count": 17,
   "shard": {
     "index": 0,
     "of": 1
@@ -56,6 +56,381 @@
         "#      #  #",
         "#$     # $#",
         "#  #   # @#",
+        "###########"
+      ]
+    },
+    {
+      "level_id": "sokoban-p03-003",
+      "index": 2,
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "difficulty_tier": "D4",
+      "solution_hash": "sha256:7abd10904d1465706898bb9b6b9abc459b8a5b3bbc753bce0d2acc76f5d983ab",
+      "rows": 11,
+      "cols": 11,
+      "map": [
+        "###########",
+        "#  #   #@ #",
+        "#$ #.  #$ #",
+        "#  #  .#  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#. #$     #",
+        "#         #",
+        "###########"
+      ]
+    },
+    {
+      "level_id": "sokoban-p03-004",
+      "index": 3,
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "difficulty_tier": "D4",
+      "solution_hash": "sha256:29a00961d3e6f3d2b540a1e037041ee7c7002b4d77b6c60a5e27200779ce188b",
+      "rows": 11,
+      "cols": 11,
+      "map": [
+        "###########",
+        "#  #      #",
+        "#  #$     #",
+        "# .#   # .#",
+        "#  #   # .#",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#      #$$#",
+        "#      # @#",
+        "###########"
+      ]
+    },
+    {
+      "level_id": "sokoban-p03-005",
+      "index": 4,
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "difficulty_tier": "D4",
+      "solution_hash": "sha256:d086f081fbcb3ebd652bdeaa717271e6e3d72e8c71f846a3dede55e8cc9c3efc",
+      "rows": 11,
+      "cols": 11,
+      "map": [
+        "###########",
+        "#  .   #@ #",
+        "#$     #$ #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #$  #  #",
+        "#. # .    #",
+        "###########"
+      ]
+    },
+    {
+      "level_id": "sokoban-p03-006",
+      "index": 5,
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "difficulty_tier": "D4",
+      "solution_hash": "sha256:cd3a2a97823efe90dc6a95cb960b99fd3f3789c66e2b9e72b61dd60fe8a01fb9",
+      "rows": 11,
+      "cols": 11,
+      "map": [
+        "###########",
+        "#. $  .#@ #",
+        "# .    #$ #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #$     #",
+        "#  #      #",
+        "###########"
+      ]
+    },
+    {
+      "level_id": "sokoban-p03-007",
+      "index": 6,
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "difficulty_tier": "D4",
+      "solution_hash": "sha256:45b310d2261d363a79d73e15c0601c4d93c4289d8556f67d5c541a1b23f99c12",
+      "rows": 11,
+      "cols": 11,
+      "map": [
+        "###########",
+        "#  #@  #  #",
+        "# $#$. #  #",
+        "#. #   #  #",
+        "#  #   #. #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#      #$ #",
+        "#         #",
+        "###########"
+      ]
+    },
+    {
+      "level_id": "sokoban-p03-008",
+      "index": 7,
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "difficulty_tier": "D4",
+      "solution_hash": "sha256:50c04b86c66fed3c0b09fb21ca1a7bb9384aa0529bdbf4a89eda9b830ed18a6c",
+      "rows": 11,
+      "cols": 11,
+      "map": [
+        "###########",
+        "# .#      #",
+        "#  #      #",
+        "#. #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#$$#  .#$ #",
+        "#      #@ #",
+        "###########"
+      ]
+    },
+    {
+      "level_id": "sokoban-p03-009",
+      "index": 8,
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "difficulty_tier": "D4",
+      "solution_hash": "sha256:21fdb3dffbdaaef0f6ff6cfdd382731073c70d8b1563196c11b010f05e23422a",
+      "rows": 11,
+      "cols": 11,
+      "map": [
+        "###########",
+        "#.@#      #",
+        "#$$#$.    #",
+        "#. #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#      #  #",
+        "#      #  #",
+        "###########"
+      ]
+    },
+    {
+      "level_id": "sokoban-p03-010",
+      "index": 9,
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "difficulty_tier": "D4",
+      "solution_hash": "sha256:421de3a052e59959939ebb2fc2a82e2c68d6cabece49a288f706c5c95acb9b5e",
+      "rows": 11,
+      "cols": 11,
+      "map": [
+        "###########",
+        "#      #  #",
+        "#      # .#",
+        "#  #   #  #",
+        "#  #   #. #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "# $# . #$$#",
+        "# @#      #",
+        "###########"
+      ]
+    },
+    {
+      "level_id": "sokoban-p03-011",
+      "index": 10,
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "difficulty_tier": "D4",
+      "solution_hash": "sha256:2420262994de54a432ec2aa923a9cc717e208a89ac5b26d8935c17dda773c7a5",
+      "rows": 11,
+      "cols": 11,
+      "map": [
+        "###########",
+        "#      #  #",
+        "#$     # $#",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #      #",
+        "#  #      #",
+        "#  #   #  #",
+        "#  #$  # .#",
+        "#..#@  #  #",
+        "###########"
+      ]
+    },
+    {
+      "level_id": "sokoban-p03-012",
+      "index": 11,
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "difficulty_tier": "D4",
+      "solution_hash": "sha256:4e5ac36ae5143b977bfbeb717ae050c9498b70c38495d78aa1a680e3d324779d",
+      "rows": 11,
+      "cols": 11,
+      "map": [
+        "###########",
+        "#  #@     #",
+        "#  #$     #",
+        "#  #   #  #",
+        "#. #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#$ # .$#  #",
+        "#  .   #  #",
+        "###########"
+      ]
+    },
+    {
+      "level_id": "sokoban-p03-013",
+      "index": 12,
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "difficulty_tier": "D4",
+      "solution_hash": "sha256:b10384471420f39ca12aa224178a01c140a1e3dcaa86364fb33a2e9371dbae33",
+      "rows": 11,
+      "cols": 11,
+      "map": [
+        "###########",
+        "# @# ..#  #",
+        "# $#   #$ #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #. #",
+        "#     $#  #",
+        "#         #",
+        "###########"
+      ]
+    },
+    {
+      "level_id": "sokoban-p03-014",
+      "index": 13,
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "difficulty_tier": "D4",
+      "solution_hash": "sha256:dc63bcd392984f2a57e09ab586d6db51dacc109cc6ce6aa1616c4fe6805abaf4",
+      "rows": 11,
+      "cols": 11,
+      "map": [
+        "###########",
+        "#. #      #",
+        "#  #      #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #$ #",
+        "#  # . #@ #",
+        "#$ #  .#$ #",
+        "#      #  #",
+        "###########"
+      ]
+    },
+    {
+      "level_id": "sokoban-p03-015",
+      "index": 14,
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "difficulty_tier": "D4",
+      "solution_hash": "sha256:8669e910733bf9eaa92c767f691936931edd1ddf8ea27eef673ef99dd8766aa8",
+      "rows": 11,
+      "cols": 11,
+      "map": [
+        "###########",
+        "#  #   #  #",
+        "# $#   #  #",
+        "#.@#   #  #",
+        "# $#.  # .#",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#      # $#",
+        "#         #",
+        "###########"
+      ]
+    },
+    {
+      "level_id": "sokoban-p03-016",
+      "index": 15,
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "difficulty_tier": "D4",
+      "solution_hash": "sha256:86e2bc6a50b8f2f39ab55dfdf8d5e68b7aeda5af0a711fcdb7e0b1f89d328d20",
+      "rows": 11,
+      "cols": 11,
+      "map": [
+        "###########",
+        "#      #  #",
+        "#      #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   # .#",
+        "#. #   #  #",
+        "# $#$. # $#",
+        "#  #@     #",
+        "###########"
+      ]
+    },
+    {
+      "level_id": "sokoban-p03-017",
+      "index": 16,
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "difficulty_tier": "D4",
+      "solution_hash": "sha256:e1c38550b98b6a76cd4d4c68204044e7b0e077e79c0879901bddb4d7d36986b5",
+      "rows": 11,
+      "cols": 11,
+      "map": [
+        "###########",
+        "# .# . #. #",
+        "#  #$  #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  #   #  #",
+        "#  $@  #$ #",
+        "#         #",
         "###########"
       ]
     }
