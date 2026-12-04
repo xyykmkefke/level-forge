@@ -4,7 +4,7 @@
 
 ## 状态
 
-F1（完成）：数织（发布面第一种）+ 数独（基线，不打包发布）各 100 关；推箱子求解器接入，pack-01 24 关实验基线，pack-02 扩量到 48 关（10×10 两箱 24 + 11×11 三箱 24，D2 20 / D3 28，gate 0 warn），pack-03 为 D4 专包 100 关（25–40 推，全 D4，gate 0 warn），pack-05 为第二个 D4 专包 100 关（25–35 推，gate 0 warn），pack-06 为第三个 D4 专包 100 关（25–38 推，gate 0 warn），pack-07 为第四个 D4 专包 100 关（25–40 推，gate 0 warn），pack-08 为第五个 D4 专包 100 关（25–37 推，gate 0 warn），pack-09 为第六个 D4 专包 100 关（25–39 推，gate 0 warn），pack-10 为第七个 D4 专包 100 关（25–35 推，gate 0 warn）；三证（唯一解 / 无猜 / 极小化）按类型能力位落地，单测 41 项；数织单文件 PWA（三个关卡集各 20 关）已做多轮真实截图验收。B 口径（多解）另立类型 `nonogram-multi`：pack-01 14 关 10×10、pack-02 24 关 12×12、pack-03 24 关 15×15（只采 mosaic，23 D1 / 1 D2）、pack-04 24 关 15×15（10 关 glyph/hanzi + 14 关 mosaic，22 D1 / 2 D2）；解数上限已放宽到 12，pack-04 首次收进 9 / 12 解关卡，前三个包的现存关卡仍为 2–8，按线索校验；10×10 追加 30 万种子零增量，12×12 供给稳定，15×15 非马赛克十族 30 万种子只出 10 关，故 pack-03 保留为全马赛克对照、不重出。F3（完成）：资产包导出与包间 diff 已落地，并用 `pack-02` / `pack-03` 两次真实发布演练验证保留/退役/新增迁移（diff 0 违规）与回滚字节一致；多解三包按增量口径补做 diff（`--additive`，新增 24/24、违规 0），详见 `docs/发布演练-多解-2026-12-02.md`；`pack-03` 因新题题材重复（52 warn）列为演练包暂不发布。门禁已补跨尺寸相似度告警（0.9，只 warn 不 block），三个数织包分别命中 9 / 23 / 52 warn；多解难度体检证明现有指标与难度不相关，已生成 12 关人工计时校准页与 CSV 分析器（尚无真人数据，暂不改分档）。详见 `STATUS.md`、`docs/F0-执行记录.md`、`docs/F1-执行记录.md`、`docs/发布演练-2026-12-02.md`、`docs/发布演练-推箱子-D4-2026-12-03.md`、`docs/发布演练-推箱子-D4-pack-05-2026-12-03.md`、`docs/发布演练-推箱子-D4-pack-06-2026-12-03.md`、`docs/发布演练-推箱子-D4-pack-07-2026-12-03.md`、`docs/发布演练-推箱子-D4-pack-08-2026-12-04.md`、`docs/发布演练-推箱子-D4-pack-09-2026-12-04.md`、`docs/多解数织-2026-12-02.md`、`docs/推箱子-扩量-2026-12-03.md`、`docs/推箱子-难度标定-2026-12-04.md`、`docs/推箱子-难度代理-2026-12-04.md`、`docs/集级门禁-2026-12-04.md`、`docs/推箱子-全量复核-2026-12-04.md`、`docs/发布演练-推箱子-D4-pack-10-2026-12-04.md`、`docs/发布清单.md`、`docs/推箱子-D5-门禁口径-2026-12-04.md`。
+F1（完成）：数织（发布面第一种）+ 数独（基线，不打包发布）各 100 关；推箱子求解器接入，pack-01 24 关实验基线，pack-02 扩量到 48 关（10×10 两箱 24 + 11×11 三箱 24，D2 20 / D3 28，gate 0 warn），pack-03 为 D4 专包 100 关（25–40 推，全 D4，gate 0 warn），pack-05 为第二个 D4 专包 100 关（25–35 推，gate 0 warn），pack-06 为第三个 D4 专包 100 关（25–38 推，gate 0 warn），pack-07 为第四个 D4 专包 100 关（25–40 推，gate 0 warn），pack-08 为第五个 D4 专包 100 关（25–37 推，gate 0 warn），pack-09 为第六个 D4 专包 100 关（25–39 推，gate 0 warn），pack-10 为第七个 D4 专包 100 关（25–35 推，gate 0 warn），pack-11 为第八个 D4 专包 100 关（25–39 推，gate 0 warn）；三证（唯一解 / 无猜 / 极小化）按类型能力位落地，单测 41 项；数织单文件 PWA（三个关卡集各 20 关）已做多轮真实截图验收。B 口径（多解）另立类型 `nonogram-multi`：pack-01 14 关 10×10、pack-02 24 关 12×12、pack-03 24 关 15×15（只采 mosaic，23 D1 / 1 D2）、pack-04 24 关 15×15（10 关 glyph/hanzi + 14 关 mosaic，22 D1 / 2 D2）；解数上限已放宽到 12，pack-04 首次收进 9 / 12 解关卡，前三个包的现存关卡仍为 2–8，按线索校验；10×10 追加 30 万种子零增量，12×12 供给稳定，15×15 非马赛克十族 30 万种子只出 10 关，故 pack-03 保留为全马赛克对照、不重出。F3（完成）：资产包导出与包间 diff 已落地，并用 `pack-02` / `pack-03` 两次真实发布演练验证保留/退役/新增迁移（diff 0 违规）与回滚字节一致；多解三包按增量口径补做 diff（`--additive`，新增 24/24、违规 0），详见 `docs/发布演练-多解-2026-12-02.md`；`pack-03` 因新题题材重复（52 warn）列为演练包暂不发布。门禁已补跨尺寸相似度告警（0.9，只 warn 不 block），三个数织包分别命中 9 / 23 / 52 warn；多解难度体检证明现有指标与难度不相关，已生成 12 关人工计时校准页与 CSV 分析器（尚无真人数据，暂不改分档）。详见 `STATUS.md`、`docs/F0-执行记录.md`、`docs/F1-执行记录.md`、`docs/发布演练-2026-12-02.md`、`docs/发布演练-推箱子-D4-2026-12-03.md`、`docs/发布演练-推箱子-D4-pack-05-2026-12-03.md`、`docs/发布演练-推箱子-D4-pack-06-2026-12-03.md`、`docs/发布演练-推箱子-D4-pack-07-2026-12-03.md`、`docs/发布演练-推箱子-D4-pack-08-2026-12-04.md`、`docs/发布演练-推箱子-D4-pack-09-2026-12-04.md`、`docs/多解数织-2026-12-02.md`、`docs/推箱子-扩量-2026-12-03.md`、`docs/推箱子-难度标定-2026-12-04.md`、`docs/推箱子-难度代理-2026-12-04.md`、`docs/集级门禁-2026-12-04.md`、`docs/推箱子-全量复核-2026-12-04.md`、`docs/发布演练-推箱子-D4-pack-10-2026-12-04.md`、`docs/发布演练-推箱子-D4-pack-11-2026-12-04.md`、`docs/发布清单.md`、`docs/推箱子-D5-门禁口径-2026-12-04.md`。
 
 三类谜题共用一条管线，但 oracle 按类型能力位走：数织/数独跑「传播证明唯一解 + 无猜 + 极小化」，推箱子这类搜索型只跑「最短推法计数」，无猜与极小化显式记 `applicable: false`。
 
@@ -60,6 +60,7 @@ node tools/rebuild-hashes.mjs                                         # 从 mani
 node tools/diff-pack.mjs dist/nonogram-pack-01 dist/nonogram-pack-02  # 真实发布 diff（--json / --selftest / --additive）
 node tools/drill-release.mjs                                         # 从 pack-01 + drill/pool-nonogram 装出 pack-02 并重算门禁
 node tools/verify-collection.mjs                                     # 全量复核：每个推箱子包跑 verify（--only 可挑包）
+node tools/shoot-pwa.mjs http://127.0.0.1:8123/app/sokoban.html out.png 1280 960 9  # 真实渲染截图（第 5 个参数是包下标）
 node tools/build-release-index.mjs                                   # 发布清单 dist/release.json + docs/发布清单.md（--check 复算）
 node tools/gate-collection.mjs                                       # 集级门禁：16 包 / 1 158 关一致性（block 即非零退出）
 node tools/summarize-sokoban-difficulty.mjs                          # 难度代理报告（读 manifest 的 nodes，可 --check 复算）
@@ -80,7 +81,7 @@ app/nonogram.html                     数织单文件 PWA（20 关，内联题�
 app/nonogram-multi.html               多解数织样板（四个包 86 关，按行/列线索判定，无答案内联）
 app/calibrate-multi.html              12 关人工计时校准页（计时/检查/放弃/CSV 导出，无答案内联）
 app/calibrate-sokoban.html            推箱子 12 关计时校准页（11×11 三箱，20→37 推七档，完成前隐藏最优）
-app/sokoban.html                      推箱子单文件 PWA（九包 772 关，含七个 100 关 D4 专包，内联题面与最优推法）
+app/sokoban.html                      推箱子单文件 PWA（十包 872 关，含八个 100 关 D4 专包，内联题面与最优推法）
 docs/screenshots/                     PWA 与校准页真实截图验收证据（数织 + 多解 + 推箱子 + 计时）
 dist/<pack_id>/                       资产包：bundle.json（题面 + metrics，不含答案）+ SHA256SUMS + README.txt
 ```
@@ -101,6 +102,7 @@ tools/           build-corpus / forge（check·verify·build）/ bench / probe-*
 ## 日期
 
 创建 2026-12-02，最后更新 2026-12-02。
+
 
 
 
