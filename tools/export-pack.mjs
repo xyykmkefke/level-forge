@@ -21,6 +21,13 @@ const puzzles = JSON.parse(readFileSync(join(packDir, 'puzzles.json'), 'utf8'));
 const manifest = JSON.parse(readFileSync(join(packDir, 'manifest.json'), 'utf8'));
 const report = existsSync(join(packDir, 'report.json')) ? JSON.parse(readFileSync(join(packDir, 'report.json'), 'utf8')) : null;
 
+// 顺序有讲究：export 会把 report 的门禁摘要写进 bundle。若先 export 再 check，bundle 里的 gate 是 null，
+// 而且再补 check 也不会自动更新 bundle，只能重导。这里直接拦下，避免发布面带着「无报告」的资产包出门。
+if (!report) {
+  console.error(`拒绝导出：${puzzles.pack_id} 缺 report.json。请先跑 node tools/forge.mjs check ${packDir} --write`);
+  process.exit(2);
+}
+
 // 答案默认不进发布包；只有显式 --with-answers 才附加，且单独标记
 const packNumber = String(puzzles.pack_id).split('-').pop();
 const answerPath = join(ROOT, 'answers', puzzles.type, `pack-${packNumber}.json`);

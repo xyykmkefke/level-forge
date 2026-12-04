@@ -198,6 +198,16 @@ for (const p of packs) {
     add("warn", `bundle-sums:${bundleId}`, "缺 SHA256SUMS");
   }
   if (bundle.answers || bundle.solutions) add("block", `bundle-leak:${bundleId}`, "bundle 里出现了答案字段");
+  // G15：资产包必须带出门禁摘要。先 export 后 check 会产出 gate:null 的包，发布面看起来「没结论」。
+  if (!bundle.gate) {
+    add("block", `bundle-gate-absent:${bundleId}`, "bundle 的 gate 是 null（先 export 后 check 的顺序错误），需 check --write 后重导");
+  } else if (p.report) {
+    const g = bundle.gate, s = p.report.summary;
+    if (g.block !== s.block || g.warn !== s.warn || (g.passed === true) !== (s.passed === true)) {
+      add("block", `bundle-gate-stale:${bundleId}`, `bundle 门禁 ${g.block}/${g.warn}/${g.passed} 与 report ${s.block}/${s.warn}/${s.passed} 不一致`);
+    }
+  }
+
 }
 
 // ---------- 汇总 ----------

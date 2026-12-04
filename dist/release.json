@@ -1,0 +1,341 @@
+{
+  "schema": "level-forge/release@1",
+  "packs": 17,
+  "release_levels": 1072,
+  "all_levels": 1258,
+  "surfaces": [
+    {
+      "type": "nonogram",
+      "role": "release",
+      "title": "数织（发布面第一种）",
+      "note": "主发布面，单文件 PWA 各收 20 关做样板",
+      "packs": [
+        {
+          "pack_id": "nonogram-pack-01",
+          "levels": 100,
+          "tiers": {
+            "D1": 92,
+            "D2": 8
+          },
+          "gate": {
+            "block": 0,
+            "warn": 9,
+            "info": 5,
+            "passed": true
+          },
+          "bundle_bytes": 150916,
+          "bundle_sha256": "1d9d496c66c448fcc43aa1b11f8da54da90df2845dd23266e987d33d85ff082b",
+          "exported": true,
+          "gate_in_bundle": true
+        },
+        {
+          "pack_id": "nonogram-pack-02",
+          "levels": 100,
+          "tiers": {
+            "D1": 98,
+            "D2": 2
+          },
+          "gate": {
+            "block": 0,
+            "warn": 23,
+            "info": 4,
+            "passed": true
+          },
+          "bundle_bytes": 164508,
+          "bundle_sha256": "468334ecaabec5eef897e3f858818a38b5920ab1731737d1239f37dde1641c0f",
+          "exported": true,
+          "gate_in_bundle": true
+        },
+        {
+          "pack_id": "nonogram-pack-03",
+          "levels": 100,
+          "tiers": {
+            "D1": 100
+          },
+          "gate": {
+            "block": 0,
+            "warn": 52,
+            "info": 4,
+            "passed": true
+          },
+          "bundle_bytes": 169198,
+          "bundle_sha256": "b66894516ed1a6984f3cdcd7e312be7856ba846c73e9919affc02f6a321fe7db",
+          "exported": true,
+          "gate_in_bundle": true
+        }
+      ],
+      "total_levels": 300
+    },
+    {
+      "type": "sokoban",
+      "role": "release",
+      "title": "推箱子（发布面第二种）",
+      "note": "全量进 PWA，D4 专包为难度主体",
+      "packs": [
+        {
+          "pack_id": "sokoban-pack-01",
+          "levels": 24,
+          "tiers": {
+            "D2": 8,
+            "D3": 16
+          },
+          "gate": {
+            "block": 0,
+            "warn": 1,
+            "info": 5,
+            "passed": true
+          },
+          "bundle_bytes": 19527,
+          "bundle_sha256": "9068d663a16372a1a820957ec57c551209b5675d2b8db28ebccb3c90ad5f23e9",
+          "exported": true,
+          "gate_in_bundle": true
+        },
+        {
+          "pack_id": "sokoban-pack-02",
+          "levels": 48,
+          "tiers": {
+            "D2": 20,
+            "D3": 28
+          },
+          "gate": {
+            "block": 0,
+            "warn": 0,
+            "info": 6,
+            "passed": true
+          },
+          "bundle_bytes": 38580,
+          "bundle_sha256": "b429b8b8eebdbab69bbcfe7f75e08394f23c59121c2fc53c60c9c324d340c5fb",
+          "exported": true,
+          "gate_in_bundle": true
+        },
+        {
+          "pack_id": "sokoban-pack-03",
+          "levels": 100,
+          "tiers": {
+            "D4": 100
+          },
+          "gate": {
+            "block": 0,
+            "warn": 0,
+            "info": 6,
+            "passed": true
+          },
+          "bundle_bytes": 81604,
+          "bundle_sha256": "002fa1af3e464eba331a9a21abdeab0742db778eeff98d95d9bbd66e27b018de",
+          "exported": true,
+          "gate_in_bundle": true
+        },
+        {
+          "pack_id": "sokoban-pack-05",
+          "levels": 100,
+          "tiers": {
+            "D4": 100
+          },
+          "gate": {
+            "block": 0,
+            "warn": 0,
+            "info": 6,
+            "passed": true
+          },
+          "bundle_bytes": 81598,
+          "bundle_sha256": "5ac3e3c4237eb1be67fd22f83c9dd0bb170cfe242ab408f44f50450f042bc08e",
+          "exported": true,
+          "gate_in_bundle": true
+        },
+        {
+          "pack_id": "sokoban-pack-06",
+          "levels": 100,
+          "tiers": {
+            "D4": 100
+          },
+          "gate": {
+            "block": 0,
+            "warn": 0,
+            "info": 6,
+            "passed": true
+          },
+          "bundle_bytes": 81610,
+          "bundle_sha256": "037c71affc43ef41c974ed68c47fe093820a17f739f997bfc963787e91ee8e6c",
+          "exported": true,
+          "gate_in_bundle": true
+        },
+        {
+          "pack_id": "sokoban-pack-07",
+          "levels": 100,
+          "tiers": {
+            "D4": 100
+          },
+          "gate": {
+            "block": 0,
+            "warn": 0,
+            "info": 6,
+            "passed": true
+          },
+          "bundle_bytes": 81598,
+          "bundle_sha256": "d2e2b4ae9b2462a7b74fa7e99a1c8c9d617f0ae8c7050163a1351f5f7a839861",
+          "exported": true,
+          "gate_in_bundle": true
+        },
+        {
+          "pack_id": "sokoban-pack-08",
+          "levels": 100,
+          "tiers": {
+            "D4": 100
+          },
+          "gate": {
+            "block": 0,
+            "warn": 0,
+            "info": 6,
+            "passed": true
+          },
+          "bundle_bytes": 81613,
+          "bundle_sha256": "cbeb5cb1013be7d0b8ce276b9c30a9b907910905e456b05ce8b0ff31f08d4534",
+          "exported": true,
+          "gate_in_bundle": true
+        },
+        {
+          "pack_id": "sokoban-pack-09",
+          "levels": 100,
+          "tiers": {
+            "D4": 100
+          },
+          "gate": {
+            "block": 0,
+            "warn": 0,
+            "info": 6,
+            "passed": true
+          },
+          "bundle_bytes": 81600,
+          "bundle_sha256": "83ed71b1e805d1e9443ac57f2514ac72b7c3c789d96b3a813ed99b6b8203cc5d",
+          "exported": true,
+          "gate_in_bundle": true
+        },
+        {
+          "pack_id": "sokoban-pack-10",
+          "levels": 100,
+          "tiers": {
+            "D4": 100
+          },
+          "gate": {
+            "block": 0,
+            "warn": 0,
+            "info": 6,
+            "passed": true
+          },
+          "bundle_bytes": 81608,
+          "bundle_sha256": "8f454f2876910c2eb0e66446a8bdcc8ac00490e2f6b5f6fc73e456fd62fc1101",
+          "exported": true,
+          "gate_in_bundle": true
+        }
+      ],
+      "total_levels": 772
+    },
+    {
+      "type": "nonogram-multi",
+      "role": "candidate",
+      "title": "数织多解（B 口径）",
+      "note": "按线索校验判通关，不承诺 D 档",
+      "packs": [
+        {
+          "pack_id": "nonogram-multi-pack-01",
+          "levels": 14,
+          "tiers": {
+            "D1": 14
+          },
+          "gate": {
+            "block": 0,
+            "warn": 0,
+            "info": 6,
+            "passed": true
+          },
+          "bundle_bytes": 39328,
+          "bundle_sha256": "ff5abdd143d7d8079346b6b24a3d54e935fea1dc632a4050e7e5846f3f12ad16",
+          "exported": true,
+          "gate_in_bundle": true
+        },
+        {
+          "pack_id": "nonogram-multi-pack-02",
+          "levels": 24,
+          "tiers": {
+            "D1": 24
+          },
+          "gate": {
+            "block": 0,
+            "warn": 0,
+            "info": 6,
+            "passed": true
+          },
+          "bundle_bytes": 85015,
+          "bundle_sha256": "6b29b77f36c159cfaebc4c1963b6c4fd19d1162e0c98ba943de5b691c3bf5060",
+          "exported": true,
+          "gate_in_bundle": true
+        },
+        {
+          "pack_id": "nonogram-multi-pack-03",
+          "levels": 24,
+          "tiers": {
+            "D1": 23,
+            "D2": 1
+          },
+          "gate": {
+            "block": 0,
+            "warn": 0,
+            "info": 6,
+            "passed": true
+          },
+          "bundle_bytes": 116836,
+          "bundle_sha256": "2bbe95ebbc957b5a6d9b25888f8556c2548bd2dfce00dd4f0395cdc6ba25e718",
+          "exported": true,
+          "gate_in_bundle": true
+        },
+        {
+          "pack_id": "nonogram-multi-pack-04",
+          "levels": 24,
+          "tiers": {
+            "D1": 22,
+            "D2": 2
+          },
+          "gate": {
+            "block": 0,
+            "warn": 0,
+            "info": 6,
+            "passed": true
+          },
+          "bundle_bytes": 116349,
+          "bundle_sha256": "180b5f0400ac0abdd62962e1eb5350a94b917484bfffc50817088129e320469a",
+          "exported": true,
+          "gate_in_bundle": true
+        }
+      ],
+      "total_levels": 86
+    },
+    {
+      "type": "sudoku",
+      "role": "baseline",
+      "title": "数独（仅基线）",
+      "note": "不打包发布",
+      "packs": [
+        {
+          "pack_id": "sudoku-pack-01",
+          "levels": 100,
+          "tiers": {
+            "D2": 26,
+            "D3": 68,
+            "D4": 6
+          },
+          "gate": {
+            "block": 0,
+            "warn": 0,
+            "info": 6,
+            "passed": true
+          },
+          "bundle_bytes": 135863,
+          "bundle_sha256": "2815fa58fc7aa98e0ad5a3cd1fe64335cebef4756aff7610952aa345d2229d40",
+          "exported": true,
+          "gate_in_bundle": true
+        }
+      ],
+      "total_levels": 100
+    }
+  ]
+}

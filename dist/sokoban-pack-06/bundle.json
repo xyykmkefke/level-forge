@@ -5,7 +5,12 @@
   "ruleset_hash": "sha256:25e4e0b2e9f3b6c9c8a25cc5b2217fb3ee8f3b3c418810dd91090a76d7fcf3e6",
   "solver_version": "sokoban-solver/0.2.0",
   "level_count": 100,
-  "gate": null,
+  "gate": {
+    "block": 0,
+    "warn": 0,
+    "info": 6,
+    "passed": true
+  },
   "manifest": {
     "pack_id": "sokoban-pack-06",
     "type": "sokoban",
