@@ -21,10 +21,12 @@
     "rebuild:hashes": "node tools/rebuild-hashes.mjs",
     "pwa:sokoban": "node tools/build-sokoban-pwa.mjs",
     "gate:collection": "node tools/gate-collection.mjs",
+    "verify:all": "node tools/verify-collection.mjs",
     "report:sokoban-difficulty": "node tools/summarize-sokoban-difficulty.mjs"
   },
   "engines": {
     "node": ">=22"
   }
 }
+
 
