@@ -19,9 +19,12 @@
     "calibrate:analyze": "node tools/analyze-calibration.mjs",
     "check:hashes": "node tools/rebuild-hashes.mjs --check",
     "rebuild:hashes": "node tools/rebuild-hashes.mjs",
-    "pwa:sokoban": "node tools/build-sokoban-pwa.mjs"
+    "pwa:sokoban": "node tools/build-sokoban-pwa.mjs",
+    "gate:collection": "node tools/gate-collection.mjs",
+    "report:sokoban-difficulty": "node tools/summarize-sokoban-difficulty.mjs"
   },
   "engines": {
     "node": ">=22"
   }
 }
+
