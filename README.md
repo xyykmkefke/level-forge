@@ -37,6 +37,8 @@ node tools/build-corpus.mjs sokoban --count 48 --pack 02 --sizes 10,11 --seed-ba
 node tools/build-corpus.mjs sokoban --count 24 --pack 03 --sizes 11 --min-pushes 25 --seed-base 400000  # D4 样本包（唯一最短解供给稀疏）
 node tools/build-sokoban-d4.mjs --pack 03 --target 24 --min 25 --budget 2400 --seed-offset 20001  # 高推力可续跑：每接受一关落盘，续跑换种子段
 node tools/build-sokoban-d4.mjs --pack 04 --target 24 --min 41 --gen-min 34 --seed-prefix d4-11-34 --seed-offset 0  # D5：低门槛生成、只收 ≥41 推
+node tools/build-calibrate-sokoban.mjs                               # 推箱子计时校准页（12 关固定抽样）+ 样本清单
+node tools/analyze-calibration-sokoban.mjs docs/calibration/*.csv    # 汇总真人计时，判断 D4 边界是否站得住
 node tools/probe-sokoban-d4.mjs --count 40 --min 25 --budget 300                       # 高推力供给探测
 node tools/probe-sokoban-d4.mjs --count 30 --min 38 --budget 600 --judge               # 加唯一最短解复核
 node tools/export-pack.mjs levels/nonogram/pack-01                   # 导出资产包（dist/<pack_id>/bundle.json + SHA256SUMS）
@@ -69,11 +71,13 @@ levels/<type>/pack-XX/curve.csv       关卡序号 → 档位 → 三指标
 levels/<type>/pack-XX/report.json     门禁报告（block / warn / info）
 answers/<type>/pack-XX.json           答案，仅本地校验用，不进发布包
 index/solution-hashes.json            跨包解哈希索引（查重用）
+levels/calibration/                   难度标定样本清单（12 关 11×11 三箱，20→37 推七档）
 app/nonogram.html                     数织单文件 PWA（20 关，内联题面与答案，私有 dogfood）
 app/nonogram-multi.html               多解数织样板（四个包 86 关，按行/列线索判定，无答案内联）
 app/calibrate-multi.html              12 关人工计时校准页（计时/检查/放弃/CSV 导出，无答案内联）
+app/calibrate-sokoban.html            推箱子 12 关计时校准页（11×11 三箱，20→37 推七档，完成前隐藏最优）
 app/sokoban.html                      推箱子单文件 PWA（七包 572 关，含五个 100 关 D4 专包，内联题面与最优推法）
-docs/screenshots/                     PWA 真实截图验收证据（数织 + 多解 + 推箱子）
+docs/screenshots/                     PWA 与校准页真实截图验收证据（数织 + 多解 + 推箱子 + 计时）
 dist/<pack_id>/                       资产包：bundle.json（题面 + metrics，不含答案）+ SHA256SUMS + README.txt
 ```
 
@@ -82,7 +86,7 @@ dist/<pack_id>/                       资产包：bundle.json（题面 + metrics
 ```
 src/core/        hash / rng / difficulty / contract / oracle / gate / manifest / similarity
 src/types/       nonogram（含参数化图案库）/ sudoku（基线）/ sokoban（搜索型：推箱 BFS + 反向拉箱生成 + 五种底板模板）
-tools/           build-corpus / forge（check·verify·build）/ bench / probe-sokoban-hard / probe-rate / probe-templates / sweep-sokoban
+tools/           build-corpus / forge（check·verify·build）/ bench / probe-* / sweep-sokoban / build-calibrate-sokoban / analyze-calibration*
 ```
 
 ## 参考来源
@@ -93,6 +97,9 @@ tools/           build-corpus / forge（check·verify·build）/ bench / probe-s
 ## 日期
 
 创建 2026-12-02，最后更新 2026-12-02。
+
+
+
 
 
 
