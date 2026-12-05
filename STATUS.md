@@ -1,6 +1,6 @@
 - 状态:进行中
 - 创建日期:2026-12-02
-- 最后更新:2026-12-05
+- 最后更新:2026-12-06
 - 一句话说明:把谜题塞进「生成 → 唯一解 → 无猜 → 极小化 → 难度 → 资产包 → 集级门禁」同一条管线，输出可复算的关卡资产与发行结论。
 
 ## 阶段进度
@@ -44,6 +44,8 @@
 - 曲线表修正（2026-12-05）：推箱子包的 `curve.csv` 此前套用数织表头，`rounds/backtracks` 恒为 0，曲线读不出任何难度信息。现 `curveCsv(levels, type)` 按题型选列，推箱子输出 `pushes,boxes,nodes`；新增 `tools/rebuild-curves.mjs`（只处理推箱子，`--check` 可复算），集级门禁加 G16（curve 行数须等于 manifest 关数、推箱子表头必须含 `pushes/boxes/nodes`）。11 个推箱子包曲线已重写，资产包哈希不受影响（bundle 不含 curve.csv）。
 - 生成器跨包去重（2026-12-05）：`build-sokoban-d4.mjs` 原先只做包内去重，`pack-12` 第 4 关与 `pack-07` 第 32 关撞成同一解（hash 与 metrics 全等），被集级门禁拦下。现启动时把其它包 `manifest.solution_hash` 并入 `globalHashes`，日志打印并入条数。
 - 缺陷复盘 `docs/管线缺陷-2026-12-05.md`：记三条真缺陷（跨包不去重、停任务后旧进程仍写导致两实例交叉写坏某包、曲线表头错配）与修法，并记下 `sokoban.hashSolution` 哈希的是初始盘面这个坑（重算哈希必须传 `{board, plan}`）。
+- 深区研究样包 `levels/sokoban/research/deep-34`（`sokoban-deep-34`）：8 关，全 D4，推数 34/34/34/35/36/36/39/40，`forge check` `0/0/6` PASS、`verify` 8 关 0 问题。**研究线，不发布、不导资产包、不进 PWA**（PWA 只扫一级包目录，集级门禁仍为 19 包 / 1 458 关）。生成器新增 `--max`（`min=34` 直采不卡上限会混进 41+ 的 D5）；7 路并行实测约 0.15 关/分钟，推翻「4 路并行、100 关 1.5 小时」的估算，见 `docs/推箱子-深区供给-2026-12-05.md` 第 3 节。
+- 校准判据干跑 `docs/校准判据干跑-2026-12-06.md`：用合成分布（`tools/synth-calibration-sokoban.mjs`，rise / flat 两模型）验证 `analyze-calibration-sokoban.mjs` 的判别方向。原判据（边界线性斜率 / 全程）会把真同向数据判死（0.17），逐版推到 v4：分段回归结点 25，`b₂/b₁ ≥ 0.5`；rise 4 个 seed 得 0.71–0.86 全通过，flat 得 0.01 / 0.07 / −0.01 全拒绝。真人数据仍 0，结论只证明判据可用，不证明 D4 下沿真实成立。
 
 ## 已知缺口
 

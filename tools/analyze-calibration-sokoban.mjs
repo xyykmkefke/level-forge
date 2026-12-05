@@ -113,11 +113,50 @@ const monotone = steps.filter((s) => s.up).length;
 const d3 = bucketStats.find((x) => x.pushes === 23);
 const d4 = bucketStats.find((x) => x.pushes === 25);
 const boundaryRatio = d3 && d4 && d3.seconds_median_all ? Number((d4.seconds_median_all / d3.seconds_median_all).toFixed(2)) : null;
-// 23→25 只差 2 推，用绝对倍数判边界不公平；改成「每多 1 推涨多少秒」，与全程斜率比。
+// 23→25 只差 2 推，用绝对倍数判边界不公平。判据 v2：用「每多 1 推的增长倍率」
+// 而不是全程线性斜率——时长随推数是指数级涨的，拿浅区的线性斜率当基准会把真数据判死
+// （合成 rise 模型实测 boundary_slope_ratio=0.17 被误拒）。这里取相邻档的几何增长率：
+//   g = (T_hi / T_lo) ^ (1 / Δ推)
+// 边界 23→25 的 g 与其余相邻档 g 的中位比 ≥ 0.6 即视为边界未塌陷。
 const lo = bucketStats[0], hi = bucketStats[bucketStats.length - 1];
 const slopeOverall = hi.pushes > lo.pushes ? (hi.seconds_median_all - lo.seconds_median_all) / (hi.pushes - lo.pushes) : 0;
 const boundarySlope = d3 && d4 ? (d4.seconds_median_all - d3.seconds_median_all) / 2 : 0;
 const boundarySlopeRatio = slopeOverall ? Number((boundarySlope / slopeOverall).toFixed(2)) : null;
+const growth = steps.map((s, i) => {
+  const a = bucketStats[i], b = bucketStats[i + 1];
+  return a.seconds_median_all > 0 ? { from: a.pushes, to: b.pushes, g: Number(Math.pow(b.seconds_median_all / a.seconds_median_all, 1 / (b.pushes - a.pushes)).toFixed(3)) } : null;
+}).filter(Boolean);
+const boundaryGrowth = growth.find((x) => x.from === 23 && x.to === 25) || null;
+const others = growth.filter((x) => !(x.from === 23 && x.to === 25)).map((x) => x.g);
+const medianGrowth = median(others);
+const boundaryGrowthRatio = boundaryGrowth && medianGrowth ? Number((boundaryGrowth.g / medianGrowth).toFixed(2)) : null;
+// 更稳的判据：整段量表上对 ln(中位秒) 做最小二乘，得每推的对数斜率 β；
+// 边界局部对数斜率 / β 就是「23→25 这段吃到的增速占全程每推增速的几成」。
+// 与增长倍率中位比不同，它不受指数曲率影响（rise 模型实测 0.92 vs 理论 1.0）。
+const fitPush = bucketStats.map((x) => x.pushes);
+const fitLog = bucketStats.map((x) => Math.log(Math.max(1, x.seconds_median_all)));
+const mX = fitPush.reduce((a, b) => a + b, 0) / fitPush.length;
+const mY = fitLog.reduce((a, b) => a + b, 0) / fitLog.length;
+let numXY = 0, denXX = 0;
+for (let i = 0; i < fitPush.length; i++) { numXY += (fitPush[i] - mX) * (fitLog[i] - mY); denXX += (fitPush[i] - mX) ** 2; }
+const beta = denXX ? numXY / denXX : 0;
+// 判据 v2：以 25 推为结点的分段对数线性回归（用逐条通关记录，不用档中位数，
+// 后者在 6 人样本下抖动大到能把 rise 模型判成 0.49）。ln(秒) = a + b1·min(推,25) + b2·max(0,推-25)，
+// 边界是否塌陷看 b2 / b1：塌陷意味着过了 25 推每多 1 推几乎不再多花时间。
+const fitRows = passRows.length >= 8 ? passRows : rows;
+let s11 = 0, s12 = 0, s22 = 0, s1y = 0, s2y = 0, n = 0;
+for (const r of fitRows) {
+  const x1 = Math.min(r.best, 25);
+  const x2 = Math.max(0, r.best - 25);
+  const y = Math.log(Math.max(1, r.seconds));
+  s11 += x1 * x1; s12 += x1 * x2; s22 += x2 * x2; s1y += x1 * y; s2y += x2 * y; n++;
+}
+const det = s11 * s22 - s12 * s12;
+const b1 = det ? (s1y * s22 - s2y * s12) / det : 0;
+const b2 = det ? (s2y * s11 - s1y * s12) / det : 0;
+const refSlope = b1;
+const boundaryLocalSlope = b2;
+const boundaryLogIndex = b1 ? Number((b2 / b1).toFixed(2)) : null;
 
 const perLevel = [...new Set(rows.map((r) => r.id))].sort().map((id) => {
   const rs = rows.filter((r) => r.id === id);
@@ -132,11 +171,11 @@ const perLevel = [...new Set(rows.map((r) => r.id))].sort().map((id) => {
 });
 
 const enough = participants.length >= 5;
-const usable = monotone === steps.length && (rhoAll ?? 0) >= 0.5 && (boundarySlopeRatio ?? 0) >= 0.5;
+const usable = monotone === steps.length && (rhoAll ?? 0) >= 0.5 && (boundaryLogIndex ?? 0) >= 0.5;
 const verdict = enough
   ? (usable
     ? '按最优推数分档与真人时长同向：每多 1 推的时长增速在 23→25 边界处未塌陷，D4 下沿 25 推可保留；40 推以上（D5）仍缺数据。'
-    : '分档与真人时长未形成稳定单调，或不满足 25 推边界增速，不建议继续按 25/40 推硬切 D4；先补样本，或改为「推数 + 步/推比」复合分档。')
+    : '分档与真人时长未形成稳定单调，或 23→25 的每推增长倍率明显低于其余档（边界塌陷），不建议继续按 25/40 推硬切 D4；先补样本，或改为「推数 + 步/推比」复合分档。')
   : `参与者 ${participants.length} 人 < 5，仅作方向性参考，不据此改阈值。`;
 
 const report = {
@@ -156,6 +195,13 @@ const report = {
   monotone_pairs: `${monotone}/${steps.length}`,
   d4_boundary_ratio: boundaryRatio,
   boundary_slope_ratio: boundarySlopeRatio,
+  adjacent_growth: growth,
+  boundary_growth: boundaryGrowth,
+  boundary_growth_ratio: boundaryGrowthRatio,
+  log_slope_per_push: Number(beta.toFixed(4)),
+  boundary_log_index: boundaryLogIndex,
+  piecewise_slope_before25: Number(b1.toFixed(4)),
+  piecewise_slope_after25: Number(b2.toFixed(4)),
   seconds_per_push_overall: Number(slopeOverall.toFixed(2)),
   per_level: perLevel,
   verdict,
@@ -168,6 +214,7 @@ const md = `# 推箱子计时校准报告（${new Date().toISOString().slice(0, 
 - 量表：11×11 三箱，20 / 23 / 25 / 28 / 31 / 34 / 37 推各 2 关
 - Spearman ρ(最优推数, 秒) = ${rhoAll ?? '—'}（仅通关 ${rhoPass ?? '—'}）
 - 相邻档递增 ${monotone}/${steps.length}；D4 下沿 / D3 顶 中位时长比 = ${boundaryRatio ?? '—'}
+- 分段回归（结点 25 推）每推对数斜率：25 前 ${b1.toFixed(3)}、25 后 ${b2.toFixed(3)}，比值 ${boundaryLogIndex ?? '—'}（判据 v2，≥0.5 视为边界未塌陷）
 
 **${verdict}**
 

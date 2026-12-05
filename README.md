@@ -44,6 +44,7 @@ node tools/probe-sokoban-d4.mjs --min 34 --judge --seed-offset 1000  # 深区供
 node tools/build-sokoban-d4.mjs --pack 94 --target 6 --min 34 --max 40 --seed-offset 70001  # 深区产关：min/max 双卡，防混 D5
 node tools/build-calibrate-sokoban.mjs                               # 推箱子计时校准页（12 关固定抽样）+ 样本清单
 node tools/analyze-calibration-sokoban.mjs docs/calibration/*.csv    # 汇总真人计时，判断 D4 边界是否站得住
+node tools/synth-calibration-sokoban.mjs --model rise --out reports/synth-rise  # 无真人时先干跑判据（--model flat 造塌陷对照）
 node tools/probe-sokoban-d4.mjs --count 40 --min 25 --budget 300                       # 高推力供给探测
 node tools/probe-sokoban-d4.mjs --count 30 --min 38 --budget 600 --judge               # 加唯一最短解复核
 node tools/export-pack.mjs levels/nonogram/pack-01                   # 导出资产包（dist/<pack_id>/bundle.json + SHA256SUMS）

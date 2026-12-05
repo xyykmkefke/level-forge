@@ -24,13 +24,10 @@
     "verify:all": "node tools/verify-collection.mjs",
     "release:index": "node tools/build-release-index.mjs",
     "report:sokoban-difficulty": "node tools/summarize-sokoban-difficulty.mjs",
-    "report:sokoban-supply": "node tools/summarize-sokoban-supply.mjs"
+    "report:sokoban-supply": "node tools/summarize-sokoban-supply.mjs",
+    "report:calibration:synth": "node tools/synth-calibration-sokoban.mjs --model rise --out reports/synth-rise && node tools/analyze-calibration-sokoban.mjs reports/synth-rise"
   },
   "engines": {
     "node": ">=22"
   }
 }
-
-
-
-
