@@ -15,6 +15,8 @@ const budgetMs = Number(arg('budget', 300)) * 1000;
 const template = arg('template', 'double');
 const wallDensity = Number(arg('wall-density', 0.14));
 const withJudge = process.argv.includes('--judge');
+// 同参数重复采样要换种子段，否则跑的是同一批盘
+const seedOffset = Number(arg('seed-offset', 0));
 const started = Date.now();
 const rows = Number(arg('rows', 11));
 const cols = Number(arg('cols', 11));
@@ -25,8 +27,8 @@ let tried = 0;
 while (tried < count && Date.now() - started < budgetMs) {
   // 11×11 三箱沿用旧种子格式，保证 d4-11-34-* 这类已记录的种子段可复现
   const seed = rows === 11 && cols === 11 && boxes === 3
-    ? `d4-11-${minPushes}-${tried}`
-    : `d4-${rows}x${cols}-b${boxes}-${minPushes}-${tried}`;
+    ? `d4-11-${minPushes}-${seedOffset + tried}`
+    : `d4-${rows}x${cols}-b${boxes}-${minPushes}-${seedOffset + tried}`;
   tried++;
   const g = generate({
     seed,
@@ -74,3 +76,4 @@ console.log(JSON.stringify({
   maxPushes: accepted.length ? Math.max(...accepted.map((a) => a.pushes)) : 0,
   ms: Date.now() - started,
 }, null, 2));
+
