@@ -73,10 +73,17 @@ if (partial.length) {
 lines.push("");
 lines.push("## 3 读法");
 lines.push("");
-lines.push(`- 25–27 推占 ${share(totals["25–27"])}%，28–30 占 ${share(totals["28–30"])}%，31–33 占 ${share(totals["31–33"])}%，34+ 只占 ${share(totals["34+"])}%。`);
-lines.push("- 生成器只卡「≥25 推」这个下界，不偏向深区，所以分桶形状主要由搜索空间决定：浅区本来就宽，深区本来就窄。");
-lines.push("- 由此得到的操作含义：想补「真难」的关，靠多开包效率很低；提高深区占比只能靠调模板/尺寸（11×11 三箱以外），或者接受 34+ 长期稀缺，把 D4 的发布叙事压在中浅区。");
-lines.push("- 另一个可量化信号是接受率：`pack-09` 29.6%、`pack-10` 约 31%、`pack-11` 的 `53001` 段 18.8%。同样的门槛与尺寸下掉到一半，说明可采的种子在被逐步吃掉，继续加包的单关成本在上升。");
+const rangeOf = (k) => {
+  const v = rows.map((r) => r[k]);
+  return `${Math.min(...v)}–${Math.max(...v)}`;
+};
+const deepShare = rows.map((r) => (100 * r["34+"]) / r.d4);
+const medians = [...new Set(rows.map((r) => r.median))];
+lines.push(`- **结构是稳定的，不是崩的。** ${rows.length} 个满包的推数分桶几乎一模一样：25–27 推 ${rangeOf("25–27")} 关、28–30 推 ${rangeOf("28–30")}、31–33 推 ${rangeOf("31–33")}、34+ 推 ${rangeOf("34+")}，中位数${medians.length === 1 ? `全为 ${medians[0]}` : `落在 ${Math.min(...medians)}–${Math.max(...medians)}`} 推。合计 ${total} 关：25–27 占 ${share(totals["25–27"])}%、28–30 占 ${share(totals["28–30"])}%、31–33 占 ${share(totals["31–33"])}%、34+ 占 ${share(totals["34+"])}%。`);
+lines.push(`- 所以「供给在变薄」如果指「深区关卡越来越少」，数据不支持：34+ 每包占比一直在 ${Math.min(...deepShare).toFixed(1)}%–${Math.max(...deepShare).toFixed(1)}% 这个窄带里抖，新包和最早的 \`pack-03\` 没有系统性差别。`);
+lines.push("- **真正在变贵的是「每关要试多少次」。** 同样的门槛、同样的 11×11 三箱，各段接受率可以从 67%（`pack-12` 的 `62001` 段 24 次收 16 关）掉到个位数（同包 `59001` 段 40 分钟内只出 5 关）。差别几乎全在种子段，不在门槛。");
+lines.push("- 操作含义：继续加包可行，但预算要按 20–30% 的长期接受率估，并且必须接受单段方差；想提高「真难」关的绝对量，靠加包不划算（每包稳定只有 5–8 关 34+），得换模板或尺寸。");
+lines.push("- 产关节奏上，多进程并行 + 合并去重比单进程串行有效得多：`pack-12` 的 25 关来自 4 个 staging 包并行（每个 8 关）加一次合并，合并时用 0.8 相似度与解哈希统一去重；生成端加 `--ref 12` 直接避开目标包已有盘后，合并被挡掉的比例从 48 关里丢 26 关降到 48 关里丢 2 关。");
 lines.push("");
 lines.push("生成：`node tools/summarize-sokoban-supply.mjs`（`--check` 只比对不写盘）。");
 lines.push("");

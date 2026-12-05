@@ -1,8 +1,8 @@
 {
   "schema": "level-forge/release@1",
-  "packs": 18,
-  "release_levels": 1172,
-  "all_levels": 1358,
+  "packs": 19,
+  "release_levels": 1272,
+  "all_levels": 1458,
   "surfaces": [
     {
       "type": "nonogram",
@@ -243,9 +243,26 @@
           "bundle_sha256": "38d4ea9d692e8a821697020178eff57f6cac67db54ae2f21a5c4889b36bd86fe",
           "exported": true,
           "gate_in_bundle": true
+        },
+        {
+          "pack_id": "sokoban-pack-12",
+          "levels": 100,
+          "tiers": {
+            "D4": 100
+          },
+          "gate": {
+            "block": 0,
+            "warn": 0,
+            "info": 6,
+            "passed": true
+          },
+          "bundle_bytes": 81610,
+          "bundle_sha256": "fc9f6a7caf6212bd487b946e7b5c85368ccf08c724169111c8b4ed90edad8aab",
+          "exported": true,
+          "gate_in_bundle": true
         }
       ],
-      "total_levels": 872
+      "total_levels": 972
     },
     {
       "type": "nonogram-multi",

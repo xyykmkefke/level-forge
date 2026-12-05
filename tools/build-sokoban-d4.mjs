@@ -72,6 +72,30 @@ for (const d of fs.readdirSync(sokDir)) {
 }
 console.log(`跨包去重：并入 ${globalHashes.size - hashes.size} 条他包解哈希`);
 
+// 参照包去重：staging 并行产关时看不到目标包已有的盘，合并阶段会有一半被相似度挡掉。
+// --ref 12,11 直接把参照包的指纹与解哈希并进判据，边生成边避开，省掉合并时的浪费。
+const refList = String(arg('ref', '')).split(',').filter(Boolean).map((s) => s.padStart(2, '0'));
+let refPrints = 0;
+for (const no of refList) {
+  const dir = path.join(sokDir, `pack-${no}`);
+  const mfPath = path.join(dir, 'manifest.json');
+  const anPath = path.join(ROOT, 'answers', 'sokoban', `pack-${no}.json`);
+  if (!fs.existsSync(mfPath) || !fs.existsSync(anPath)) continue;
+  const mf = JSON.parse(fs.readFileSync(mfPath, 'utf8'));
+  const an = JSON.parse(fs.readFileSync(anPath, 'utf8'));
+  const pz = JSON.parse(fs.readFileSync(path.join(dir, 'puzzles.json'), 'utf8'));
+  for (const lv of mf.levels || []) {
+    if (lv.solution_hash) globalHashes.add(lv.solution_hash);
+    const map = pz.levels.find((x) => x.level_id === lv.level_id)?.map;
+    const ans = an[lv.level_id];
+    if (map && ans?.plan) {
+      prints.push({ fp: sokoban.fingerprint({ board: map, plan: ans.plan }) });
+      refPrints++;
+    }
+  }
+}
+if (refList.length) console.log(`参照包 ${refList.join('/')}：并入 ${refPrints} 条指纹用于避开`);
+
 function similarity(a, b) {
   if (a.length !== b.length) return 0;
   let same = 0;
