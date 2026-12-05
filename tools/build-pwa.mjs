@@ -61,9 +61,16 @@ function samplePack(packDir, answerPath, multi = false) {
   };
 }
 
+// 只收 registry 里给了对应 status 的包：数织发布面只认 release，多解只认 candidate。
+// 这样「演练包」不会因为目录还在就被顺手打进发布 PWA。
+const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels', 'registry.json'), 'utf8'));
+const WANT_STATUS = MULTI ? 'candidate' : 'release';
+const statusOf = new Map(registry.packs.map((e) => [`${e.type}/${path.basename(e.path)}`, e.status]));
 const packs = [];
 for (const name of fs.readdirSync(path.join(ROOT, 'levels', TYPE_DIR))) {
   if (!/^pack-\d+$/.test(name)) continue;
+  const status = statusOf.get(`${TYPE_DIR}/${name}`);
+  if (status !== WANT_STATUS) { console.error(`跳过 ${TYPE_DIR}/${name}：status=${status || '未登记'}，本页只收 ${WANT_STATUS}`); continue; }
   const packDir = path.join(ROOT, 'levels', TYPE_DIR, name, 'puzzles.json');
   const answerPath = path.join(ROOT, 'answers', TYPE_DIR, name + '.json');
   if (!fs.existsSync(packDir)) continue;

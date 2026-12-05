@@ -1,17 +1,36 @@
 {
-  "schema": "level-forge/release@1",
-  "packs": 19,
-  "release_levels": 1272,
-  "all_levels": 1458,
+  "schema": "level-forge/release@2",
+  "registry": "levels/registry.json",
+  "statuses": {
+    "release": 13,
+    "candidate": 4,
+    "baseline": 1,
+    "research": 3
+  },
+  "packs": 21,
+  "total_levels": 1467,
+  "release_levels": 1172,
+  "research_levels": 109,
+  "levels_by_status": {
+    "release": 1172,
+    "candidate": 86,
+    "baseline": 100,
+    "research": 109
+  },
   "surfaces": [
     {
+      "key": "release-nonogram",
+      "status": "release",
       "type": "nonogram",
-      "role": "release",
       "title": "数织（发布面第一种）",
       "note": "主发布面，单文件 PWA 各收 20 关做样板",
       "packs": [
         {
           "pack_id": "nonogram-pack-01",
+          "type": "nonogram",
+          "path": "levels/nonogram/pack-01",
+          "status": "release",
+          "note": "发布面数织第一包",
           "levels": 100,
           "tiers": {
             "D1": 92,
@@ -30,6 +49,10 @@
         },
         {
           "pack_id": "nonogram-pack-02",
+          "type": "nonogram",
+          "path": "levels/nonogram/pack-02",
+          "status": "release",
+          "note": "发布面数织第二包",
           "levels": 100,
           "tiers": {
             "D1": 98,
@@ -45,35 +68,23 @@
           "bundle_sha256": "468334ecaabec5eef897e3f858818a38b5920ab1731737d1239f37dde1641c0f",
           "exported": true,
           "gate_in_bundle": true
-        },
-        {
-          "pack_id": "nonogram-pack-03",
-          "levels": 100,
-          "tiers": {
-            "D1": 100
-          },
-          "gate": {
-            "block": 0,
-            "warn": 52,
-            "info": 4,
-            "passed": true
-          },
-          "bundle_bytes": 169198,
-          "bundle_sha256": "b66894516ed1a6984f3cdcd7e312be7856ba846c73e9919affc02f6a321fe7db",
-          "exported": true,
-          "gate_in_bundle": true
         }
       ],
-      "total_levels": 300
+      "total_levels": 200
     },
     {
+      "key": "release-sokoban",
+      "status": "release",
       "type": "sokoban",
-      "role": "release",
       "title": "推箱子（发布面第二种）",
       "note": "全量进 PWA，D4 专包为难度主体",
       "packs": [
         {
           "pack_id": "sokoban-pack-01",
+          "type": "sokoban",
+          "path": "levels/sokoban/pack-01",
+          "status": "release",
+          "note": "D2/D3 基线包，1 条难度曲线 warn 已接受",
           "levels": 24,
           "tiers": {
             "D2": 8,
@@ -92,6 +103,10 @@
         },
         {
           "pack_id": "sokoban-pack-02",
+          "type": "sokoban",
+          "path": "levels/sokoban/pack-02",
+          "status": "release",
+          "note": "10×10 两箱 + 11×11 三箱",
           "levels": 48,
           "tiers": {
             "D2": 20,
@@ -110,6 +125,10 @@
         },
         {
           "pack_id": "sokoban-pack-03",
+          "type": "sokoban",
+          "path": "levels/sokoban/pack-03",
+          "status": "release",
+          "note": "第一个 D4 专包",
           "levels": 100,
           "tiers": {
             "D4": 100
@@ -127,6 +146,10 @@
         },
         {
           "pack_id": "sokoban-pack-05",
+          "type": "sokoban",
+          "path": "levels/sokoban/pack-05",
+          "status": "release",
+          "note": "D4 专包",
           "levels": 100,
           "tiers": {
             "D4": 100
@@ -144,6 +167,10 @@
         },
         {
           "pack_id": "sokoban-pack-06",
+          "type": "sokoban",
+          "path": "levels/sokoban/pack-06",
+          "status": "release",
+          "note": "D4 专包",
           "levels": 100,
           "tiers": {
             "D4": 100
@@ -161,6 +188,10 @@
         },
         {
           "pack_id": "sokoban-pack-07",
+          "type": "sokoban",
+          "path": "levels/sokoban/pack-07",
+          "status": "release",
+          "note": "D4 专包",
           "levels": 100,
           "tiers": {
             "D4": 100
@@ -178,6 +209,10 @@
         },
         {
           "pack_id": "sokoban-pack-08",
+          "type": "sokoban",
+          "path": "levels/sokoban/pack-08",
+          "status": "release",
+          "note": "D4 专包",
           "levels": 100,
           "tiers": {
             "D4": 100
@@ -195,6 +230,10 @@
         },
         {
           "pack_id": "sokoban-pack-09",
+          "type": "sokoban",
+          "path": "levels/sokoban/pack-09",
+          "status": "release",
+          "note": "D4 专包",
           "levels": 100,
           "tiers": {
             "D4": 100
@@ -212,6 +251,10 @@
         },
         {
           "pack_id": "sokoban-pack-10",
+          "type": "sokoban",
+          "path": "levels/sokoban/pack-10",
+          "status": "release",
+          "note": "D4 专包",
           "levels": 100,
           "tiers": {
             "D4": 100
@@ -229,6 +272,10 @@
         },
         {
           "pack_id": "sokoban-pack-11",
+          "type": "sokoban",
+          "path": "levels/sokoban/pack-11",
+          "status": "release",
+          "note": "D4 专包",
           "levels": 100,
           "tiers": {
             "D4": 100
@@ -246,6 +293,10 @@
         },
         {
           "pack_id": "sokoban-pack-12",
+          "type": "sokoban",
+          "path": "levels/sokoban/pack-12",
+          "status": "release",
+          "note": "D4 专包，staging 并联合并",
           "levels": 100,
           "tiers": {
             "D4": 100
@@ -265,13 +316,18 @@
       "total_levels": 972
     },
     {
-      "type": "nonogram-multi",
-      "role": "candidate",
-      "title": "数织多解（B 口径）",
-      "note": "按线索校验判通关，不承诺 D 档",
+      "key": "candidate",
+      "status": "candidate",
+      "type": null,
+      "title": "数织多解（B 口径，候选）",
+      "note": "按线索校验判通关，不承诺 D 档，不按解数分档（上限 12）",
       "packs": [
         {
           "pack_id": "nonogram-multi-pack-01",
+          "type": "nonogram-multi",
+          "path": "levels/nonogram-multi/pack-01",
+          "status": "candidate",
+          "note": "多解 B 口径，不按解数分档，解数上限 12",
           "levels": 14,
           "tiers": {
             "D1": 14
@@ -289,6 +345,10 @@
         },
         {
           "pack_id": "nonogram-multi-pack-02",
+          "type": "nonogram-multi",
+          "path": "levels/nonogram-multi/pack-02",
+          "status": "candidate",
+          "note": "多解 B 口径，不按解数分档，解数上限 12",
           "levels": 24,
           "tiers": {
             "D1": 24
@@ -306,6 +366,10 @@
         },
         {
           "pack_id": "nonogram-multi-pack-03",
+          "type": "nonogram-multi",
+          "path": "levels/nonogram-multi/pack-03",
+          "status": "candidate",
+          "note": "多解 B 口径，不按解数分档，解数上限 12",
           "levels": 24,
           "tiers": {
             "D1": 23,
@@ -324,6 +388,10 @@
         },
         {
           "pack_id": "nonogram-multi-pack-04",
+          "type": "nonogram-multi",
+          "path": "levels/nonogram-multi/pack-04",
+          "status": "candidate",
+          "note": "多解 B 口径，混合族；维持 candidate，不转正进发布面",
           "levels": 24,
           "tiers": {
             "D1": 22,
@@ -344,13 +412,18 @@
       "total_levels": 86
     },
     {
-      "type": "sudoku",
-      "role": "baseline",
+      "key": "baseline",
+      "status": "baseline",
+      "type": null,
       "title": "数独（仅基线）",
-      "note": "不打包发布",
+      "note": "不打包、不发布，保留作对照",
       "packs": [
         {
           "pack_id": "sudoku-pack-01",
+          "type": "sudoku",
+          "path": "levels/sudoku/pack-01",
+          "status": "baseline",
+          "note": "仅基线：不打包、不发布、不进 PWA",
           "levels": 100,
           "tiers": {
             "D2": 26,
@@ -370,6 +443,69 @@
         }
       ],
       "total_levels": 100
+    },
+    {
+      "key": "research",
+      "status": "research",
+      "type": null,
+      "title": "研究线（不进发布面）",
+      "note": "不导资产包、不进 PWA，只证明管线可行",
+      "packs": [
+        {
+          "pack_id": "nonogram-pack-03",
+          "type": "nonogram",
+          "path": "levels/nonogram/pack-03",
+          "status": "research",
+          "note": "演练包：52 条跨尺寸 warn，决定不重出、不上发布面、不进 PWA，保留作回归样本",
+          "levels": 100,
+          "tiers": {
+            "D1": 100
+          },
+          "gate": {
+            "block": 0,
+            "warn": 52,
+            "info": 4,
+            "passed": true
+          },
+          "bundle_bytes": null,
+          "bundle_sha256": null,
+          "exported": false,
+          "gate_in_bundle": false
+        },
+        {
+          "pack_id": "sokoban-deep-34",
+          "type": "sokoban",
+          "path": "levels/sokoban/research/deep-34",
+          "status": "research",
+          "note": "深区研究样包 8 关（34–40 推），证明深区管线可用，不扩量",
+          "levels": 8,
+          "tiers": {
+            "D4": 8
+          },
+          "gate": null,
+          "bundle_bytes": null,
+          "bundle_sha256": null,
+          "exported": false,
+          "gate_in_bundle": false
+        },
+        {
+          "pack_id": "sokoban-pack-04",
+          "type": "sokoban",
+          "path": "levels/sokoban/research/pack-04",
+          "status": "research",
+          "note": "D5 研究样包 1 关（43 推），保留作 41+ 可生成的实证",
+          "levels": 1,
+          "tiers": {
+            "D5": 1
+          },
+          "gate": null,
+          "bundle_bytes": null,
+          "bundle_sha256": null,
+          "exported": false,
+          "gate_in_bundle": false
+        }
+      ],
+      "total_levels": 109
     }
   ]
 }

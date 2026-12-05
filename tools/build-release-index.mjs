@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // 生成发布清单：把「哪些包可以发、发了多少关、门禁与哈希是什么」收成一份机器可读 + 一份人读的文件。
-// 只读仓库，不改关卡。用法：node tools/build-release-index.mjs [--check]
+// 只读仓库，不改关卡。去向一律以 levels/registry.json 为准，不在这里写死包名单。
+// 用法：node tools/build-release-index.mjs [--check]
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -12,13 +13,15 @@ const checkMode = process.argv.includes("--check");
 
 const readJson = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const sha256 = (p) => crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex");
+const registry = readJson(path.join(ROOT, "levels", "registry.json"));
 
-// 发布面定义：数织优先、推箱子其次；数独仅做基线；多解是数织的 B 口径，标 candidate。
-const SURFACES = [
-  { type: "nonogram", role: "release", title: "数织（发布面第一种）", note: "主发布面，单文件 PWA 各收 20 关做样板" },
-  { type: "sokoban", role: "release", title: "推箱子（发布面第二种）", note: "全量进 PWA，D4 专包为难度主体" },
-  { type: "nonogram-multi", role: "candidate", title: "数织多解（B 口径）", note: "按线索校验判通关，不承诺 D 档" },
-  { type: "sudoku", role: "baseline", title: "数独（仅基线）", note: "不打包发布" },
+// 分区顺序即人读清单的章节顺序。filter 用 status + type 表达，不再维护第二份包名单。
+const SECTIONS = [
+  { key: "release-nonogram", title: "数织（发布面第一种）", status: "release", type: "nonogram", note: "主发布面，单文件 PWA 各收 20 关做样板" },
+  { key: "release-sokoban", title: "推箱子（发布面第二种）", status: "release", type: "sokoban", note: "全量进 PWA，D4 专包为难度主体" },
+  { key: "candidate", title: "数织多解（B 口径，候选）", status: "candidate", type: null, note: "按线索校验判通关，不承诺 D 档，不按解数分档（上限 12）" },
+  { key: "baseline", title: "数独（仅基线）", status: "baseline", type: null, note: "不打包、不发布，保留作对照" },
+  { key: "research", title: "研究线（不进发布面）", status: "research", type: null, note: "不导资产包、不进 PWA，只证明管线可行" },
 ];
 
 const tierOf = (levels) => {
@@ -27,47 +30,54 @@ const tierOf = (levels) => {
   return Object.fromEntries(Object.entries(t).sort(([a], [b]) => a.localeCompare(b)));
 };
 
+const entries = registry.packs.map((e) => {
+  const base = path.join(ROOT, e.path);
+  const mf = path.join(base, "manifest.json");
+  const manifest = fs.existsSync(mf) ? readJson(mf) : null;
+  const report = fs.existsSync(path.join(base, "report.json")) ? readJson(path.join(base, "report.json")) : null;
+  const bundlePath = path.join(ROOT, "dist", e.pack_id, "bundle.json");
+  const bundle = fs.existsSync(bundlePath) ? readJson(bundlePath) : null;
+  return {
+    ...e,
+    levels: manifest ? manifest.level_count : null,
+    tiers: manifest ? tierOf(manifest.levels) : null,
+    gate: report ? report.summary : null,
+    bundle_bytes: bundle ? fs.statSync(bundlePath).size : null,
+    bundle_sha256: bundle && bundle.gate ? sha256(bundlePath) : null,
+    exported: Boolean(bundle),
+    gate_in_bundle: Boolean(bundle && bundle.gate),
+  };
+});
+
 const surfaces = [];
-for (const s of SURFACES) {
-  const dir = path.join(ROOT, "levels", s.type);
-  if (!fs.existsSync(dir)) continue;
-  const packs = [];
-  for (const name of fs.readdirSync(dir).filter((n) => n.startsWith("pack-")).sort()) {
-    const base = path.join(dir, name);
-    const mf = path.join(base, "manifest.json");
-    if (!fs.existsSync(mf)) continue;
-    const manifest = readJson(mf);
-    const report = fs.existsSync(path.join(base, "report.json")) ? readJson(path.join(base, "report.json")) : null;
-    const bundlePath = path.join(ROOT, "dist", `${s.type}-${name}`, "bundle.json");
-    const bundle = fs.existsSync(bundlePath) ? readJson(bundlePath) : null;
-    packs.push({
-      pack_id: manifest.pack_id,
-      levels: manifest.level_count,
-      tiers: tierOf(manifest.levels),
-      gate: report ? report.summary : null,
-      bundle_bytes: bundle ? fs.statSync(bundlePath).size : null,
-      bundle_sha256: bundle && bundle.gate ? sha256(bundlePath) : null,
-      exported: Boolean(bundle),
-      gate_in_bundle: Boolean(bundle && bundle.gate),
-    });
-  }
-  if (!packs.length) continue;
+for (const s of SECTIONS) {
+  const list = entries.filter((e) => e.status === s.status && (!s.type || e.type === s.type));
+  if (!list.length) continue;
   surfaces.push({
+    key: s.key,
+    status: s.status,
     type: s.type,
-    role: s.role,
     title: s.title,
     note: s.note,
-    packs,
-    total_levels: packs.reduce((a, p) => a + p.levels, 0),
+    packs: list,
+    total_levels: list.reduce((a, p) => a + (p.levels || 0), 0),
   });
 }
 
-const published = surfaces.filter((s) => s.role === "release");
+const released = surfaces.filter((s) => s.status === "release");
+const research = surfaces.filter((s) => s.status === "research");
+const nonResearch = entries.filter((e) => e.status !== "research");
+const statusCount = Object.fromEntries(registry.statuses.map((st) => [st, entries.filter((e) => e.status === st).length]));
+
 const data = {
-  schema: "level-forge/release@1",
-  packs: surfaces.reduce((a, s) => a + s.packs.length, 0),
-  release_levels: published.reduce((a, s) => a + s.total_levels, 0),
-  all_levels: surfaces.reduce((a, s) => a + s.total_levels, 0),
+  schema: "level-forge/release@2",
+  registry: "levels/registry.json",
+  statuses: statusCount,
+  packs: entries.length,
+  total_levels: entries.reduce((a, p) => a + (p.levels || 0), 0),
+  release_levels: released.reduce((a, s) => a + s.total_levels, 0),
+  research_levels: research.reduce((a, s) => a + s.total_levels, 0),
+  levels_by_status: Object.fromEntries(registry.statuses.map((st) => [st, entries.filter((e) => e.status === st).reduce((a, p) => a + (p.levels || 0), 0)])),
   surfaces,
 };
 
@@ -76,38 +86,43 @@ const json = JSON.stringify(data, null, 2) + "\n";
 const md = [];
 md.push("# 发布清单");
 md.push("");
-md.push("这份清单只回答「现在能发什么」。数字全部来自仓库里的 `manifest.json` / `report.json` / `dist/*/bundle.json`，由 `node tools/build-release-index.mjs` 生成，`--check` 可复算；门禁不过或资产包缺结论的包不会被悄悄算进发布面。");
+md.push("这份清单只回答「现在能发什么」。数字全部来自仓库里的 `manifest.json` / `report.json` / `dist/*/bundle.json`，每包去向来自 `levels/registry.json`，由 `node tools/build-release-index.mjs` 生成，`--check` 可复算；门禁不过或资产包缺结论的包不会被悄悄算进发布面。");
 md.push("");
-md.push(`合计 ${data.packs} 包 / ${data.all_levels} 关，其中发布面 ${data.release_levels} 关。`);
+const relParts = released.map((s) => `${s.type} ${s.total_levels}`).join(" + ");
+md.push(`在库 ${data.packs} 包 / ${data.total_levels} 关。其中**发布面 ${data.release_levels} 关**（${relParts}）；「release」之外还有 candidate ${data.levels_by_status.candidate} 关、baseline ${data.levels_by_status.baseline} 关、research ${data.levels_by_status.research} 关，都不计入发布面。`);
+md.push("");
+md.push(`status 分布：${registry.statuses.map((st) => `\`${st}\` ${statusCount[st]} 包 / ${data.levels_by_status[st]} 关`).join("、")}。`);
 md.push("");
 for (const s of surfaces) {
   md.push(`## ${s.title}`);
   md.push("");
-  md.push(`${s.note}。角色：\`${s.role}\`，${s.packs.length} 包 / ${s.total_levels} 关。`);
+  md.push(`${s.note}。角色：\`${s.status}\`，${s.packs.length} 包 / ${s.total_levels} 关。`);
   md.push("");
-  md.push("| 包 | 关数 | 分档 | 门禁 | bundle | sha256 |");
-  md.push("|---|---|---|---|---|---|");
+  md.push("| 包 | 关数 | 分档 | 门禁 | bundle | sha256 | 备注 |");
+  md.push("|---|---|---|---|---|---|---|");
   for (const p of s.packs) {
-    const tiers = Object.entries(p.tiers).map(([k, v]) => `${k} ${v}`).join(" / ");
+    const tiers = p.tiers ? Object.entries(p.tiers).map(([k, v]) => `${k} ${v}`).join(" / ") : "—";
     const gate = p.gate ? `${p.gate.passed ? "PASS" : "FAIL"} ${p.gate.block}/${p.gate.warn}/${p.gate.info}` : "—";
     const b = p.bundle_bytes ? `${p.bundle_bytes} B` : "未导出";
     const sha = p.bundle_sha256 ? `\`${p.bundle_sha256.slice(0, 12)}…\`` : "—";
-    md.push(`| ${p.pack_id} | ${p.levels} | ${tiers} | ${gate} | ${b} | ${sha} |`);
+    md.push(`| ${p.pack_id} | ${p.levels ?? "—"} | ${tiers} | ${gate} | ${b} | ${sha} | ${p.note || ""} |`);
   }
   md.push("");
 }
 md.push("## 发不出去的包");
 md.push("");
-const blocked = surfaces.flatMap((s) => s.packs.filter((p) => !p.gate || !p.gate.passed || !p.gate_in_bundle).map((p) => ({ s, p })));
+const blocked = surfaces
+  .filter((s) => s.status === "release" || s.status === "candidate")
+  .flatMap((s) => s.packs.filter((p) => !p.gate || !p.gate.passed || !p.gate_in_bundle).map((p) => ({ s, p })));
 if (!blocked.length) {
-  md.push("无：所有已导出包都带 PASS 门禁结论。");
+  md.push("无：所有 release / candidate 包都带 PASS 门禁结论。");
 } else {
   for (const { s, p } of blocked) {
-    md.push(`- ${p.pack_id}（${s.type}）：${!p.gate ? "无 report.json" : !p.gate.passed ? "门禁 FAIL" : "bundle 缺门禁摘要"}`);
+    md.push(`- ${p.pack_id}（${s.status}）：${!p.gate ? "无 report.json" : !p.gate.passed ? "门禁 FAIL" : "bundle 缺门禁摘要"}`);
   }
 }
 md.push("");
-md.push("口径：`数织` 的 9 / 23 / 52 条 warn 是跨尺寸相似度告警，已决策接受，只告警不阻塞；`推箱子 pack-01` 的 1 条 warn 是包内难度曲线，同样已接受。");
+md.push("口径：`status` 只有四个值——`release` 进发布面、`candidate` 可演示但不计入发布面、`baseline` 仅做对照、`research` 不进任何发布物。数织的 9 / 23 条 warn 是跨尺寸相似度告警，已决策接受，只告警不阻塞；`nonogram-pack-03`（52 条 warn）与推箱子 `pack-04`、`research/deep-34` 均为 `research`，保留但不发布。推箱子 `pack-01` 的 1 条 warn 是包内难度曲线，同样已接受。");
 md.push("");
 const mdText = md.join("\n");
 
@@ -121,8 +136,15 @@ if (checkMode) {
   fs.mkdirSync(path.dirname(OUT_JSON), { recursive: true });
   fs.writeFileSync(OUT_JSON, json);
   fs.writeFileSync(OUT_MD, mdText);
-  console.log(`已写入 dist/release.json 与 docs/发布清单.md`);
+  console.log("已写入 dist/release.json 与 docs/发布清单.md");
 }
 
-const bad = data.surfaces.flatMap((s) => s.packs).filter((p) => p.gate && !p.gate_in_bundle);
-console.log(JSON.stringify({ packs: data.packs, release_levels: data.release_levels, all_levels: data.all_levels, missing_gate_in_bundle: bad.map((p) => p.pack_id) }));
+const bad = surfaces.filter((s) => s.status === "release" || s.status === "candidate").flatMap((s) => s.packs).filter((p) => p.gate && !p.gate_in_bundle);
+console.log(JSON.stringify({
+  packs: data.packs,
+  total_levels: data.total_levels,
+  release_levels: data.release_levels,
+  levels_by_status: data.levels_by_status,
+  statuses: statusCount,
+  missing_gate_in_bundle: bad.map((p) => p.pack_id),
+}));

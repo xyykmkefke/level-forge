@@ -119,6 +119,9 @@ for (const type of TYPES) {
 }
 
 // ---------- 3 PWA 一致性 ----------
+const REGISTRY = readJson(path.join(ROOT, "levels", "registry.json"));
+const regByKey = new Map(REGISTRY.packs.map((e) => [`${e.type}-${path.basename(e.path)}`, e.status]));
+const PWA_STATUS = { nonogram: "release", "nonogram-multi": "candidate", sokoban: "release" };
 const APP_FILES = {
   nonogram: "app/nonogram.html",
   "nonogram-multi": "app/nonogram-multi.html",
@@ -138,9 +141,18 @@ for (const [type, rel] of Object.entries(APP_FILES)) {
     const levels = e.levels || [];
     inApp.set(id, { total, levels: levels.length, gate: e.gate });
   }
+  // PWA 收录口径跟着 registry 的 status 走：发布页只收 release（多解页收 candidate），
+  // research / baseline 的包即使目录在磁盘上，也不该出现在发布页里。
+  const wanted = PWA_STATUS[type];
   const disk = new Map(packs.filter((p) => p.type === type).map((p) => [`${type}-${p.name}`, p]));
   for (const [id, d] of disk) {
+    const st = regByKey.get(id);
     const a = inApp.get(id);
+    if (st !== wanted) {
+      if (a) add("block", `pwa-should-exclude:${type}:${id}`, `status=${st || "未登记"} 的包不该出现在发布 PWA（本页只收 ${wanted}）`);
+      inApp.delete(id);
+      continue;
+    }
     if (!a) { add("block", `pwa-missing-pack:${type}:${id}`, "磁盘有该包，PWA 未收录"); continue; }
     if (a.levels > d.manifest.levels.length || a.total > d.manifest.level_count) {
       add("block", `pwa-count:${type}:${id}`, `PWA ${a.levels}/${a.total} 超过磁盘 ${d.manifest.levels.length}/${d.manifest.level_count}`);
@@ -224,6 +236,69 @@ for (const p of packs) {
     }
   }
 
+}
+
+// ---------- G17 / G18：包的去向登记表 ----------
+// 以前「哪些包能发、哪些只是演练」散在文档和工具里的两份包名单，一改口径就漂。
+// 现在唯一口径是 levels/registry.json：每个包必须有登记、登记必须指到真包，
+// 而 status 要能对上实际产物（release/candidate 必须有 PASS 门禁 + 带门禁的资产包，
+// research 不能留资产包，否则等于留了个随时能被误发的产物）。
+const REG_PATH = path.join(ROOT, "levels", "registry.json");
+const ALLOWED = ["release", "candidate", "baseline", "research"];
+if (!fs.existsSync(REG_PATH)) {
+  add("block", "registry-missing", "缺 levels/registry.json（包的去向登记表）");
+} else {
+  const reg = readJson(REG_PATH);
+  const list = Array.isArray(reg.packs) ? reg.packs : [];
+  if (!list.length) add("block", "registry-empty", "registry.packs 为空");
+  const seenIds = new Set();
+  const seenPaths = new Set();
+  for (const e of list) {
+    const tag = e.pack_id || e.path;
+    if (!e.pack_id || !e.type || !e.path) {
+      add("block", `registry-shape:${tag}`, "登记项缺 pack_id / type / path");
+      continue;
+    }
+    if (seenIds.has(e.pack_id)) add("block", `registry-dup:${e.pack_id}`, "registry 里重复登记");
+    seenIds.add(e.pack_id);
+    seenPaths.add(e.path.replace(/\\/g, "/"));
+    if (!ALLOWED.includes(e.status)) add("block", `registry-status:${e.pack_id}`, `status=${e.status} 不在 ${ALLOWED.join("/")}`);
+    const base = path.join(ROOT, e.path);
+    const mf = path.join(base, "manifest.json");
+    if (!fs.existsSync(mf)) { add("block", `registry-nopack:${e.pack_id}`, `登记路径 ${e.path} 下没有 manifest.json`); continue; }
+    const m = readJson(mf);
+    if (m.pack_id !== e.pack_id) add("block", `registry-id-mismatch:${e.pack_id}`, `manifest.pack_id=${m.pack_id} 与登记不一致`);
+
+    const bundleId = e.pack_id;
+    const distDir = path.join(ROOT, "dist", bundleId);
+    const reportPath = path.join(base, "report.json");
+    const report = fs.existsSync(reportPath) ? readJson(reportPath) : null;
+    if (e.status === "release" || e.status === "candidate") {
+      if (!report) add("block", `status-no-report:${bundleId}`, `${e.status} 包缺 report.json`);
+      else if (!report.summary || report.summary.passed !== true) add("block", `status-gate-fail:${bundleId}`, `${e.status} 包门禁未通过`);
+      const bp = path.join(distDir, "bundle.json");
+      if (!fs.existsSync(bp)) add("block", `status-no-bundle:${bundleId}`, `${e.status} 包没有资产包`);
+      else if (!readJson(bp).gate) add("block", `status-bundle-no-gate:${bundleId}`, `${e.status} 包的 bundle 缺门禁摘要`);
+    }
+    if (e.status === "research" && fs.existsSync(distDir)) {
+      add("block", `research-has-bundle:${bundleId}`, "research 包留了 dist 资产包，等于留了个可误发的产物");
+    }
+  }
+  // 反向：磁盘上的包必须在表里
+  const walk = (dir) => {
+    if (!fs.existsSync(dir)) return;
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (!ent.isDirectory()) continue;
+      const abs = path.join(dir, ent.name);
+      if (fs.existsSync(path.join(abs, "manifest.json"))) {
+        const rel = path.relative(ROOT, abs).replace(/\\/g, "/");
+        if (!seenPaths.has(rel)) add("block", `registry-unlisted:${rel}`, "包目录存在但 registry 没有登记");
+      } else {
+        walk(abs);
+      }
+    }
+  };
+  for (const t of TYPES) walk(path.join(ROOT, "levels", t));
 }
 
 // ---------- 汇总 ----------
