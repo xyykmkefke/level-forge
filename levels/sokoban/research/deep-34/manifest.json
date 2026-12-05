@@ -1,0 +1,192 @@
+{
+  "pack_id": "sokoban-deep-34",
+  "type": "sokoban",
+  "level_count": 8,
+  "ruleset_hash": "sha256:25e4e0b2e9f3b6c9c8a25cc5b2217fb3ee8f3b3c418810dd91090a76d7fcf3e6",
+  "solver_version": "sokoban-solver/0.2.0",
+  "generator_version": "level-forge/0.1.0",
+  "created_at": "2026-12-05T16:19:11.154Z",
+  "difficulty_curve": {
+    "tiers": {
+      "D4": 8
+    }
+  },
+  "levels": [
+    {
+      "index": 0,
+      "level_id": "sokoban-deep34-001",
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "solution_hash": "sha256:df495e5a8177a3a057330c0016b64eee44672bc539be958af311893c6b6a1270",
+      "difficulty_tier": "D4",
+      "metrics": {
+        "rounds": 0,
+        "backtracks": 0,
+        "firstStepRatio": 0,
+        "pushes": 36,
+        "planWays": 2,
+        "planActions": 1,
+        "nodes": 16970,
+        "boxes": 3,
+        "tier": "D4"
+      },
+      "retired": false
+    },
+    {
+      "index": 1,
+      "level_id": "sokoban-deep34-002",
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "solution_hash": "sha256:1319bdb11b7dda4e98ff4bf880f955de6745cd72aad29750e5750e9e6834a87d",
+      "difficulty_tier": "D4",
+      "metrics": {
+        "rounds": 0,
+        "backtracks": 0,
+        "firstStepRatio": 0,
+        "pushes": 40,
+        "planWays": 2,
+        "planActions": 1,
+        "nodes": 17175,
+        "boxes": 3,
+        "tier": "D4"
+      },
+      "retired": false
+    },
+    {
+      "index": 2,
+      "level_id": "sokoban-deep34-003",
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "solution_hash": "sha256:1707cc96dd50ae38a8280e2b1e930b788d4c64b8aeccb52437324d51ebaaf0a4",
+      "difficulty_tier": "D4",
+      "metrics": {
+        "rounds": 0,
+        "backtracks": 0,
+        "firstStepRatio": 0,
+        "pushes": 35,
+        "planWays": 2,
+        "planActions": 1,
+        "nodes": 9169,
+        "boxes": 3,
+        "tier": "D4"
+      },
+      "retired": false
+    },
+    {
+      "index": 3,
+      "level_id": "sokoban-deep34-004",
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "solution_hash": "sha256:73b257345af2b678a1e031dc2a33d50a84a7291363ba9ffa4fcdac3b78bfcc97",
+      "difficulty_tier": "D4",
+      "metrics": {
+        "rounds": 0,
+        "backtracks": 0,
+        "firstStepRatio": 0,
+        "pushes": 36,
+        "planWays": 2,
+        "planActions": 1,
+        "nodes": 6699,
+        "boxes": 3,
+        "tier": "D4"
+      },
+      "retired": false
+    },
+    {
+      "index": 4,
+      "level_id": "sokoban-deep34-005",
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "solution_hash": "sha256:9859f8c2b6ed86f6cfc76e5bc697f59714913fe203c1d3501a1691d7de754987",
+      "difficulty_tier": "D4",
+      "metrics": {
+        "rounds": 0,
+        "backtracks": 0,
+        "firstStepRatio": 0,
+        "pushes": 39,
+        "planWays": 2,
+        "planActions": 1,
+        "nodes": 14754,
+        "boxes": 3,
+        "tier": "D4"
+      },
+      "retired": false
+    },
+    {
+      "index": 5,
+      "level_id": "sokoban-deep34-006",
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "solution_hash": "sha256:720c44e8a8c533fb4fa32a2584e7dc0d17ddbe94ecbd641a4d1a5a6500174651",
+      "difficulty_tier": "D4",
+      "metrics": {
+        "rounds": 0,
+        "backtracks": 0,
+        "firstStepRatio": 0,
+        "pushes": 34,
+        "planWays": 2,
+        "planActions": 1,
+        "nodes": 12746,
+        "boxes": 3,
+        "tier": "D4"
+      },
+      "retired": false
+    },
+    {
+      "index": 6,
+      "level_id": "sokoban-deep34-007",
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "solution_hash": "sha256:8a1b67675821e0431952c71166a0ff6ab421e19d1c0c543a03cd447cc60b794f",
+      "difficulty_tier": "D4",
+      "metrics": {
+        "rounds": 0,
+        "backtracks": 0,
+        "firstStepRatio": 0,
+        "pushes": 34,
+        "planWays": 2,
+        "planActions": 1,
+        "nodes": 3597,
+        "boxes": 3,
+        "tier": "D4"
+      },
+      "retired": false
+    },
+    {
+      "index": 7,
+      "level_id": "sokoban-deep34-008",
+      "size": {
+        "rows": 11,
+        "cols": 11
+      },
+      "solution_hash": "sha256:d26cccb72512b68b3803c616ff782dc448897fdd992a2cc35ebb8638c41f0941",
+      "difficulty_tier": "D4",
+      "metrics": {
+        "rounds": 0,
+        "backtracks": 0,
+        "firstStepRatio": 0,
+        "pushes": 34,
+        "planWays": 2,
+        "planActions": 1,
+        "nodes": 10747,
+        "boxes": 3,
+        "tier": "D4"
+      },
+      "retired": false
+    }
+  ]
+}

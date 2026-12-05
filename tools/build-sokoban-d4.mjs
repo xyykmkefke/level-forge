@@ -20,6 +20,8 @@ const packNo = String(arg('pack', '03')).padStart(2, '0');
 const target = Number(arg('target', 24));
 const minPushes = Number(arg('min', 25));
 const genMinPushes = Number(arg('gen-min', minPushes));
+// 上限：深区专包要卡 <=40，否则 min=34 直采会混进 41+ 的 D5
+const maxAccepts = Number(arg('max', 60));
 const maxTries = Number(arg('max-tries', 800));
 const budgetMs = Number(arg('budget', 3000)) * 1000;
 const seedBase = Number(arg('seed-base', 400000));
@@ -137,10 +139,11 @@ while (levels.length < target && tries < maxTries && Date.now() - started < budg
     template: 'double',
     strategy: 'beam',
     minPushes: genMinPushes,
-    maxPushes: 60,
+    maxPushes: Math.max(maxAccepts, genMinPushes),
   });
   if (!g) continue;
   if (g.metrics.pushes < minPushes) continue;
+  if (g.metrics.pushes > maxAccepts) continue;
   const j = judge(sokoban, { puzzle: g.puzzle, solution: g.solution });
   if (!j.ok) {
     // 绝大多数 D4 候选死在这里：最短解动作序列不唯一
@@ -174,9 +177,11 @@ console.log(JSON.stringify({
   target,
   minPushes,
   genMinPushes,
+  maxAccepts,
   seedPrefix: seedPrefix || null,
   tries,
   seedOffset,
   byPushes,
   ms: Date.now() - started,
 }, null, 2));
+
