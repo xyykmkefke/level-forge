@@ -39,6 +39,7 @@ node tools/build-sokoban-d4.mjs --pack 03 --target 24 --min 25 --budget 2400 --s
 node tools/build-sokoban-d4.mjs --pack 04 --target 24 --min 41 --gen-min 34 --seed-prefix d4-11-34 --seed-offset 0  # D5：低门槛生成、只收 ≥41 推
 node tools/build-sokoban-d4.mjs --pack 90 --target 8 --min 25 --budget 2300 --seed-offset 63001 --ref 12  # 并行产关：临时包 + 参照包去重
 node tools/merge-sokoban-staging.mjs --target 12 --from 90,91,92,93 --limit 100 --apply  # 合并 staging：重判、去重、重编号、截断
+node tools/probe-unsat-blowup.mjs --count 48                       # 「证明不可解」打爆率：按尺寸配置分别量
 node tools/rebuild-curves.mjs                          # 用 manifest 重写推箱子 curve.csv（--check 复算）
 node tools/probe-sokoban-d4.mjs --min 34 --judge --seed-offset 1000  # 深区供给探测（同参数重采必须换 seed-offset）
 node tools/build-sokoban-d4.mjs --pack 94 --target 6 --min 34 --max 40 --seed-offset 70001  # 深区产关：min/max 双卡，防混 D5

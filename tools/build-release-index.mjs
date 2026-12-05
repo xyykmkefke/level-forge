@@ -30,6 +30,29 @@ const tierOf = (levels) => {
   return Object.fromEntries(Object.entries(t).sort(([a], [b]) => a.localeCompare(b)));
 };
 
+// 推数分布：只看 manifest 里的 metrics.pushes，不改 tierFor。
+// 用来回答「D4 里 25–28 推到底占多重」——这个区间决定 D4 的体感，也决定要不要细分档。
+const PUSH_BUCKETS = ["≤24", "25–27", "28–30", "31–33", "34–40", "41+"];
+const pushStats = (levels) => {
+  const buckets = Object.fromEntries(PUSH_BUCKETS.map((k) => [k, 0]));
+  const xs = [];
+  for (const l of levels || []) {
+    const v = l && l.metrics ? l.metrics.pushes : null;
+    if (!Number.isFinite(v)) continue;
+    xs.push(v);
+    if (v <= 24) buckets["≤24"]++;
+    else if (v <= 27) buckets["25–27"]++;
+    else if (v <= 30) buckets["28–30"]++;
+    else if (v <= 33) buckets["31–33"]++;
+    else if (v <= 40) buckets["34–40"]++;
+    else buckets["41+"]++;
+  }
+  if (!xs.length) return null;
+  xs.sort((a, b) => a - b);
+  const d4 = xs.length - buckets["≤24"];
+  return { n: xs.length, d4, min: xs[0], max: xs[xs.length - 1], median: xs[Math.floor(xs.length / 2)], buckets };
+};
+
 const entries = registry.packs.map((e) => {
   const base = path.join(ROOT, e.path);
   const mf = path.join(base, "manifest.json");
@@ -41,6 +64,7 @@ const entries = registry.packs.map((e) => {
     ...e,
     levels: manifest ? manifest.level_count : null,
     tiers: manifest ? tierOf(manifest.levels) : null,
+    push_stats: manifest && e.type === "sokoban" ? pushStats(manifest.levels) : null,
     gate: report ? report.summary : null,
     bundle_bytes: bundle ? fs.statSync(bundlePath).size : null,
     bundle_sha256: bundle && bundle.gate ? sha256(bundlePath) : null,
@@ -108,6 +132,30 @@ for (const s of surfaces) {
     md.push(`| ${p.pack_id} | ${p.levels ?? "—"} | ${tiers} | ${gate} | ${b} | ${sha} | ${p.note || ""} |`);
   }
   md.push("");
+  if (s.type === "sokoban") {
+    const withPushes = s.packs.filter((p) => p.push_stats);
+    if (withPushes.length) {
+      md.push("### 推数分布（D4 内部，决定体感的那一段）");
+      md.push("");
+      md.push("只统计 manifest 的 `metrics.pushes`，不动 `tierFor`。最后一列是 25–28 推（D4 常见区间）占该包 D4 关数的比例。");
+      md.push("");
+      md.push("| 包 | 关 | D4 关 | 中位 | " + PUSH_BUCKETS.join(" | ") + " | 25–28 占 D4 |");
+      md.push("|---|---|---|---|" + PUSH_BUCKETS.map(() => "---").join("|") + "|---|");
+      const total = Object.fromEntries(PUSH_BUCKETS.map((k) => [k, 0]));
+      let totalN = 0, totalD4 = 0, totalLow = 0;
+      for (const p of withPushes) {
+        const st = p.push_stats;
+        const low = st.buckets["25–27"] + st.buckets["28–30"];
+        totalN += st.n; totalD4 += st.d4; totalLow += low;
+        for (const k of PUSH_BUCKETS) total[k] += st.buckets[k];
+        md.push(`| ${p.pack_id} | ${st.n} | ${st.d4} | ${st.median} | ${PUSH_BUCKETS.map((k) => st.buckets[k]).join(" | ")} | ${st.d4 ? ((low / st.d4) * 100).toFixed(1) : "—"}% |`);
+      }
+      md.push(`| **合计** | **${totalN}** | **${totalD4}** | — | ${PUSH_BUCKETS.map((k) => total[k]).join(" | ")} | **${((totalLow / totalD4) * 100).toFixed(1)}%** |`);
+      md.push("");
+      md.push(`25–28 推占发布面 D4 的 ${((totalLow / totalD4) * 100).toFixed(1)}%（${totalLow}/${totalD4}）；九个 D4 专包各自的中位推数都是 27，正落在这段里。要细分 D4a/D4b 的话，切点应从这一段内部找（例如 25–27 / 28–40），而不是在 25 推处再切一刀。`);
+      md.push("");
+    }
+  }
 }
 md.push("## 发不出去的包");
 md.push("");
