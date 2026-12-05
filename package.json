@@ -23,12 +23,14 @@
     "gate:collection": "node tools/gate-collection.mjs",
     "verify:all": "node tools/verify-collection.mjs",
     "release:index": "node tools/build-release-index.mjs",
-    "report:sokoban-difficulty": "node tools/summarize-sokoban-difficulty.mjs"
+    "report:sokoban-difficulty": "node tools/summarize-sokoban-difficulty.mjs",
+    "report:sokoban-supply": "node tools/summarize-sokoban-supply.mjs"
   },
   "engines": {
     "node": ">=22"
   }
 }
+
 
 
 

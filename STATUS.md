@@ -1,6 +1,6 @@
 - 状态:进行中
 - 创建日期:2026-12-02
-- 最后更新:2026-12-02
+- 最后更新:2026-12-05
 - 一句话说明:把谜题塞进「生成 → 唯一解 → 无猜 → 极小化 → 难度 → 资产包 → 集级门禁」同一条管线，输出可复算的关卡资产与发行结论。
 
 ## 阶段进度
@@ -37,8 +37,12 @@
 - 单测 41/41（新增跨尺寸门禁与重采样用例；其余见 `test/refute.test.mjs`、`test/capabilities.test.mjs`）。
 - 全量复核 `tools/verify-collection.mjs`：八个推箱子包 672 关逐个跑 `forge verify`（2 000 ms 预算）→ 全部 problems 0 / 超预算 0，耗时 3.2 / 9.7 / 89.3 / 116.7 / 124.4 / 102.9 / 130.0 / 104.0 秒（包序 01/02/03/05/06/07/08/09）。耗时随机器负载浮动（同包两次 78.8 s 与 104 s），判据只看 problems 与超预算数。详见 `docs/推箱子-全量复核-2026-12-04.md`。
 - 发布清单 `dist/release.json` + `docs/发布清单.md`：按发布面（数织 release / 推箱子 release / 多解 candidate / 数独 baseline）列出 17 包的关数、分档、门禁、字节与 sha256；合计 1 358 关，其中发布面 1 172 关。由 `tools/build-release-index.mjs` 生成、`--check` 可复算。同时修掉一个真缺陷：`pack-05/06/07/08` 的 bundle 曾是 `gate: null`（先 export 后 check），已重导并把这层写成 G15 门禁 + export 前置拒绝。
-- 集级门禁 `tools/gate-collection.mjs`：18 包 / 1 358 关 → PASS（block 0 / warn 3 / info 91，3 条 warn 是数织 PWA 只收 20/100 的既定子集口径）。G1–G14 覆盖计数漂移、包内/跨包同解、答案错位、tier 写死、PWA 收录与门禁数字过期、索引覆盖、资产包哈希与答案泄漏；用「删索引键」和「改 tier」两次注入验证它能拦（还原后回 PASS）。详见 `docs/集级门禁-2026-12-04.md`。
+- 集级门禁 `tools/gate-collection.mjs`：18 包 / 1 358 关 → PASS（block 0 / warn 3 / info 91，3 条 warn 是数织 PWA 只收 20/100 的既定子集口径）。G1–G16 覆盖计数漂移、包内/跨包同解、答案错位、tier 写死、PWA 收录与门禁数字过期、索引覆盖、资产包哈希与答案泄漏；用「删索引键」和「改 tier」两次注入验证它能拦（还原后回 PASS）。详见 `docs/集级门禁-2026-12-04.md`。
 - 解哈希索引 `index/solution-hashes.json` 1208 条（覆盖 18 包 1 358 个活跃关、150 次跨包复用），新增 `tools/rebuild-hashes.mjs`：`--check` 校验缺失/多余/指向不一致，无参重建并原子写入；实跑 608 条、check 0 差异。
+
+- 曲线表修正（2026-12-05）：推箱子包的 `curve.csv` 此前套用数织表头，`rounds/backtracks` 恒为 0，曲线读不出任何难度信息。现 `curveCsv(levels, type)` 按题型选列，推箱子输出 `pushes,boxes,nodes`；新增 `tools/rebuild-curves.mjs`（只处理推箱子，`--check` 可复算），集级门禁加 G16（curve 行数须等于 manifest 关数、推箱子表头必须含 `pushes/boxes/nodes`）。11 个推箱子包曲线已重写，资产包哈希不受影响（bundle 不含 curve.csv）。
+- 生成器跨包去重（2026-12-05）：`build-sokoban-d4.mjs` 原先只做包内去重，`pack-12` 第 4 关与 `pack-07` 第 32 关撞成同一解（hash 与 metrics 全等），被集级门禁拦下。现启动时把其它包 `manifest.solution_hash` 并入 `globalHashes`，日志打印并入条数。
+- 缺陷复盘 `docs/管线缺陷-2026-12-05.md`：记三条真缺陷（跨包不去重、停任务后旧进程仍写导致两实例交叉写坏某包、曲线表头错配）与修法，并记下 `sokoban.hashSolution` 哈希的是初始盘面这个坑（重算哈希必须传 `{board, plan}`）。
 
 ## 已知缺口
 

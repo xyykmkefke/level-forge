@@ -58,6 +58,20 @@ if (fs.existsSync(path.join(outDir, 'puzzles.json')) && fs.existsSync(answersPat
 const prints = levels.map((lv) => ({ fp: sokoban.fingerprint(lv.solution) }));
 const hashes = new Set(levels.map((lv) => lv.solutionHash));
 
+// 跨包去重：早前这里只做包内去重，pack-12 第 4 关直接和 pack-07 第 32 关撞成同一解
+// （solution_hash 与 metrics 全等），是集级门禁抓出来的。把其它包的已发布解哈希一并并进来。
+const globalHashes = new Set(hashes);
+const sokDir = path.join(ROOT, 'levels', 'sokoban');
+for (const d of fs.readdirSync(sokDir)) {
+  if (!/^pack-\d+$/.test(d) || d === `pack-${packNo}`) continue;
+  const f = path.join(sokDir, d, 'manifest.json');
+  if (!fs.existsSync(f)) continue;
+  for (const lv of JSON.parse(fs.readFileSync(f, 'utf8')).levels || []) {
+    if (lv.solution_hash) globalHashes.add(lv.solution_hash);
+  }
+}
+console.log(`跨包去重：并入 ${globalHashes.size - hashes.size} 条他包解哈希`);
+
 function similarity(a, b) {
   if (a.length !== b.length) return 0;
   let same = 0;
@@ -109,7 +123,7 @@ while (levels.length < target && tries < maxTries && Date.now() - started < budg
     continue;
   }
   const fp = sokoban.fingerprint(g.solution);
-  if (hashes.has(j.solutionHash) || prints.some((p) => similarity(p.fp, fp) >= 0.8)) continue;
+  if (globalHashes.has(j.solutionHash) || prints.some((p) => similarity(p.fp, fp) >= 0.8)) continue;
   const lv = {
     level_id: makeLevelId('sokoban', Number(packNo), nextIndex),
     size: { rows, cols },
@@ -122,6 +136,7 @@ while (levels.length < target && tries < maxTries && Date.now() - started < budg
   levels.push(lv);
   prints.push({ fp });
   hashes.add(j.solutionHash);
+  globalHashes.add(j.solutionHash);
   nextIndex++;
   console.log(`accepted ${lv.level_id} pushes=${j.metrics.pushes}（${levels.length}/${target}）`);
   write();

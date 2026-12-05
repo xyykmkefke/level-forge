@@ -208,6 +208,22 @@ for (const p of packs) {
     }
   }
 
+  // G16：曲线表须与 manifest 对齐。推箱子过去套用数织表头，rounds/backtracks 恒为 0，
+  // 曲线读不出任何难度信息，这里把「表头对不对」也纳入门禁，防止再退回去。
+  const curvePath = path.join(ROOT, "levels", p.type, p.name, "curve.csv");
+  if (!fs.existsSync(curvePath)) {
+    add("block", `curve-missing:${bundleId}`, "缺 curve.csv");
+  } else {
+    const lines = fs.readFileSync(curvePath, "utf8").trim().split(/\r?\n/);
+    const cols = (lines[0] || "").split(",");
+    const need = ["sokoban", "sokoban-multi"].includes(p.type) ? ["pushes", "boxes", "nodes"] : ["rounds", "backtracks"];
+    const lack = need.filter((c) => !cols.includes(c));
+    if (lack.length) add("block", `curve-columns:${bundleId}`, `curve 表头缺 ${lack.join("/")}（当前 ${lines[0]}）`);
+    if (lines.length - 1 !== p.manifest.levels.length) {
+      add("block", `curve-count:${bundleId}`, `curve ${lines.length - 1} 行，manifest ${p.manifest.levels.length} 关`);
+    }
+  }
+
 }
 
 // ---------- 汇总 ----------

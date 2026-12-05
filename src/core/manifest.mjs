@@ -6,6 +6,27 @@ export function makeLevelId(type, packNo, index) {
   return `${type}-p${String(packNo).padStart(2, '0')}-${String(index).padStart(3, '0')}`;
 }
 
+// 曲线表按题型给指标列：数织用求解往返，推箱子用推数/箱数/搜索节点。
+// 早前推箱子包也套用数织表头，导致 rounds/backtracks 恒为 0，曲线形同废纸。
+const CURVE_COLUMNS = {
+  nonogram: ['rounds', 'backtracks', 'first_step_ratio', 'clue_count'],
+  sudoku: ['rounds', 'backtracks', 'first_step_ratio', 'clue_count'],
+  sokoban: ['pushes', 'boxes', 'nodes'],
+  'sokoban-multi': ['pushes', 'boxes', 'nodes'],
+};
+
+export function curveCsv(levels, type) {
+  const cols = CURVE_COLUMNS[type] || CURVE_COLUMNS.nonogram;
+  const rows = [`index,level_id,rows,cols,difficulty_tier,${cols.join(',')}`];
+  for (let i = 0; i < levels.length; i++) {
+    const lv = levels[i];
+    rows.push(
+      [i, lv.level_id, lv.size.rows, lv.size.cols, lv.tier, ...cols.map((c) => lv.metrics?.[c] ?? '')].join(',')
+    );
+  }
+  return rows;
+}
+
 export function buildPack({ outDir, packId, type, adapter, levels, generatorVersion = 'level-forge/0.1.0', createdAt }) {
   if (!levels.length) throw new Error('空包不能发布');
   const created = createdAt || new Date().toISOString();
@@ -49,23 +70,7 @@ export function buildPack({ outDir, packId, type, adapter, levels, generatorVers
     })),
   };
 
-  const curve = ['index,level_id,rows,cols,difficulty_tier,rounds,backtracks,first_step_ratio,clue_count'];
-  for (let i = 0; i < levels.length; i++) {
-    const lv = levels[i];
-    curve.push(
-      [
-        i,
-        lv.level_id,
-        lv.size.rows,
-        lv.size.cols,
-        lv.tier,
-        lv.metrics.rounds,
-        lv.metrics.backtracks,
-        lv.metrics.firstStepRatio ?? '',
-        lv.metrics.clueCount ?? '',
-      ].join(',')
-    );
-  }
+  const curve = curveCsv(levels, type);
 
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'puzzles.json'), JSON.stringify(puzzles, null, 2) + '\n', 'utf8');
