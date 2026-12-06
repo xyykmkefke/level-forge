@@ -61,21 +61,22 @@ function samplePack(packDir, answerPath, multi = false) {
   };
 }
 
-// 只收 registry 里给了对应 status 的包：数织发布面只认 release，多解只认 candidate。
-// 这样「演练包」不会因为目录还在就被顺手打进发布 PWA。
+// 只收 registry 里 status=release 的包：数织发布面与多解页都只认 release。
+// 这样「演练包」不会因为目录还在就被顺手打进发布 PWA；多解包按 registry 的 group 在页面上分组。
 const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'levels', 'registry.json'), 'utf8'));
-const WANT_STATUS = MULTI ? 'candidate' : 'release';
-const statusOf = new Map(registry.packs.map((e) => [`${e.type}/${path.basename(e.path)}`, e.status]));
+const WANT_STATUS = 'release';
+const regOf = new Map(registry.packs.map((e) => [`${e.type}/${path.basename(e.path)}`, e]));
 const packs = [];
 for (const name of fs.readdirSync(path.join(ROOT, 'levels', TYPE_DIR))) {
   if (!/^pack-\d+$/.test(name)) continue;
-  const status = statusOf.get(`${TYPE_DIR}/${name}`);
+  const entry = regOf.get(`${TYPE_DIR}/${name}`);
+  const status = entry ? entry.status : undefined;
   if (status !== WANT_STATUS) { console.error(`跳过 ${TYPE_DIR}/${name}：status=${status || '未登记'}，本页只收 ${WANT_STATUS}`); continue; }
   const packDir = path.join(ROOT, 'levels', TYPE_DIR, name, 'puzzles.json');
   const answerPath = path.join(ROOT, 'answers', TYPE_DIR, name + '.json');
   if (!fs.existsSync(packDir)) continue;
   if (!MULTI && !fs.existsSync(answerPath)) continue;
-  packs.push(samplePack(packDir, answerPath, MULTI));
+  packs.push({ ...samplePack(packDir, answerPath, MULTI), group: entry.group || null });
 }
 if (!packs.length) throw new Error('没有可用的数织关卡包');
 
@@ -426,11 +427,30 @@ function refreshPackMeta() {
 function initPacks() {
   const sel = $('packsel');
   sel.innerHTML = '';
-  DATA.packs.forEach((p, i) => {
+  // 多解页按 registry 的 group 分组：常规密度与高解数密度分成两个 optgroup，
+  // 选项文字也带上分组后缀，这样收起状态下也能看出当前包属于哪一组。
+  const GROUP_LABEL = { 'multi-standard': '常规密度', 'multi-dense': '高解数密度' };
+  const option = (p, i) => {
     const o = document.createElement('option');
     o.value = String(i);
-    o.textContent = p.pack_id + '（' + p.total_count + ' 关 / 收录 ' + p.levels.length + '）';
-    sel.appendChild(o);
+    const suffix = p.group ? ' · ' + (GROUP_LABEL[p.group] || p.group) : '';
+    o.textContent = p.pack_id + '（' + p.total_count + ' 关 / 收录 ' + p.levels.length + '）' + suffix;
+    return o;
+  };
+  let curGroup, curBucket = null;
+  DATA.packs.forEach((p, i) => {
+    if (p.group) {
+      if (p.group !== curGroup) {
+        curGroup = p.group;
+        curBucket = document.createElement('optgroup');
+        curBucket.label = GROUP_LABEL[p.group] || p.group;
+        sel.appendChild(curBucket);
+      }
+      curBucket.appendChild(option(p, i));
+    } else {
+      curGroup = undefined; curBucket = null;
+      sel.appendChild(option(p, i));
+    }
   });
   sel.addEventListener('change', () => {
     S.pack = Number(sel.value);

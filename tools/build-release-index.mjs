@@ -19,7 +19,7 @@ const registry = readJson(path.join(ROOT, "levels", "registry.json"));
 const SECTIONS = [
   { key: "release-nonogram", title: "数织（发布面第一种）", status: "release", type: "nonogram", note: "主发布面，单文件 PWA 各收 20 关做样板" },
   { key: "release-sokoban", title: "推箱子（发布面第二种）", status: "release", type: "sokoban", note: "全量进 PWA，D4 专包为难度主体" },
-  { key: "candidate", title: "数织多解（B 口径，候选）", status: "candidate", type: null, note: "按线索校验判通关，不承诺 D 档，不按解数分档（上限 12）" },
+  { key: "release-multi", title: "数织多解（B 口径，发布面第三种）", status: "release", type: "nonogram-multi", note: "按线索校验判通关，不承诺 D 档；按解数密度分两组，pack-04 因解数中位 9 单独成组" },
   { key: "baseline", title: "数独（仅基线）", status: "baseline", type: null, note: "不打包、不发布，保留作对照" },
   { key: "research", title: "研究线（不进发布面）", status: "research", type: null, note: "不导资产包、不进 PWA，只证明管线可行" },
 ];
@@ -118,19 +118,51 @@ md.push(`在库 ${data.packs} 包 / ${data.total_levels} 关。其中**发布面
 md.push("");
 md.push(`status 分布：${registry.statuses.map((st) => `\`${st}\` ${statusCount[st]} 包 / ${data.levels_by_status[st]} 关`).join("、")}。`);
 md.push("");
-for (const s of surfaces) {
-  md.push(`## ${s.title}`);
-  md.push("");
-  md.push(`${s.note}。角色：\`${s.status}\`，${s.packs.length} 包 / ${s.total_levels} 关。`);
-  md.push("");
-  md.push("| 包 | 关数 | 分档 | 门禁 | bundle | sha256 | 备注 |");
-  md.push("|---|---|---|---|---|---|---|");
-  for (const p of s.packs) {
+const GROUP_TITLES = {
+  "multi-standard": "常规密度（解数中位 4–5，2 解占比 ≤ 14.3%）",
+  "multi-dense": "高解数密度（解数中位 9，24 关里 13 关为 9–12 解）",
+};
+const packRows = (list) => {
+  const out = [];
+  out.push("| 包 | 关数 | 分档 | 门禁 | bundle | sha256 | 备注 |");
+  out.push("|---|---|---|---|---|---|---|");
+  for (const p of list) {
     const tiers = p.tiers ? Object.entries(p.tiers).map(([k, v]) => `${k} ${v}`).join(" / ") : "—";
     const gate = p.gate ? `${p.gate.passed ? "PASS" : "FAIL"} ${p.gate.block}/${p.gate.warn}/${p.gate.info}` : "—";
     const b = p.bundle_bytes ? `${p.bundle_bytes} B` : "未导出";
     const sha = p.bundle_sha256 ? `\`${p.bundle_sha256.slice(0, 12)}…\`` : "—";
-    md.push(`| ${p.pack_id} | ${p.levels ?? "—"} | ${tiers} | ${gate} | ${b} | ${sha} | ${p.note || ""} |`);
+    out.push(`| ${p.pack_id} | ${p.levels ?? "—"} | ${tiers} | ${gate} | ${b} | ${sha} | ${p.note || ""} |`);
+  }
+  return out;
+};
+
+for (const s of surfaces) {
+  md.push(`## ${s.title}`);
+  md.push("");
+  const groupOrder = [];
+  for (const p of s.packs) if (p.group && !groupOrder.includes(p.group)) groupOrder.push(p.group);
+  if (!groupOrder.length) {
+    md.push(`${s.note}。角色：\`${s.status}\`，${s.packs.length} 包 / ${s.total_levels} 关。`);
+    md.push("");
+    for (const line of packRows(s.packs)) md.push(line);
+  } else {
+    md.push(`${s.note}。角色：\`${s.status}\`，${s.packs.length} 包 / ${s.total_levels} 关，按解数密度分 ${groupOrder.length} 组——组间不混排，避免玩家从常规密度直接跳进高解数包。`);
+    md.push("");
+    for (const g of groupOrder) {
+      const list = s.packs.filter((p) => p.group === g);
+      const n = list.reduce((a, p) => a + (p.levels || 0), 0);
+      md.push(`### ${GROUP_TITLES[g] || g}：${list.length} 包 / ${n} 关`);
+      md.push("");
+      for (const line of packRows(list)) md.push(line);
+      md.push("");
+    }
+    const rest = s.packs.filter((p) => !p.group);
+    if (rest.length) {
+      md.push("### 未分组");
+      md.push("");
+      for (const line of packRows(rest)) md.push(line);
+      md.push("");
+    }
   }
   md.push("");
   if (s.type === "sokoban") {

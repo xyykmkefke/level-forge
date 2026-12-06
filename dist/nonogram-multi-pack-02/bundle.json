@@ -2,7 +2,7 @@
   "schema": "level-forge/bundle@1",
   "pack_id": "nonogram-multi-pack-02",
   "type": "nonogram-multi",
-  "ruleset_hash": "sha256:f9bcffa3e1ea2ad09871ad80d6c2309ee05fc5729bd0e97276727821c8f48e4a",
+  "ruleset_hash": "sha256:acbe8d99dde7bda29167f9036e58a3c79b660aa0a7b61e6b819546cfb4f8814f",
   "solver_version": "nonogram-solver/0.1.0",
   "level_count": 24,
   "gate": {
@@ -4201,73 +4201,72 @@
         "cols": 12
       },
       "difficulty_tier": "D1",
-      "solution_hash": "sha256:1ce3cda959f127d42d605bf04fd5d89f7532c4e1de6ef36eeb1f9a731628e655",
+      "solution_hash": "sha256:88f879eb4638161a959024bb79bec73992fd24bf02dd5d7699b03e9e3b1e05a4",
       "rows": 12,
       "cols": 12,
       "row_clues": [
         [],
         [],
+        [
+          8
+        ],
+        [
+          8
+        ],
+        [
+          6
+        ],
+        [
+          6
+        ],
+        [
+          4
+        ],
+        [
+          4
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
         [],
-        [
-          3,
-          3
-        ],
-        [
-          3,
-          3
-        ],
-        [
-          3,
-          3
-        ],
-        [],
-        [],
-        [],
-        [
-          3
-        ],
-        [
-          3
-        ],
-        [
-          3
-        ]
+        []
       ],
       "col_clues": [
-        [
-          3
-        ],
-        [
-          3
-        ],
-        [
-          3
-        ],
-        [
-          3
-        ],
-        [
-          3
-        ],
-        [
-          3
-        ],
-        [],
         [],
         [],
         [
-          3
+          8
         ],
         [
-          3
+          8
         ],
         [
-          3
-        ]
+          6
+        ],
+        [
+          6
+        ],
+        [
+          4
+        ],
+        [
+          4
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [],
+        []
       ],
       "pattern": {
-        "family": "mosaic",
-        "label": "块状马赛克",
+        "family": "stairs",
+        "label": "阶梯",
         "cells": [
           0,
           0,
@@ -4295,21 +4294,14 @@
           0,
           0,
           0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
           1,
           1,
           1,
-          0,
-          0,
+          1,
+          1,
+          1,
+          1,
+          1,
           0,
           0,
           0,
@@ -4320,8 +4312,8 @@
           1,
           1,
           1,
-          0,
-          0,
+          1,
+          1,
           0,
           0,
           0,
@@ -4341,6 +4333,19 @@
           1,
           1,
           1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
           0,
           0,
           0,
@@ -4349,6 +4354,10 @@
           0,
           0,
           0,
+          1,
+          1,
+          1,
+          1,
           0,
           0,
           0,
@@ -4357,19 +4366,8 @@
           0,
           0,
           0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
+          1,
+          1,
           0,
           0,
           0,
@@ -4382,7 +4380,6 @@
           0,
           1,
           1,
-          1,
           0,
           0,
           0,
@@ -4392,9 +4389,6 @@
           0,
           0,
           0,
-          1,
-          1,
-          1,
           0,
           0,
           0,
@@ -4404,9 +4398,14 @@
           0,
           0,
           0,
-          1,
-          1,
-          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -4414,21 +4413,21 @@
           0,
           0
         ],
-        "fillRatio": 0.1875
+        "fillRatio": 0.2777777777777778
       },
-      "pattern_label": "块状马赛克",
-      "solution_count": 2,
+      "pattern_label": "阶梯",
+      "solution_count": 8,
       "bounded_multi": true,
       "metrics": {
         "rounds": 2,
         "backtracks": 0,
         "maxDepth": 0,
-        "firstStepRatio": 0.625,
-        "unknownAtFixpoint": 36,
-        "clueCount": 18,
+        "firstStepRatio": 0.8611,
+        "unknownAtFixpoint": 3,
+        "clueCount": 16,
         "solvedByPropagation": false,
-        "matchesTarget": false,
-        "solutionCount": 2,
+        "matchesTarget": true,
+        "solutionCount": 8,
         "boundedMulti": true
       }
     },

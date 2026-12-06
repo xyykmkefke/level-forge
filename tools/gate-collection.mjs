@@ -121,7 +121,7 @@ for (const type of TYPES) {
 // ---------- 3 PWA 一致性 ----------
 const REGISTRY = readJson(path.join(ROOT, "levels", "registry.json"));
 const regByKey = new Map(REGISTRY.packs.map((e) => [`${e.type}-${path.basename(e.path)}`, e.status]));
-const PWA_STATUS = { nonogram: "release", "nonogram-multi": "candidate", sokoban: "release" };
+const PWA_STATUS = { nonogram: "release", "nonogram-multi": "release", sokoban: "release" };
 const APP_FILES = {
   nonogram: "app/nonogram.html",
   "nonogram-multi": "app/nonogram-multi.html",
@@ -141,7 +141,7 @@ for (const [type, rel] of Object.entries(APP_FILES)) {
     const levels = e.levels || [];
     inApp.set(id, { total, levels: levels.length, gate: e.gate });
   }
-  // PWA 收录口径跟着 registry 的 status 走：发布页只收 release（多解页收 candidate），
+  // PWA 收录口径跟着 registry 的 status 走：三个发布页都只收 release，
   // research / baseline 的包即使目录在磁盘上，也不该出现在发布页里。
   const wanted = PWA_STATUS[type];
   const disk = new Map(packs.filter((p) => p.type === type).map((p) => [`${type}-${p.name}`, p]));

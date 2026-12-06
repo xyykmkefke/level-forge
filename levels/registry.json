@@ -33,29 +33,33 @@
       "pack_id": "nonogram-multi-pack-01",
       "type": "nonogram-multi",
       "path": "levels/nonogram-multi/pack-01",
-      "status": "candidate",
-      "note": "多解 B 口径，解数上限 12；转正门槛五项全过（2 解 14.3%），不按解数分档"
+      "status": "release",
+      "note": "多解 B 口径，解数上限 12；门槛五项全过（2 解 14.3%），与 pack-02/03 同组",
+      "group": "multi-standard"
     },
     {
       "pack_id": "nonogram-multi-pack-02",
       "type": "nonogram-multi",
       "path": "levels/nonogram-multi/pack-02",
-      "status": "candidate",
-      "note": "多解 B 口径，解数上限 12；换关后转正门槛五项全过（2 解 12.5%），不按解数分档"
+      "status": "release",
+      "note": "多解 B 口径，解数上限 12；换关后门槛五项全过（2 解 12.5%），与 pack-01/03 同组",
+      "group": "multi-standard"
     },
     {
       "pack_id": "nonogram-multi-pack-03",
       "type": "nonogram-multi",
       "path": "levels/nonogram-multi/pack-03",
-      "status": "candidate",
-      "note": "多解 B 口径，解数上限 12；转正门槛五项全过（2 解 12.5%），不按解数分档"
+      "status": "release",
+      "note": "多解 B 口径，解数上限 12；门槛五项全过（2 解 12.5%），与 pack-01/02 同组",
+      "group": "multi-standard"
     },
     {
       "pack_id": "nonogram-multi-pack-04",
       "type": "nonogram-multi",
       "path": "levels/nonogram-multi/pack-04",
-      "status": "candidate",
-      "note": "多解 B 口径，混合族；门槛全过但解数中位 9（13 关 9–12 解），密度档高于前三包，转正需单独分组"
+      "status": "release",
+      "note": "解数中位 9（13 关 9–12 解），门槛全过但密度档高于前三包，单独成组",
+      "group": "multi-dense"
     },
     {
       "pack_id": "sokoban-pack-01",

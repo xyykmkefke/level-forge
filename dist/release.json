@@ -2,18 +2,18 @@
   "schema": "level-forge/release@2",
   "registry": "levels/registry.json",
   "statuses": {
-    "release": 13,
-    "candidate": 4,
+    "release": 17,
+    "candidate": 0,
     "baseline": 1,
     "research": 3
   },
   "packs": 21,
   "total_levels": 1467,
-  "release_levels": 1172,
+  "release_levels": 1258,
   "research_levels": 109,
   "levels_by_status": {
-    "release": 1172,
-    "candidate": 86,
+    "release": 1258,
+    "candidate": 0,
     "baseline": 100,
     "research": 109
   },
@@ -527,18 +527,19 @@
       "total_levels": 972
     },
     {
-      "key": "candidate",
-      "status": "candidate",
-      "type": null,
-      "title": "数织多解（B 口径，候选）",
-      "note": "按线索校验判通关，不承诺 D 档，不按解数分档（上限 12）",
+      "key": "release-multi",
+      "status": "release",
+      "type": "nonogram-multi",
+      "title": "数织多解（B 口径，发布面第三种）",
+      "note": "按线索校验判通关，不承诺 D 档；按解数密度分两组，pack-04 因解数中位 9 单独成组",
       "packs": [
         {
           "pack_id": "nonogram-multi-pack-01",
           "type": "nonogram-multi",
           "path": "levels/nonogram-multi/pack-01",
-          "status": "candidate",
-          "note": "多解 B 口径，解数上限 12；转正门槛五项全过（2 解 14.3%），不按解数分档",
+          "status": "release",
+          "note": "多解 B 口径，解数上限 12；门槛五项全过（2 解 14.3%），与 pack-02/03 同组",
+          "group": "multi-standard",
           "levels": 14,
           "tiers": {
             "D1": 14
@@ -559,8 +560,9 @@
           "pack_id": "nonogram-multi-pack-02",
           "type": "nonogram-multi",
           "path": "levels/nonogram-multi/pack-02",
-          "status": "candidate",
-          "note": "多解 B 口径，解数上限 12；换关后转正门槛五项全过（2 解 12.5%），不按解数分档",
+          "status": "release",
+          "note": "多解 B 口径，解数上限 12；换关后门槛五项全过（2 解 12.5%），与 pack-01/03 同组",
+          "group": "multi-standard",
           "levels": 24,
           "tiers": {
             "D1": 24
@@ -572,8 +574,8 @@
             "info": 6,
             "passed": true
           },
-          "bundle_bytes": 85015,
-          "bundle_sha256": "6b29b77f36c159cfaebc4c1963b6c4fd19d1162e0c98ba943de5b691c3bf5060",
+          "bundle_bytes": 84990,
+          "bundle_sha256": "e5e830bfb7f813040af70d25e527284e7d0b3ff3aa8823b426e4f9ee1c888273",
           "exported": true,
           "gate_in_bundle": true
         },
@@ -581,8 +583,9 @@
           "pack_id": "nonogram-multi-pack-03",
           "type": "nonogram-multi",
           "path": "levels/nonogram-multi/pack-03",
-          "status": "candidate",
-          "note": "多解 B 口径，解数上限 12；转正门槛五项全过（2 解 12.5%），不按解数分档",
+          "status": "release",
+          "note": "多解 B 口径，解数上限 12；门槛五项全过（2 解 12.5%），与 pack-01/02 同组",
+          "group": "multi-standard",
           "levels": 24,
           "tiers": {
             "D1": 23,
@@ -604,8 +607,9 @@
           "pack_id": "nonogram-multi-pack-04",
           "type": "nonogram-multi",
           "path": "levels/nonogram-multi/pack-04",
-          "status": "candidate",
-          "note": "多解 B 口径，混合族；门槛全过但解数中位 9（13 关 9–12 解），密度档高于前三包，转正需单独分组",
+          "status": "release",
+          "note": "解数中位 9（13 关 9–12 解），门槛全过但密度档高于前三包，单独成组",
+          "group": "multi-dense",
           "levels": 24,
           "tiers": {
             "D1": 22,

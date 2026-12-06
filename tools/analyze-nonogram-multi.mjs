@@ -103,7 +103,7 @@ const medianAll = (() => {
 const lines = [];
 lines.push("# 多解（bounded multi）难度体检");
 lines.push("");
-lines.push("> 只读既有 manifest 的指标，不重解、不跑生成器。全部 " + rows.length + " 关来自 4 个 candidate 包。");
+lines.push("> 只读既有 manifest 的指标，不重解、不跑生成器。全部 " + rows.length + " 关来自 4 个多解包（status=release，2026-12-06 转正）。");
 lines.push("");
 lines.push("## 0 结论");
 lines.push("");
@@ -137,7 +137,7 @@ lines.push("| 首步未知率（1−firstStepRatio） | " + fmt(rhoOpen, 2) + " 
 lines.push("| 定点未知格 | " + fmt(rhoUnknown, 2) + " | " + (Math.abs(rhoUnknown) >= 0.3 ? "有弱信号" : "基本无关") + " |");
 lines.push("| 求解轮次 | " + fmt(rhoRounds, 2) + " | " + (rhoRounds >= 0.3 ? "解数多的关传播轮次更多" : "轮次与解数无关，多为 2–3 轮") + " |");
 lines.push("");
-lines.push("## 4 对 candidate 转正的意义");
+lines.push("## 4 对多解转正的意义");
 lines.push("");
 lines.push("1. 2 解的关要单独看：它们本质是「带一处歧义的唯一解」，玩家体验接近数织本体而不是多解题，若占比高，转正前应决定是保留为特例还是重出。");
 lines.push("2. 解数与三条难度代理都只有弱相关（|ρ| 最大 " + fmt(Math.max(Math.abs(rhoClue), Math.abs(rhoOpen), Math.abs(rhoUnknown), Math.abs(rhoRounds)), 2) + "），说明**解数不能单独当难度分档依据**，与数织发布面「不按解数分档」的口径一致。");
