@@ -1,0 +1,25 @@
+{
+  "schema": "level-forge/research-freshness@1",
+  "note": "research 包的复检台账：只有 status=research 的包需要登记。last_verified_at 是最近一次 forge check + verify 全过的日期，solver_version 是当时 manifest 里的求解器版本。超过 max_age_days 或求解器版本变了，集级门禁 G21 会 warn。复检完改这两列。",
+  "max_age_days": 90,
+  "packs": [
+    {
+      "pack_id": "nonogram-pack-03",
+      "last_verified_at": "2026-12-06",
+      "solver_version": "nonogram-solver/0.1.0",
+      "note": "100 关，check PASS（warn 52 为主题重复）、verify 0 漂移"
+    },
+    {
+      "pack_id": "sokoban-deep-34",
+      "last_verified_at": "2026-12-06",
+      "solver_version": "sokoban-solver/0.2.0",
+      "note": "8 关，check PASS 0 warn、verify 0 漂移"
+    },
+    {
+      "pack_id": "sokoban-pack-04",
+      "last_verified_at": "2026-12-06",
+      "solver_version": "sokoban-solver/0.2.0",
+      "note": "1 关，check PASS 0 warn、verify 0 漂移"
+    }
+  ]
+}

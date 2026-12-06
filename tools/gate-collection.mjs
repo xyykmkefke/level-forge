@@ -382,6 +382,45 @@ if (!fs.existsSync(REG_PATH)) {
   if (checkedPacks && !badPacks) add("info", "pwa-fresh", `${checkedPacks} 个 PWA 关卡集与 manifest 逐关一致`);
 }
 
+// ---------- G21：research 包的复检台账 ----------
+// research 包不进发布面，也就不进任何常跑校验，放久了会悄悄腐烂（求解器换代、题面失效）。
+// 台账记「上次 check+verify 全过的日期与求解器版本」，这里按 max_age_days 和版本比对，只 warn 不 block。
+{
+  const FRESH_PATH = path.join(ROOT, "levels", "research-freshness.json");
+  const reg = fs.existsSync(REG_PATH) ? readJson(REG_PATH) : { packs: [] };
+  const researchPacks = (reg.packs || []).filter((e) => e.status === "research");
+  if (researchPacks.length) {
+    if (!fs.existsSync(FRESH_PATH)) {
+      add("warn", "research-ledger-missing", "缺 levels/research-freshness.json，research 包没有复检台账");
+    } else {
+      const led = readJson(FRESH_PATH);
+      const maxAge = Number(led.max_age_days) || 90;
+      const byId = new Map((led.packs || []).map((p) => [p.pack_id, p]));
+      const today = new Date();
+      let stale = 0;
+      for (const e of researchPacks) {
+        const rec = byId.get(e.pack_id);
+        const mf = path.join(ROOT, e.path, "manifest.json");
+        if (!rec) { add("warn", `research-unledgered:${e.pack_id}`, "research 包没有复检记录"); stale++; continue; }
+        byId.delete(e.pack_id);
+        const cur = fs.existsSync(mf) ? readJson(mf).solver_version : null;
+        if (cur && rec.solver_version && cur !== rec.solver_version) {
+          add("warn", `research-solver-changed:${e.pack_id}`, `求解器 ${rec.solver_version} → ${cur}，需重跑 forge check + verify`);
+          stale++;
+          continue;
+        }
+        const days = Math.floor((today - new Date(rec.last_verified_at + "T00:00:00Z")) / 86400000);
+        if (Number.isFinite(days) && days > maxAge) {
+          add("warn", `research-stale:${e.pack_id}`, `上次复检 ${rec.last_verified_at}（${days} 天前，上限 ${maxAge} 天）`);
+          stale++;
+        }
+      }
+      for (const id of byId.keys()) add("warn", `research-ledger-orphan:${id}`, `台账里的包 ${id} 不存在或已不是 research`);
+      if (!stale && !byId.size) add("info", "research-fresh", `${researchPacks.length} 个 research 包复检台账在期内`);
+    }
+  }
+}
+
 // ---------- 汇总 ----------
 const counts = { block: 0, warn: 0, info: 0 };
 for (const i of issues) counts[i.level]++;
