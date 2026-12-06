@@ -1,28 +1,159 @@
 {
   "schema": "level-forge/registry@1",
   "note": "每包的去向登记表。status 是唯一口径来源：release=发布面，candidate=实验候选，baseline=仅基线，research=研究样本（不进发布面、不导资产包、不进 PWA）。新增/退役包必须先改这里，build-release-index 与 gate-collection 都按这份表算。",
-  "statuses": ["release", "candidate", "baseline", "research"],
+  "statuses": [
+    "release",
+    "candidate",
+    "baseline",
+    "research"
+  ],
   "packs": [
-    { "pack_id": "nonogram-pack-01", "type": "nonogram", "path": "levels/nonogram/pack-01", "status": "release", "note": "发布面数织第一包" },
-    { "pack_id": "nonogram-pack-02", "type": "nonogram", "path": "levels/nonogram/pack-02", "status": "release", "note": "发布面数织第二包" },
-    { "pack_id": "nonogram-pack-03", "type": "nonogram", "path": "levels/nonogram/pack-03", "status": "research", "note": "演练包：52 条跨尺寸 warn，决定不重出、不上发布面、不进 PWA，保留作回归样本" },
-    { "pack_id": "nonogram-multi-pack-01", "type": "nonogram-multi", "path": "levels/nonogram-multi/pack-01", "status": "candidate", "note": "多解 B 口径，不按解数分档，解数上限 12" },
-    { "pack_id": "nonogram-multi-pack-02", "type": "nonogram-multi", "path": "levels/nonogram-multi/pack-02", "status": "candidate", "note": "多解 B 口径，不按解数分档，解数上限 12" },
-    { "pack_id": "nonogram-multi-pack-03", "type": "nonogram-multi", "path": "levels/nonogram-multi/pack-03", "status": "candidate", "note": "多解 B 口径，不按解数分档，解数上限 12" },
-    { "pack_id": "nonogram-multi-pack-04", "type": "nonogram-multi", "path": "levels/nonogram-multi/pack-04", "status": "candidate", "note": "多解 B 口径，混合族；维持 candidate，不转正进发布面" },
-    { "pack_id": "sokoban-pack-01", "type": "sokoban", "path": "levels/sokoban/pack-01", "status": "release", "note": "D2/D3 基线包，1 条难度曲线 warn 已接受" },
-    { "pack_id": "sokoban-pack-02", "type": "sokoban", "path": "levels/sokoban/pack-02", "status": "release", "note": "10×10 两箱 + 11×11 三箱" },
-    { "pack_id": "sokoban-pack-03", "type": "sokoban", "path": "levels/sokoban/pack-03", "status": "release", "note": "第一个 D4 专包" },
-    { "pack_id": "sokoban-pack-05", "type": "sokoban", "path": "levels/sokoban/pack-05", "status": "release", "note": "D4 专包" },
-    { "pack_id": "sokoban-pack-06", "type": "sokoban", "path": "levels/sokoban/pack-06", "status": "release", "note": "D4 专包" },
-    { "pack_id": "sokoban-pack-07", "type": "sokoban", "path": "levels/sokoban/pack-07", "status": "release", "note": "D4 专包" },
-    { "pack_id": "sokoban-pack-08", "type": "sokoban", "path": "levels/sokoban/pack-08", "status": "release", "note": "D4 专包" },
-    { "pack_id": "sokoban-pack-09", "type": "sokoban", "path": "levels/sokoban/pack-09", "status": "release", "note": "D4 专包" },
-    { "pack_id": "sokoban-pack-10", "type": "sokoban", "path": "levels/sokoban/pack-10", "status": "release", "note": "D4 专包" },
-    { "pack_id": "sokoban-pack-11", "type": "sokoban", "path": "levels/sokoban/pack-11", "status": "release", "note": "D4 专包" },
-    { "pack_id": "sokoban-pack-12", "type": "sokoban", "path": "levels/sokoban/pack-12", "status": "release", "note": "D4 专包，staging 并联合并" },
-    { "pack_id": "sudoku-pack-01", "type": "sudoku", "path": "levels/sudoku/pack-01", "status": "baseline", "note": "仅基线：不打包、不发布、不进 PWA" },
-    { "pack_id": "sokoban-deep-34", "type": "sokoban", "path": "levels/sokoban/research/deep-34", "status": "research", "note": "深区研究样包 8 关（34–40 推），证明深区管线可用，不扩量" },
-    { "pack_id": "sokoban-pack-04", "type": "sokoban", "path": "levels/sokoban/research/pack-04", "status": "research", "note": "D5 研究样包 1 关（43 推），保留作 41+ 可生成的实证" }
+    {
+      "pack_id": "nonogram-pack-01",
+      "type": "nonogram",
+      "path": "levels/nonogram/pack-01",
+      "status": "release",
+      "note": "发布面数织第一包"
+    },
+    {
+      "pack_id": "nonogram-pack-02",
+      "type": "nonogram",
+      "path": "levels/nonogram/pack-02",
+      "status": "release",
+      "note": "发布面数织第二包"
+    },
+    {
+      "pack_id": "nonogram-pack-03",
+      "type": "nonogram",
+      "path": "levels/nonogram/pack-03",
+      "status": "research",
+      "note": "演练包：52 条跨尺寸 warn，决定不重出、不上发布面、不进 PWA，保留作回归样本"
+    },
+    {
+      "pack_id": "nonogram-multi-pack-01",
+      "type": "nonogram-multi",
+      "path": "levels/nonogram-multi/pack-01",
+      "status": "candidate",
+      "note": "多解 B 口径，解数上限 12；转正门槛五项全过（2 解 14.3%），不按解数分档"
+    },
+    {
+      "pack_id": "nonogram-multi-pack-02",
+      "type": "nonogram-multi",
+      "path": "levels/nonogram-multi/pack-02",
+      "status": "candidate",
+      "note": "多解 B 口径，解数上限 12；转正门槛仅 M3 不达标（2 解 16.7% > 15%），换 1 关即可全绿，见 docs/多解-转正门槛-2026-12-06.md"
+    },
+    {
+      "pack_id": "nonogram-multi-pack-03",
+      "type": "nonogram-multi",
+      "path": "levels/nonogram-multi/pack-03",
+      "status": "candidate",
+      "note": "多解 B 口径，解数上限 12；转正门槛五项全过（2 解 12.5%），不按解数分档"
+    },
+    {
+      "pack_id": "nonogram-multi-pack-04",
+      "type": "nonogram-multi",
+      "path": "levels/nonogram-multi/pack-04",
+      "status": "candidate",
+      "note": "多解 B 口径，混合族；门槛全过但解数中位 9（13 关 9–12 解），密度档高于前三包，转正需单独分组"
+    },
+    {
+      "pack_id": "sokoban-pack-01",
+      "type": "sokoban",
+      "path": "levels/sokoban/pack-01",
+      "status": "release",
+      "note": "D2/D3 基线包，1 条难度曲线 warn 已接受"
+    },
+    {
+      "pack_id": "sokoban-pack-02",
+      "type": "sokoban",
+      "path": "levels/sokoban/pack-02",
+      "status": "release",
+      "note": "10×10 两箱 + 11×11 三箱"
+    },
+    {
+      "pack_id": "sokoban-pack-03",
+      "type": "sokoban",
+      "path": "levels/sokoban/pack-03",
+      "status": "release",
+      "note": "第一个 D4 专包"
+    },
+    {
+      "pack_id": "sokoban-pack-05",
+      "type": "sokoban",
+      "path": "levels/sokoban/pack-05",
+      "status": "release",
+      "note": "D4 专包"
+    },
+    {
+      "pack_id": "sokoban-pack-06",
+      "type": "sokoban",
+      "path": "levels/sokoban/pack-06",
+      "status": "release",
+      "note": "D4 专包"
+    },
+    {
+      "pack_id": "sokoban-pack-07",
+      "type": "sokoban",
+      "path": "levels/sokoban/pack-07",
+      "status": "release",
+      "note": "D4 专包"
+    },
+    {
+      "pack_id": "sokoban-pack-08",
+      "type": "sokoban",
+      "path": "levels/sokoban/pack-08",
+      "status": "release",
+      "note": "D4 专包"
+    },
+    {
+      "pack_id": "sokoban-pack-09",
+      "type": "sokoban",
+      "path": "levels/sokoban/pack-09",
+      "status": "release",
+      "note": "D4 专包"
+    },
+    {
+      "pack_id": "sokoban-pack-10",
+      "type": "sokoban",
+      "path": "levels/sokoban/pack-10",
+      "status": "release",
+      "note": "D4 专包"
+    },
+    {
+      "pack_id": "sokoban-pack-11",
+      "type": "sokoban",
+      "path": "levels/sokoban/pack-11",
+      "status": "release",
+      "note": "D4 专包"
+    },
+    {
+      "pack_id": "sokoban-pack-12",
+      "type": "sokoban",
+      "path": "levels/sokoban/pack-12",
+      "status": "release",
+      "note": "D4 专包，staging 并联合并"
+    },
+    {
+      "pack_id": "sudoku-pack-01",
+      "type": "sudoku",
+      "path": "levels/sudoku/pack-01",
+      "status": "baseline",
+      "note": "仅基线：不打包、不发布、不进 PWA"
+    },
+    {
+      "pack_id": "sokoban-deep-34",
+      "type": "sokoban",
+      "path": "levels/sokoban/research/deep-34",
+      "status": "research",
+      "note": "深区研究样包 8 关（34–40 推），证明深区管线可用，不扩量"
+    },
+    {
+      "pack_id": "sokoban-pack-04",
+      "type": "sokoban",
+      "path": "levels/sokoban/research/pack-04",
+      "status": "research",
+      "note": "D5 研究样包 1 关（43 推），保留作 41+ 可生成的实证"
+    }
   ]
 }
