@@ -560,7 +560,7 @@
           "type": "nonogram-multi",
           "path": "levels/nonogram-multi/pack-02",
           "status": "candidate",
-          "note": "多解 B 口径，解数上限 12；转正门槛仅 M3 不达标（2 解 16.7% > 15%），换 1 关即可全绿，见 docs/多解-转正门槛-2026-12-06.md",
+          "note": "多解 B 口径，解数上限 12；换关后转正门槛五项全过（2 解 12.5%），不按解数分档",
           "levels": 24,
           "tiers": {
             "D1": 24

@@ -48,10 +48,10 @@
     {
       "id": "shard-capacity",
       "severity": "info",
-      "message": "容量合规：24 关 / 19062B",
+      "message": "容量合规：24 关 / 19314B",
       "details": {
         "level_count": 24,
-        "bytes": 19062
+        "bytes": 19314
       }
     }
   ]
