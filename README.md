@@ -68,9 +68,9 @@ node tools/diff-pack.mjs dist/nonogram-pack-01 dist/nonogram-pack-02  # 真实�
 node tools/drill-release.mjs                                         # 从 pack-01 + drill/pool-nonogram 装出 pack-02 并重算门禁
 node tools/verify-collection.mjs                                     # 全量复核：每个推箱子包跑 verify（--only 可挑包）
 node tools/shoot-pwa.mjs http://127.0.0.1:8123/app/sokoban.html out.png 1280 960 9  # 真实渲染截图（第 5 个参数是包下标）
-node tools/build-release-index.mjs                           # 按 levels/registry.json 的 status 出发布清单（--check 复算）
-node tools/gate-collection.mjs                               # 集级门禁 G1–G18，含包去向登记与 status 产物一致性        # 发布清单 dist/release.json + docs/发布清单.md（--check 复算）
-node tools/gate-collection.mjs                                       # 集级门禁：16 包 / 1 158 关一致性（block 即非零退出）
+node tools/build-release-index.mjs                                   # 发布清单 dist/release.json + docs/发布清单.md（--check 复算）
+node tools/gate-collection.mjs                                       # 集级门禁 G1–G18：包去向登记 + status 产物一致性（block 即非零退出）
+node tools/analyze-nonogram-multi.mjs                                # 多解 86 关难度体检：解数分布 + 与难度代理的相关性（可 --check）
 node tools/summarize-sokoban-difficulty.mjs                          # 难度代理报告（读 manifest 的 nodes，可 --check 复算）
 node tools/summarize-sokoban-supply.mjs                              # 供给趋势：各 D4 包推数分桶（判断还要不要加包）
 node tools/drill-release.mjs --from 02 --to 03 --retire 20 --add 20   # 第三包演练
