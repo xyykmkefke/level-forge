@@ -10,7 +10,7 @@
   },
   "levels": [
     {
-      "level_id": "nonogram-p01-001",
+      "level_id": "nonogram-p02-001",
       "index": 0,
       "size": {
         "rows": 15,
@@ -130,7 +130,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-002",
+      "level_id": "nonogram-p02-002",
       "index": 1,
       "size": {
         "rows": 15,
@@ -223,7 +223,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-003",
+      "level_id": "nonogram-p02-003",
       "index": 2,
       "size": {
         "rows": 10,
@@ -285,7 +285,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-004",
+      "level_id": "nonogram-p02-004",
       "index": 3,
       "size": {
         "rows": 15,
@@ -390,7 +390,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-005",
+      "level_id": "nonogram-p02-005",
       "index": 4,
       "size": {
         "rows": 15,
@@ -474,7 +474,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-006",
+      "level_id": "nonogram-p02-006",
       "index": 5,
       "size": {
         "rows": 10,
@@ -550,7 +550,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-007",
+      "level_id": "nonogram-p02-007",
       "index": 6,
       "size": {
         "rows": 10,
@@ -626,7 +626,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-008",
+      "level_id": "nonogram-p02-008",
       "index": 7,
       "size": {
         "rows": 10,
@@ -698,7 +698,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-009",
+      "level_id": "nonogram-p02-009",
       "index": 8,
       "size": {
         "rows": 15,
@@ -779,7 +779,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-010",
+      "level_id": "nonogram-p02-010",
       "index": 9,
       "size": {
         "rows": 10,
@@ -851,7 +851,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-011",
+      "level_id": "nonogram-p02-011",
       "index": 10,
       "size": {
         "rows": 15,
@@ -947,7 +947,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-012",
+      "level_id": "nonogram-p02-012",
       "index": 11,
       "size": {
         "rows": 10,
@@ -1011,7 +1011,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-013",
+      "level_id": "nonogram-p02-013",
       "index": 12,
       "size": {
         "rows": 10,
@@ -1089,7 +1089,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-014",
+      "level_id": "nonogram-p02-014",
       "index": 13,
       "size": {
         "rows": 10,
@@ -1175,7 +1175,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-015",
+      "level_id": "nonogram-p02-015",
       "index": 14,
       "size": {
         "rows": 10,
@@ -1247,7 +1247,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-016",
+      "level_id": "nonogram-p02-016",
       "index": 15,
       "size": {
         "rows": 15,
@@ -1329,7 +1329,7 @@
       "pattern_label": "镜像块"
     },
     {
-      "level_id": "nonogram-p01-017",
+      "level_id": "nonogram-p02-017",
       "index": 16,
       "size": {
         "rows": 15,
@@ -1428,7 +1428,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-018",
+      "level_id": "nonogram-p02-018",
       "index": 17,
       "size": {
         "rows": 15,
@@ -1521,7 +1521,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-019",
+      "level_id": "nonogram-p02-019",
       "index": 18,
       "size": {
         "rows": 10,
@@ -1603,7 +1603,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-020",
+      "level_id": "nonogram-p02-020",
       "index": 19,
       "size": {
         "rows": 15,
@@ -1696,7 +1696,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-021",
+      "level_id": "nonogram-p02-021",
       "index": 20,
       "size": {
         "rows": 15,
@@ -1801,7 +1801,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-022",
+      "level_id": "nonogram-p02-022",
       "index": 21,
       "size": {
         "rows": 10,
@@ -1859,7 +1859,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-023",
+      "level_id": "nonogram-p02-023",
       "index": 22,
       "size": {
         "rows": 10,
@@ -1929,7 +1929,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-024",
+      "level_id": "nonogram-p02-024",
       "index": 23,
       "size": {
         "rows": 15,
@@ -2034,7 +2034,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-025",
+      "level_id": "nonogram-p02-025",
       "index": 24,
       "size": {
         "rows": 15,
@@ -2118,7 +2118,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-026",
+      "level_id": "nonogram-p02-026",
       "index": 25,
       "size": {
         "rows": 10,
@@ -2202,7 +2202,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-027",
+      "level_id": "nonogram-p02-027",
       "index": 26,
       "size": {
         "rows": 10,
@@ -2278,7 +2278,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-028",
+      "level_id": "nonogram-p02-028",
       "index": 27,
       "size": {
         "rows": 10,
@@ -2342,7 +2342,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-029",
+      "level_id": "nonogram-p02-029",
       "index": 28,
       "size": {
         "rows": 15,
@@ -2441,7 +2441,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-030",
+      "level_id": "nonogram-p02-030",
       "index": 29,
       "size": {
         "rows": 15,
@@ -2552,7 +2552,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-031",
+      "level_id": "nonogram-p02-031",
       "index": 30,
       "size": {
         "rows": 15,
@@ -2672,7 +2672,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-032",
+      "level_id": "nonogram-p02-032",
       "index": 31,
       "size": {
         "rows": 15,
@@ -2789,7 +2789,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-033",
+      "level_id": "nonogram-p02-033",
       "index": 32,
       "size": {
         "rows": 10,
@@ -2855,7 +2855,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-034",
+      "level_id": "nonogram-p02-034",
       "index": 33,
       "size": {
         "rows": 10,
@@ -2927,7 +2927,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-035",
+      "level_id": "nonogram-p02-035",
       "index": 34,
       "size": {
         "rows": 15,
@@ -3011,7 +3011,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-036",
+      "level_id": "nonogram-p02-036",
       "index": 35,
       "size": {
         "rows": 15,
@@ -3116,7 +3116,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-037",
+      "level_id": "nonogram-p02-037",
       "index": 36,
       "size": {
         "rows": 15,
@@ -3224,7 +3224,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-038",
+      "level_id": "nonogram-p02-038",
       "index": 37,
       "size": {
         "rows": 15,
@@ -3317,7 +3317,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-039",
+      "level_id": "nonogram-p02-039",
       "index": 38,
       "size": {
         "rows": 15,
@@ -3410,7 +3410,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-040",
+      "level_id": "nonogram-p02-040",
       "index": 39,
       "size": {
         "rows": 15,
@@ -3512,7 +3512,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-041",
+      "level_id": "nonogram-p02-041",
       "index": 40,
       "size": {
         "rows": 15,
@@ -3614,7 +3614,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-042",
+      "level_id": "nonogram-p02-042",
       "index": 41,
       "size": {
         "rows": 15,
@@ -3695,7 +3695,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-043",
+      "level_id": "nonogram-p02-043",
       "index": 42,
       "size": {
         "rows": 15,
@@ -3797,7 +3797,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-044",
+      "level_id": "nonogram-p02-044",
       "index": 43,
       "size": {
         "rows": 15,
@@ -3911,7 +3911,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-045",
+      "level_id": "nonogram-p02-045",
       "index": 44,
       "size": {
         "rows": 10,
@@ -3981,7 +3981,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-046",
+      "level_id": "nonogram-p02-046",
       "index": 45,
       "size": {
         "rows": 10,
@@ -4057,7 +4057,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-047",
+      "level_id": "nonogram-p02-047",
       "index": 46,
       "size": {
         "rows": 15,
@@ -4153,7 +4153,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-048",
+      "level_id": "nonogram-p02-048",
       "index": 47,
       "size": {
         "rows": 15,
@@ -4252,7 +4252,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-049",
+      "level_id": "nonogram-p02-049",
       "index": 48,
       "size": {
         "rows": 15,
@@ -4363,7 +4363,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-050",
+      "level_id": "nonogram-p02-050",
       "index": 49,
       "size": {
         "rows": 15,
@@ -4447,7 +4447,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-051",
+      "level_id": "nonogram-p02-051",
       "index": 50,
       "size": {
         "rows": 10,
@@ -4515,7 +4515,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-052",
+      "level_id": "nonogram-p02-052",
       "index": 51,
       "size": {
         "rows": 10,
@@ -4583,7 +4583,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-053",
+      "level_id": "nonogram-p02-053",
       "index": 52,
       "size": {
         "rows": 15,
@@ -4703,7 +4703,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-054",
+      "level_id": "nonogram-p02-054",
       "index": 53,
       "size": {
         "rows": 10,
@@ -4793,7 +4793,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-055",
+      "level_id": "nonogram-p02-055",
       "index": 54,
       "size": {
         "rows": 15,
@@ -4886,7 +4886,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-056",
+      "level_id": "nonogram-p02-056",
       "index": 55,
       "size": {
         "rows": 15,
@@ -4985,7 +4985,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-057",
+      "level_id": "nonogram-p02-057",
       "index": 56,
       "size": {
         "rows": 10,
@@ -5057,7 +5057,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-058",
+      "level_id": "nonogram-p02-058",
       "index": 57,
       "size": {
         "rows": 15,
@@ -5153,7 +5153,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-059",
+      "level_id": "nonogram-p02-059",
       "index": 58,
       "size": {
         "rows": 15,
@@ -5252,7 +5252,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-060",
+      "level_id": "nonogram-p02-060",
       "index": 59,
       "size": {
         "rows": 10,
@@ -5342,7 +5342,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-061",
+      "level_id": "nonogram-p02-061",
       "index": 60,
       "size": {
         "rows": 15,
@@ -5447,7 +5447,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-062",
+      "level_id": "nonogram-p02-062",
       "index": 61,
       "size": {
         "rows": 10,
@@ -5519,7 +5519,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-063",
+      "level_id": "nonogram-p02-063",
       "index": 62,
       "size": {
         "rows": 15,
@@ -5636,7 +5636,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-064",
+      "level_id": "nonogram-p02-064",
       "index": 63,
       "size": {
         "rows": 15,
@@ -5741,7 +5741,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-065",
+      "level_id": "nonogram-p02-065",
       "index": 64,
       "size": {
         "rows": 10,
@@ -5811,7 +5811,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-066",
+      "level_id": "nonogram-p02-066",
       "index": 65,
       "size": {
         "rows": 10,
@@ -5895,7 +5895,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-067",
+      "level_id": "nonogram-p02-067",
       "index": 66,
       "size": {
         "rows": 10,
@@ -5973,7 +5973,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-068",
+      "level_id": "nonogram-p02-068",
       "index": 67,
       "size": {
         "rows": 10,
@@ -6059,7 +6059,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-069",
+      "level_id": "nonogram-p02-069",
       "index": 68,
       "size": {
         "rows": 15,
@@ -6173,7 +6173,7 @@
       "pattern_label": "块状马赛克"
     },
     {
-      "level_id": "nonogram-p01-070",
+      "level_id": "nonogram-p02-070",
       "index": 69,
       "size": {
         "rows": 15,

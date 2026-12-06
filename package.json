@@ -13,7 +13,7 @@
     "export:sudoku": "node tools/export-pack.mjs levels/sudoku/pack-01",
     "export:sokoban": "node tools/export-pack.mjs levels/sokoban/pack-01",
     "diff": "node tools/diff-pack.mjs",
-    "pwa:nonogram": "node tools/build-pwa.mjs",
+    "pwa:nonogram": "node tools/build-pwa.mjs --full",
     "pwa:multi": "node tools/build-pwa.mjs --multi",
     "calibrate:build": "node tools/build-calibration.mjs",
     "calibrate:analyze": "node tools/analyze-calibration.mjs",

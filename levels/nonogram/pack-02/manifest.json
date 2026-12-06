@@ -15,7 +15,7 @@
   "levels": [
     {
       "index": 0,
-      "level_id": "nonogram-p01-001",
+      "level_id": "nonogram-p02-001",
       "size": {
         "rows": 15,
         "cols": 15
@@ -36,7 +36,7 @@
     },
     {
       "index": 1,
-      "level_id": "nonogram-p01-002",
+      "level_id": "nonogram-p02-002",
       "size": {
         "rows": 15,
         "cols": 15
@@ -57,7 +57,7 @@
     },
     {
       "index": 2,
-      "level_id": "nonogram-p01-003",
+      "level_id": "nonogram-p02-003",
       "size": {
         "rows": 10,
         "cols": 10
@@ -78,7 +78,7 @@
     },
     {
       "index": 3,
-      "level_id": "nonogram-p01-004",
+      "level_id": "nonogram-p02-004",
       "size": {
         "rows": 15,
         "cols": 15
@@ -99,7 +99,7 @@
     },
     {
       "index": 4,
-      "level_id": "nonogram-p01-005",
+      "level_id": "nonogram-p02-005",
       "size": {
         "rows": 15,
         "cols": 15
@@ -120,7 +120,7 @@
     },
     {
       "index": 5,
-      "level_id": "nonogram-p01-006",
+      "level_id": "nonogram-p02-006",
       "size": {
         "rows": 10,
         "cols": 10
@@ -141,7 +141,7 @@
     },
     {
       "index": 6,
-      "level_id": "nonogram-p01-007",
+      "level_id": "nonogram-p02-007",
       "size": {
         "rows": 10,
         "cols": 10
@@ -162,7 +162,7 @@
     },
     {
       "index": 7,
-      "level_id": "nonogram-p01-008",
+      "level_id": "nonogram-p02-008",
       "size": {
         "rows": 10,
         "cols": 10
@@ -183,7 +183,7 @@
     },
     {
       "index": 8,
-      "level_id": "nonogram-p01-009",
+      "level_id": "nonogram-p02-009",
       "size": {
         "rows": 15,
         "cols": 15
@@ -204,7 +204,7 @@
     },
     {
       "index": 9,
-      "level_id": "nonogram-p01-010",
+      "level_id": "nonogram-p02-010",
       "size": {
         "rows": 10,
         "cols": 10
@@ -225,7 +225,7 @@
     },
     {
       "index": 10,
-      "level_id": "nonogram-p01-011",
+      "level_id": "nonogram-p02-011",
       "size": {
         "rows": 15,
         "cols": 15
@@ -246,7 +246,7 @@
     },
     {
       "index": 11,
-      "level_id": "nonogram-p01-012",
+      "level_id": "nonogram-p02-012",
       "size": {
         "rows": 10,
         "cols": 10
@@ -267,7 +267,7 @@
     },
     {
       "index": 12,
-      "level_id": "nonogram-p01-013",
+      "level_id": "nonogram-p02-013",
       "size": {
         "rows": 10,
         "cols": 10
@@ -288,7 +288,7 @@
     },
     {
       "index": 13,
-      "level_id": "nonogram-p01-014",
+      "level_id": "nonogram-p02-014",
       "size": {
         "rows": 10,
         "cols": 10
@@ -309,7 +309,7 @@
     },
     {
       "index": 14,
-      "level_id": "nonogram-p01-015",
+      "level_id": "nonogram-p02-015",
       "size": {
         "rows": 10,
         "cols": 10
@@ -330,7 +330,7 @@
     },
     {
       "index": 15,
-      "level_id": "nonogram-p01-016",
+      "level_id": "nonogram-p02-016",
       "size": {
         "rows": 15,
         "cols": 15
@@ -351,7 +351,7 @@
     },
     {
       "index": 16,
-      "level_id": "nonogram-p01-017",
+      "level_id": "nonogram-p02-017",
       "size": {
         "rows": 15,
         "cols": 15
@@ -372,7 +372,7 @@
     },
     {
       "index": 17,
-      "level_id": "nonogram-p01-018",
+      "level_id": "nonogram-p02-018",
       "size": {
         "rows": 15,
         "cols": 15
@@ -393,7 +393,7 @@
     },
     {
       "index": 18,
-      "level_id": "nonogram-p01-019",
+      "level_id": "nonogram-p02-019",
       "size": {
         "rows": 10,
         "cols": 10
@@ -414,7 +414,7 @@
     },
     {
       "index": 19,
-      "level_id": "nonogram-p01-020",
+      "level_id": "nonogram-p02-020",
       "size": {
         "rows": 15,
         "cols": 15
@@ -435,7 +435,7 @@
     },
     {
       "index": 20,
-      "level_id": "nonogram-p01-021",
+      "level_id": "nonogram-p02-021",
       "size": {
         "rows": 15,
         "cols": 15
@@ -456,7 +456,7 @@
     },
     {
       "index": 21,
-      "level_id": "nonogram-p01-022",
+      "level_id": "nonogram-p02-022",
       "size": {
         "rows": 10,
         "cols": 10
@@ -477,7 +477,7 @@
     },
     {
       "index": 22,
-      "level_id": "nonogram-p01-023",
+      "level_id": "nonogram-p02-023",
       "size": {
         "rows": 10,
         "cols": 10
@@ -498,7 +498,7 @@
     },
     {
       "index": 23,
-      "level_id": "nonogram-p01-024",
+      "level_id": "nonogram-p02-024",
       "size": {
         "rows": 15,
         "cols": 15
@@ -519,7 +519,7 @@
     },
     {
       "index": 24,
-      "level_id": "nonogram-p01-025",
+      "level_id": "nonogram-p02-025",
       "size": {
         "rows": 15,
         "cols": 15
@@ -540,7 +540,7 @@
     },
     {
       "index": 25,
-      "level_id": "nonogram-p01-026",
+      "level_id": "nonogram-p02-026",
       "size": {
         "rows": 10,
         "cols": 10
@@ -561,7 +561,7 @@
     },
     {
       "index": 26,
-      "level_id": "nonogram-p01-027",
+      "level_id": "nonogram-p02-027",
       "size": {
         "rows": 10,
         "cols": 10
@@ -582,7 +582,7 @@
     },
     {
       "index": 27,
-      "level_id": "nonogram-p01-028",
+      "level_id": "nonogram-p02-028",
       "size": {
         "rows": 10,
         "cols": 10
@@ -603,7 +603,7 @@
     },
     {
       "index": 28,
-      "level_id": "nonogram-p01-029",
+      "level_id": "nonogram-p02-029",
       "size": {
         "rows": 15,
         "cols": 15
@@ -624,7 +624,7 @@
     },
     {
       "index": 29,
-      "level_id": "nonogram-p01-030",
+      "level_id": "nonogram-p02-030",
       "size": {
         "rows": 15,
         "cols": 15
@@ -645,7 +645,7 @@
     },
     {
       "index": 30,
-      "level_id": "nonogram-p01-031",
+      "level_id": "nonogram-p02-031",
       "size": {
         "rows": 15,
         "cols": 15
@@ -666,7 +666,7 @@
     },
     {
       "index": 31,
-      "level_id": "nonogram-p01-032",
+      "level_id": "nonogram-p02-032",
       "size": {
         "rows": 15,
         "cols": 15
@@ -687,7 +687,7 @@
     },
     {
       "index": 32,
-      "level_id": "nonogram-p01-033",
+      "level_id": "nonogram-p02-033",
       "size": {
         "rows": 10,
         "cols": 10
@@ -708,7 +708,7 @@
     },
     {
       "index": 33,
-      "level_id": "nonogram-p01-034",
+      "level_id": "nonogram-p02-034",
       "size": {
         "rows": 10,
         "cols": 10
@@ -729,7 +729,7 @@
     },
     {
       "index": 34,
-      "level_id": "nonogram-p01-035",
+      "level_id": "nonogram-p02-035",
       "size": {
         "rows": 15,
         "cols": 15
@@ -750,7 +750,7 @@
     },
     {
       "index": 35,
-      "level_id": "nonogram-p01-036",
+      "level_id": "nonogram-p02-036",
       "size": {
         "rows": 15,
         "cols": 15
@@ -771,7 +771,7 @@
     },
     {
       "index": 36,
-      "level_id": "nonogram-p01-037",
+      "level_id": "nonogram-p02-037",
       "size": {
         "rows": 15,
         "cols": 15
@@ -792,7 +792,7 @@
     },
     {
       "index": 37,
-      "level_id": "nonogram-p01-038",
+      "level_id": "nonogram-p02-038",
       "size": {
         "rows": 15,
         "cols": 15
@@ -813,7 +813,7 @@
     },
     {
       "index": 38,
-      "level_id": "nonogram-p01-039",
+      "level_id": "nonogram-p02-039",
       "size": {
         "rows": 15,
         "cols": 15
@@ -834,7 +834,7 @@
     },
     {
       "index": 39,
-      "level_id": "nonogram-p01-040",
+      "level_id": "nonogram-p02-040",
       "size": {
         "rows": 15,
         "cols": 15
@@ -855,7 +855,7 @@
     },
     {
       "index": 40,
-      "level_id": "nonogram-p01-041",
+      "level_id": "nonogram-p02-041",
       "size": {
         "rows": 15,
         "cols": 15
@@ -876,7 +876,7 @@
     },
     {
       "index": 41,
-      "level_id": "nonogram-p01-042",
+      "level_id": "nonogram-p02-042",
       "size": {
         "rows": 15,
         "cols": 15
@@ -897,7 +897,7 @@
     },
     {
       "index": 42,
-      "level_id": "nonogram-p01-043",
+      "level_id": "nonogram-p02-043",
       "size": {
         "rows": 15,
         "cols": 15
@@ -918,7 +918,7 @@
     },
     {
       "index": 43,
-      "level_id": "nonogram-p01-044",
+      "level_id": "nonogram-p02-044",
       "size": {
         "rows": 15,
         "cols": 15
@@ -939,7 +939,7 @@
     },
     {
       "index": 44,
-      "level_id": "nonogram-p01-045",
+      "level_id": "nonogram-p02-045",
       "size": {
         "rows": 10,
         "cols": 10
@@ -960,7 +960,7 @@
     },
     {
       "index": 45,
-      "level_id": "nonogram-p01-046",
+      "level_id": "nonogram-p02-046",
       "size": {
         "rows": 10,
         "cols": 10
@@ -981,7 +981,7 @@
     },
     {
       "index": 46,
-      "level_id": "nonogram-p01-047",
+      "level_id": "nonogram-p02-047",
       "size": {
         "rows": 15,
         "cols": 15
@@ -1002,7 +1002,7 @@
     },
     {
       "index": 47,
-      "level_id": "nonogram-p01-048",
+      "level_id": "nonogram-p02-048",
       "size": {
         "rows": 15,
         "cols": 15
@@ -1023,7 +1023,7 @@
     },
     {
       "index": 48,
-      "level_id": "nonogram-p01-049",
+      "level_id": "nonogram-p02-049",
       "size": {
         "rows": 15,
         "cols": 15
@@ -1044,7 +1044,7 @@
     },
     {
       "index": 49,
-      "level_id": "nonogram-p01-050",
+      "level_id": "nonogram-p02-050",
       "size": {
         "rows": 15,
         "cols": 15
@@ -1065,7 +1065,7 @@
     },
     {
       "index": 50,
-      "level_id": "nonogram-p01-051",
+      "level_id": "nonogram-p02-051",
       "size": {
         "rows": 10,
         "cols": 10
@@ -1086,7 +1086,7 @@
     },
     {
       "index": 51,
-      "level_id": "nonogram-p01-052",
+      "level_id": "nonogram-p02-052",
       "size": {
         "rows": 10,
         "cols": 10
@@ -1107,7 +1107,7 @@
     },
     {
       "index": 52,
-      "level_id": "nonogram-p01-053",
+      "level_id": "nonogram-p02-053",
       "size": {
         "rows": 15,
         "cols": 15
@@ -1128,7 +1128,7 @@
     },
     {
       "index": 53,
-      "level_id": "nonogram-p01-054",
+      "level_id": "nonogram-p02-054",
       "size": {
         "rows": 10,
         "cols": 10
@@ -1149,7 +1149,7 @@
     },
     {
       "index": 54,
-      "level_id": "nonogram-p01-055",
+      "level_id": "nonogram-p02-055",
       "size": {
         "rows": 15,
         "cols": 15
@@ -1170,7 +1170,7 @@
     },
     {
       "index": 55,
-      "level_id": "nonogram-p01-056",
+      "level_id": "nonogram-p02-056",
       "size": {
         "rows": 15,
         "cols": 15
@@ -1191,7 +1191,7 @@
     },
     {
       "index": 56,
-      "level_id": "nonogram-p01-057",
+      "level_id": "nonogram-p02-057",
       "size": {
         "rows": 10,
         "cols": 10
@@ -1212,7 +1212,7 @@
     },
     {
       "index": 57,
-      "level_id": "nonogram-p01-058",
+      "level_id": "nonogram-p02-058",
       "size": {
         "rows": 15,
         "cols": 15
@@ -1233,7 +1233,7 @@
     },
     {
       "index": 58,
-      "level_id": "nonogram-p01-059",
+      "level_id": "nonogram-p02-059",
       "size": {
         "rows": 15,
         "cols": 15
@@ -1254,7 +1254,7 @@
     },
     {
       "index": 59,
-      "level_id": "nonogram-p01-060",
+      "level_id": "nonogram-p02-060",
       "size": {
         "rows": 10,
         "cols": 10
@@ -1275,7 +1275,7 @@
     },
     {
       "index": 60,
-      "level_id": "nonogram-p01-061",
+      "level_id": "nonogram-p02-061",
       "size": {
         "rows": 15,
         "cols": 15
@@ -1296,7 +1296,7 @@
     },
     {
       "index": 61,
-      "level_id": "nonogram-p01-062",
+      "level_id": "nonogram-p02-062",
       "size": {
         "rows": 10,
         "cols": 10
@@ -1317,7 +1317,7 @@
     },
     {
       "index": 62,
-      "level_id": "nonogram-p01-063",
+      "level_id": "nonogram-p02-063",
       "size": {
         "rows": 15,
         "cols": 15
@@ -1338,7 +1338,7 @@
     },
     {
       "index": 63,
-      "level_id": "nonogram-p01-064",
+      "level_id": "nonogram-p02-064",
       "size": {
         "rows": 15,
         "cols": 15
@@ -1359,7 +1359,7 @@
     },
     {
       "index": 64,
-      "level_id": "nonogram-p01-065",
+      "level_id": "nonogram-p02-065",
       "size": {
         "rows": 10,
         "cols": 10
@@ -1380,7 +1380,7 @@
     },
     {
       "index": 65,
-      "level_id": "nonogram-p01-066",
+      "level_id": "nonogram-p02-066",
       "size": {
         "rows": 10,
         "cols": 10
@@ -1401,7 +1401,7 @@
     },
     {
       "index": 66,
-      "level_id": "nonogram-p01-067",
+      "level_id": "nonogram-p02-067",
       "size": {
         "rows": 10,
         "cols": 10
@@ -1422,7 +1422,7 @@
     },
     {
       "index": 67,
-      "level_id": "nonogram-p01-068",
+      "level_id": "nonogram-p02-068",
       "size": {
         "rows": 10,
         "cols": 10
@@ -1443,7 +1443,7 @@
     },
     {
       "index": 68,
-      "level_id": "nonogram-p01-069",
+      "level_id": "nonogram-p02-069",
       "size": {
         "rows": 15,
         "cols": 15
@@ -1464,7 +1464,7 @@
     },
     {
       "index": 69,
-      "level_id": "nonogram-p01-070",
+      "level_id": "nonogram-p02-070",
       "size": {
         "rows": 15,
         "cols": 15

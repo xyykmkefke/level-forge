@@ -30,7 +30,7 @@ node tools/probe-rate.mjs 11 3 8 15                                  # 产出率
 node tools/experiment-refute.mjs                                     # 数织有界反证实验（不改默认口径）
 node tools/sample-families.mjs                                       # 22 图案族产出率采样
 node tools/sweep-family-sizes.mjs                                    # 22 族 × 10/12/15 尺寸可解率扫描
-node tools/build-pwa.mjs                                             # 生成单文件数织 PWA（app/nonogram.html）
+node tools/build-pwa.mjs --full                                      # 生成数织 PWA（app/nonogram.html，全量 200 关；不带 --full 走 20 关抽样）
 node tools/build-pwa.mjs --multi                                     # 生成多解样板（app/nonogram-multi.html，按线索校验）
 node tools/build-sokoban-pwa.mjs                                     # 生成单文件推箱子 PWA（app/sokoban.html，两包可选）
 node tools/build-corpus.mjs sokoban --count 48 --pack 02 --sizes 10,11 --seed-base 300000  # 推箱子扩量包
@@ -71,6 +71,7 @@ node tools/shoot-pwa.mjs http://127.0.0.1:8123/app/sokoban.html out.png 1280 960
 node tools/build-release-index.mjs                                   # 发布清单 dist/release.json + docs/发布清单.md（--check 复算）
 node tools/gate-collection.mjs                                       # 集级门禁 G1–G18：包去向登记 + status 产物一致性（block 即非零退出）
 node tools/analyze-nonogram-multi.mjs                                # 多解 86 关难度体检：解数分布 + 与难度代理的相关性（可 --check）
+node tools/renumber-level-ids.mjs --pack-dir levels/nonogram/pack-02 --prefix nonogram-p02  # 修正包内编号前缀（避开已占号）
 node tools/check-multi-promotion.mjs                                 # 多解转正门槛自检（M1–M5 逐包判，--strict 当 CI 用）
 node tools/replace-multi-level.mjs --pack 02 --level nonogram-multi-p02-018 --min-sols 3  # 按编号换单关并重算哈希/曲线/索引
 node tools/summarize-sokoban-difficulty.mjs                          # 难度代理报告（读 manifest 的 nodes，可 --check 复算）

@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MULTI = process.argv.includes('--multi');
+const FULL = process.argv.includes('--full');
 const TYPE_DIR = MULTI ? 'nonogram-multi' : 'nonogram';
 
 function samplePack(packDir, answerPath, multi = false) {
@@ -20,9 +21,16 @@ function samplePack(packDir, answerPath, multi = false) {
   }
   if (multi) {
     picked.push(...byTier.D1, ...(byTier.D2 || []));
+  } else if (FULL) {
+    // 全量：发布面有多少关就收多少关，不再抽样。数织页此前每包只收 20 关样板，
+    // 与多解页（86/86）、推箱子页（972/972）口径不一致，发布面 200 关有 160 关点不到。
+    for (const lv of puzzles.levels) {
+      const ans = answers[lv.level_id];
+      if (ans) picked.push({ ...lv, answer: ans.cells, solution_count: lv.solution_count ?? null });
+    }
   }
-  // 样板要能看出难度差别：D1 取 10 关、D2 取 10 关，按关卡序号排
-  if (!multi) {
+  // 抽样样板：D1 取 10 关、D2 取 10 关，按关卡序号排
+  if (!multi && !FULL) {
   for (const tier of ['D1', 'D2']) {
     const bucket = byTier[tier] || [];
     const step = Math.max(1, Math.floor(bucket.length / 10));
@@ -32,8 +40,8 @@ function samplePack(packDir, answerPath, multi = false) {
   }
   }
   picked.sort((a, b) => a.index - b.index);
-  // D2 只有 8 关，凑不满 20 时用 D1 补齐，保证样板有 20 关可点
-  if (!multi && picked.length < 20) {
+  // 抽样时 D2 只有 8 关，凑不满 20 用 D1 补齐
+  if (!multi && !FULL && picked.length < 20) {
     for (const lv of puzzles.levels) {
       if (picked.length >= 20) break;
       if (picked.some((p) => p.level_id === lv.level_id)) continue;
@@ -186,7 +194,7 @@ const html = `<!doctype html>
   <div class="toast" id="toast">左键填格，右键标空；也可用下方按钮切换模式。</div>
 
   <footer>
-    数据来自 <code>levels/${TYPE_DIR}/&lt;pack&gt;</code>（${MULTI ? '全量收录，多解按线索校验，仅私有 dogfood' : '每包抽样 20 关，含答案，仅私有 dogfood'}）；求解器 <span id="solver"></span>。<br />
+    数据来自 <code>levels/${TYPE_DIR}/&lt;pack&gt;</code>（${MULTI ? '全量收录，多解按线索校验，仅私有 dogfood' : FULL ? '全量收录（与发布面一致），含答案，仅私有 dogfood' : '每包抽样 20 关，含答案，仅私有 dogfood'}）；求解器 <span id="solver"></span>。<br />
     ${MULTI ? '多解题：任意满足行/列线索的填法都算通关，界面上会显示该关解数。' : ''}
     单文件、零外部请求；安装到桌面需要托管在 http(s) 下（file:// 不能注册 Service Worker）。
   </footer>
