@@ -69,6 +69,7 @@ node tools/drill-release.mjs                                         # 从 pack-
 node tools/verify-collection.mjs                                     # 全量复核：每个推箱子包跑 verify（--only 可挑包）
 node tools/shoot-pwa.mjs http://127.0.0.1:8123/app/sokoban.html out.png 1280 960 9  # 真实渲染截图（第 5 个参数是包下标）
 node tools/build-release-index.mjs                                   # 发布清单 dist/release.json + docs/发布清单.md（--check 复算）
+node tools/acceptance.mjs                                             # 收尾验收：单测 + 哈希/曲线/发布清单复算 + 多解门槛 + 集级门禁，一条命令 1.6 s（npm run acceptance）
 node tools/gate-collection.mjs                                       # 集级门禁 G1–G21：包去向登记 + status 产物一致性 + 产物新鲜度（block 即非零退出）
 node tools/analyze-nonogram-multi.mjs                                # 多解 86 关难度体检：解数分布 + 与难度代理的相关性（可 --check）
 node tools/renumber-level-ids.mjs --pack-dir levels/nonogram/pack-02 --prefix nonogram-p02  # 修正包内编号前缀（避开已占号）
