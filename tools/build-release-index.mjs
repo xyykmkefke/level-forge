@@ -50,7 +50,8 @@ const pushStats = (levels) => {
   if (!xs.length) return null;
   xs.sort((a, b) => a - b);
   const d4 = xs.length - buckets["≤24"];
-  return { n: xs.length, d4, min: xs[0], max: xs[xs.length - 1], median: xs[Math.floor(xs.length / 2)], buckets };
+  const derived = { D4a: buckets["25–27"], D4b: buckets["28–30"] + buckets["31–33"] + buckets["34–40"] + buckets["41+"] };
+  return { n: xs.length, d4, min: xs[0], max: xs[xs.length - 1], median: xs[Math.floor(xs.length / 2)], buckets, derived };
 };
 
 const entries = registry.packs.map((e) => {
@@ -153,6 +154,23 @@ for (const s of surfaces) {
       md.push(`| **合计** | **${totalN}** | **${totalD4}** | — | ${PUSH_BUCKETS.map((k) => total[k]).join(" | ")} | **${((totalLow / totalD4) * 100).toFixed(1)}%** |`);
       md.push("");
       md.push(`25–28 推占发布面 D4 的 ${((totalLow / totalD4) * 100).toFixed(1)}%（${totalLow}/${totalD4}）；九个 D4 专包各自的中位推数都是 27，正落在这段里。要细分 D4a/D4b 的话，切点应从这一段内部找（例如 25–27 / 28–40），而不是在 25 推处再切一刀。`);
+      md.push("");
+      md.push("### 若按 25–27 / 28–40 切 D4a / D4b（只读模拟）");
+      md.push("");
+      md.push("下面这组数只回答「如果切开，发布面长什么样」。`tierFor`、manifest 的 `difficulty_tier`、G6 门禁文案全都没动，切了不会生效，也不影响任何校验。");
+      md.push("");
+      md.push("| 包 | D4 关 | D4a（25–27） | D4b（28–40） | D4a 占比 |");
+      md.push("|---|---|---|---|---|");
+      let d4a = 0, d4b = 0;
+      for (const p of withPushes) {
+        const st = p.push_stats;
+        if (!st.d4) continue;
+        d4a += st.derived.D4a; d4b += st.derived.D4b;
+        md.push("| " + p.pack_id + " | " + st.d4 + " | " + st.derived.D4a + " | " + st.derived.D4b + " | " + ((st.derived.D4a / st.d4) * 100).toFixed(1) + "% |");
+      }
+      md.push("| **合计** | **" + (d4a + d4b) + "** | **" + d4a + "** | **" + d4b + "** | **" + ((d4a / (d4a + d4b)) * 100).toFixed(1) + "%** |");
+      md.push("");
+      md.push("切开的真实代价在别处：9 个 D4 专包的 manifest 要全量重写 `difficulty_tier`、G6 的阈值表要扩成五段、PWA 的难度标签与 54/55 等历史截图全部过期。只读模拟的意义是先把「切完长什么样」摆出来，再决定值不值。");
       md.push("");
     }
   }

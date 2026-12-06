@@ -48,7 +48,7 @@
 - 校准判据干跑 `docs/校准判据干跑-2026-12-06.md`：用合成分布（`tools/synth-calibration-sokoban.mjs`，rise / flat 两模型）验证 `analyze-calibration-sokoban.mjs` 的判别方向。原判据（边界线性斜率 / 全程）会把真同向数据判死（0.17），逐版推到 v4：分段回归结点 25，`b₂/b₁ ≥ 0.5`；rise 4 个 seed 得 0.71–0.86 全通过，flat 得 0.01 / 0.07 / −0.01 全拒绝。真人数据仍 0，结论只证明判据可用，不证明 D4 下沿真实成立。
 - 包去向登记表 `levels/registry.json`（2026-12-06）：每包一行 `status`（release / candidate / baseline / research），成为「能不能发」的唯一口径来源。`build-release-index` 与 `gate-collection` 都按它算，不再各维护一份包名单；新增 G17（登记覆盖：磁盘上的包必须登记、登记必须指到真包、status 合法、无重复）与 G18（status 与产物一致：release/candidate 必须有 PASS 门禁与带门禁的资产包，research 不得留 dist 资产包）。删 registry 条目注入验证能拦（还原后回 PASS）。
 - 口径落定（2026-12-06，见 `docs/口径-包去向-2026-12-06.md`）：`nonogram-pack-03` 定性演练包（research，不重出、不进发布面、已从 PWA 与 `dist/` 移除）；`sudoku-pack-01` 仅 baseline；多解四包维持 candidate 不转正；D5 样包 `research/pack-04` 保留；D4 不细分子档。
-- 发布清单补「推数分布」（2026-12-06）：`build-release-index` 从 manifest 的 `metrics.pushes` 分桶（≤24 / 25–27 / 28–30 / 31–33 / 34–40 / 41+），不改 `tierFor`。发布面 900 关 D4 里 **25–28 推占 83.0%（747/900）**，九个 D4 专包中位推数全为 27；要细分 D4 应在这段内部找切点，而不是在 25 推再切一刀。
+- 发布清单补「推数分布」（2026-12-06）：`build-release-index` 从 manifest 的 `metrics.pushes` 分桶（≤24 / 25–27 / 28–30 / 31–33 / 34–40 / 41+），不改 `tierFor`。发布面 900 关 D4 里 **25–28 推占 83.0%（747/900）**，九个 D4 专包中位推数全为 27；要细分 D4 应在这段内部找切点，而不是在 25 推再切一刀。同一小节给出只读模拟：按 25–27 / 28–40 切成 D4a / D4b 为 **505 / 395 关（56.1% / 43.9%）**，九个包 D4a 占比 53%–62%；`tierFor`、manifest、G6 均未动，切了不生效。
 
 ## 已知缺口
 
