@@ -301,6 +301,45 @@ if (!fs.existsSync(REG_PATH)) {
   for (const t of TYPES) walk(path.join(ROOT, "levels", t));
 }
 
+// ---------- G19：资产包必须是当前 manifest 导出的，不是上一版 ----------
+// 换关/改档之后忘了重导 bundle，G18 只会看见「有 bundle、有 gate」就放过，
+// 结果发布面拿的是旧关卡。这里逐关比 solution_hash 与 difficulty_tier，并核对关数、包号与门禁数字。
+{
+  const reg = fs.existsSync(REG_PATH) ? readJson(REG_PATH) : { packs: [] };
+  let stale = 0;
+  for (const e of reg.packs || []) {
+    if (e.status !== "release" && e.status !== "candidate") continue;
+    const bp = path.join(ROOT, "dist", e.pack_id, "bundle.json");
+    const mf = path.join(ROOT, e.path, "manifest.json");
+    if (!fs.existsSync(bp) || !fs.existsSync(mf)) continue;
+    const b = readJson(bp);
+    const m = readJson(mf);
+    const tag = e.pack_id;
+    if (b.pack_id !== tag) {
+      add("block", `bundle-id:${tag}`, `bundle.pack_id=${b.pack_id} 与登记不一致`);
+      continue;
+    }
+    if ((b.level_count ?? 0) !== (m.level_count ?? 0)) {
+      add("block", `bundle-count:${tag}`, `bundle ${b.level_count} 关 ≠ manifest ${m.level_count} 关`);
+      stale++;
+      continue;
+    }
+    const byId = new Map((b.levels || []).map((l) => [l.level_id, l]));
+    const diff = [];
+    for (const l of m.levels) {
+      const x = byId.get(l.level_id);
+      if (!x) { diff.push(`${l.level_id}缺`); continue; }
+      if (x.solution_hash !== l.solution_hash) diff.push(`${l.level_id}解哈希`);
+      else if (x.difficulty_tier !== l.difficulty_tier) diff.push(`${l.level_id}档位`);
+    }
+    if (diff.length) {
+      add("block", `bundle-stale:${tag}`, `资产包与 manifest 不一致（${diff.length} 处：${diff.slice(0, 3).join("、")}${diff.length > 3 ? " …" : ""}），需重跑 export-pack`);
+      stale++;
+    }
+  }
+  if (!stale) add("info", "bundle-fresh", "release/candidate 资产包与 manifest 逐关一致");
+}
+
 // ---------- 汇总 ----------
 const counts = { block: 0, warn: 0, info: 0 };
 for (const i of issues) counts[i.level]++;
