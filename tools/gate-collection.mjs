@@ -340,6 +340,48 @@ if (!fs.existsSync(REG_PATH)) {
   if (!stale) add("info", "bundle-fresh", "release/candidate 资产包与 manifest 逐关一致");
 }
 
+// ---------- G20：PWA 内联关卡必须对得上当前 manifest ----------
+// G9 只核对关数与门禁数字，不看具体是哪几关。换关后只重建了 bundle、没重建 PWA，
+// 页面照样 PASS，玩家玩到的是旧题面。这里逐关比 level_id、solution_hash、档位（推箱子比 pushes）。
+{
+  const reg = fs.existsSync(REG_PATH) ? readJson(REG_PATH) : { packs: [] };
+  const regBy = new Map((reg.packs || []).map((e) => [`${e.type}/${path.basename(e.path)}`, e]));
+  let checkedPacks = 0, badPacks = 0;
+  for (const [type, rel] of Object.entries(APP_FILES)) {
+    const file = path.join(ROOT, rel);
+    if (!fs.existsSync(file)) continue;
+    const m = fs.readFileSync(file, "utf8").match(/const DATA = (\{[\s\S]*?\});\n/);
+    if (!m) continue;
+    const data = JSON.parse(m[1]);
+    for (const pk of data.packs || []) {
+      const id = pk.pack || pk.pack_id;
+      const shortId = id.startsWith(type + "-") ? id.slice(type.length + 1) : id;
+      const entry = regBy.get(`${type}/${shortId}`);
+      const mf = entry ? path.join(ROOT, entry.path, "manifest.json") : null;
+      if (!mf || !fs.existsSync(mf)) continue;
+      checkedPacks++;
+      const man = readJson(mf);
+      const byId = new Map(man.levels.map((l) => [l.level_id, l]));
+      const diff = [];
+      for (const l of pk.levels || []) {
+        const src = byId.get(l.level_id);
+        if (!src) { diff.push(`${l.level_id}不在manifest`); continue; }
+        const pwaHash = l.solution_hash;
+        if (pwaHash && src.solution_hash && pwaHash !== src.solution_hash) diff.push(`${l.level_id}解哈希`);
+        const pwaTier = l.difficulty_tier || l.tier;
+        if (pwaTier && src.difficulty_tier && pwaTier !== src.difficulty_tier) diff.push(`${l.level_id}档位`);
+        const pwaPush = l.pushes;
+        if (Number.isFinite(pwaPush) && src.metrics && Number.isFinite(src.metrics.pushes) && pwaPush !== src.metrics.pushes) diff.push(`${l.level_id}推数`);
+      }
+      if (diff.length) {
+        badPacks++;
+        add("block", `pwa-stale:${type}:${id}`, `PWA 内联关卡与 manifest 不一致（${diff.length} 处：${diff.slice(0, 3).join("、")}${diff.length > 3 ? " …" : ""}），需重跑 build-pwa`);
+      }
+    }
+  }
+  if (checkedPacks && !badPacks) add("info", "pwa-fresh", `${checkedPacks} 个 PWA 关卡集与 manifest 逐关一致`);
+}
+
 // ---------- 汇总 ----------
 const counts = { block: 0, warn: 0, info: 0 };
 for (const i of issues) counts[i.level]++;
