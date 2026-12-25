@@ -10,7 +10,7 @@
   },
   "summary": {
     "block": 0,
-    "warn": 9,
+    "warn": 8,
     "info": 5,
     "passed": true
   },
@@ -26,17 +26,6 @@
       "severity": "info",
       "message": "难度曲线无断崖（相邻差分 ≤ 2 档）",
       "details": {}
-    },
-    {
-      "id": "theme-repeat-cross-size",
-      "severity": "warn",
-      "message": "跨尺寸图案重复：nonogram-p01-001 ≈ nonogram-p01-014（相似度 1.000）",
-      "details": {
-        "a": "nonogram-p01-001",
-        "b": "nonogram-p01-014",
-        "similarity": 1,
-        "crossSize": true
-      }
     },
     {
       "id": "theme-repeat-cross-size",
@@ -141,10 +130,10 @@
     {
       "id": "shard-capacity",
       "severity": "info",
-      "message": "容量合规：100 关 / 40602B",
+      "message": "容量合规：100 关 / 40590B",
       "details": {
         "level_count": 100,
-        "bytes": 40602
+        "bytes": 40590
       }
     }
   ]

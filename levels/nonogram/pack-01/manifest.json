@@ -293,15 +293,15 @@
         "rows": 10,
         "cols": 10
       },
-      "solution_hash": "sha256:6969653320f5401ed7d40210244437ace094f5e756ced0013022e49bf5dc5e81",
+      "solution_hash": "sha256:ff1000247a9d698a5ec043c895bbcd9ee2c14526678fac9091e64c63a61a5f1f",
       "difficulty_tier": "D1",
       "metrics": {
-        "rounds": 1,
+        "rounds": 2,
         "backtracks": 0,
         "maxDepth": 0,
-        "firstStepRatio": 1,
+        "firstStepRatio": 0.9,
         "unknownAtFixpoint": 0,
-        "clueCount": 32,
+        "clueCount": 28,
         "solvedByPropagation": true,
         "matchesTarget": true
       },

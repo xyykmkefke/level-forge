@@ -1,37 +1,25 @@
 {
-  "levels": 338,
-  "crossSizePairs": 30336,
+  "levels": 386,
+  "crossSizePairs": 36960,
   "max": 1,
-  "ge090": 107,
-  "ge085": 325,
-  "ge080": 940,
-  "ge075": 2360,
+  "ge090": 108,
+  "ge085": 375,
+  "ge080": 1115,
+  "ge075": 2854,
   "samePack": {
-    "ge090": 34,
-    "ge085": 100,
-    "ge080": 274
+    "ge090": 33,
+    "ge085": 99,
+    "ge080": 273
   },
   "crossPack": {
-    "ge090": 73,
-    "ge085": 225,
-    "ge080": 666
+    "ge090": 75,
+    "ge085": 276,
+    "ge080": 842
   },
   "top": [
     {
       "a": "nonogram-p01-001",
-      "b": "nonogram-p01-014",
-      "pa": "nonogram-pack-01",
-      "pb": "nonogram-pack-01",
-      "samePack": true,
-      "aSize": "15x15",
-      "bSize": "10x10",
-      "aLabel": "块状马赛克",
-      "bLabel": "块状马赛克",
-      "sim": 1
-    },
-    {
-      "a": "nonogram-p01-001",
-      "b": "nonogram-p01-014",
+      "b": "nonogram-p02-014",
       "pa": "nonogram-pack-01",
       "pb": "nonogram-pack-02",
       "samePack": false,
@@ -43,7 +31,7 @@
     },
     {
       "a": "nonogram-p01-001",
-      "b": "nonogram-p01-014",
+      "b": "nonogram-p03-014",
       "pa": "nonogram-pack-01",
       "pb": "nonogram-pack-03",
       "samePack": false,
@@ -67,7 +55,7 @@
     },
     {
       "a": "nonogram-p01-006",
-      "b": "nonogram-p01-021",
+      "b": "nonogram-p02-021",
       "pa": "nonogram-pack-01",
       "pb": "nonogram-pack-02",
       "samePack": false,
@@ -79,31 +67,7 @@
     },
     {
       "a": "nonogram-p01-006",
-      "b": "nonogram-p01-021",
-      "pa": "nonogram-pack-01",
-      "pb": "nonogram-pack-03",
-      "samePack": false,
-      "aSize": "10x10",
-      "bSize": "15x15",
-      "aLabel": "块状马赛克",
-      "bLabel": "块状马赛克",
-      "sim": 1
-    },
-    {
-      "a": "nonogram-p01-014",
-      "b": "nonogram-p01-001",
-      "pa": "nonogram-pack-01",
-      "pb": "nonogram-pack-02",
-      "samePack": false,
-      "aSize": "10x10",
-      "bSize": "15x15",
-      "aLabel": "块状马赛克",
-      "bLabel": "块状马赛克",
-      "sim": 1
-    },
-    {
-      "a": "nonogram-p01-014",
-      "b": "nonogram-p01-001",
+      "b": "nonogram-p03-021",
       "pa": "nonogram-pack-01",
       "pb": "nonogram-pack-03",
       "samePack": false,
@@ -139,7 +103,7 @@
     },
     {
       "a": "nonogram-p01-021",
-      "b": "nonogram-p01-006",
+      "b": "nonogram-p02-006",
       "pa": "nonogram-pack-01",
       "pb": "nonogram-pack-02",
       "samePack": false,
@@ -151,7 +115,7 @@
     },
     {
       "a": "nonogram-p01-021",
-      "b": "nonogram-p01-006",
+      "b": "nonogram-p03-006",
       "pa": "nonogram-pack-01",
       "pb": "nonogram-pack-03",
       "samePack": false,
@@ -253,6 +217,42 @@
       "samePack": false,
       "aSize": "10x10",
       "bSize": "15x15",
+      "aLabel": "块状马赛克",
+      "bLabel": "块状马赛克",
+      "sim": 1
+    },
+    {
+      "a": "nonogram-p01-090",
+      "b": "nonogram-p03-311",
+      "pa": "nonogram-pack-01",
+      "pb": "nonogram-pack-03",
+      "samePack": false,
+      "aSize": "10x10",
+      "bSize": "15x15",
+      "aLabel": "块状马赛克",
+      "bLabel": "块状马赛克",
+      "sim": 1
+    },
+    {
+      "a": "nonogram-p01-096",
+      "b": "nonogram-p02-118",
+      "pa": "nonogram-pack-01",
+      "pb": "nonogram-pack-02",
+      "samePack": false,
+      "aSize": "10x10",
+      "bSize": "15x15",
+      "aLabel": "块状马赛克",
+      "bLabel": "块状马赛克",
+      "sim": 1
+    },
+    {
+      "a": "nonogram-p02-001",
+      "b": "nonogram-p02-014",
+      "pa": "nonogram-pack-02",
+      "pb": "nonogram-pack-02",
+      "samePack": true,
+      "aSize": "15x15",
+      "bSize": "10x10",
       "aLabel": "块状马赛克",
       "bLabel": "块状马赛克",
       "sim": 1
