@@ -17,3 +17,5 @@ jobs:
         run: npm test
       - name: Verify collection
         run: node tools/verify-collection.mjs
+      - name: Public site matches app/
+        run: node tools/build-site.mjs --check
