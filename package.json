@@ -20,6 +20,8 @@
     "check:hashes": "node tools/rebuild-hashes.mjs --check",
     "rebuild:hashes": "node tools/rebuild-hashes.mjs",
     "pwa:sokoban": "node tools/build-sokoban-pwa.mjs",
+    "build:site": "node tools/build-site.mjs",
+    "check:site": "node tools/build-site.mjs --check",
     "gate:collection": "node tools/gate-collection.mjs",
     "verify:all": "node tools/verify-collection.mjs",
     "release:index": "node tools/build-release-index.mjs",
