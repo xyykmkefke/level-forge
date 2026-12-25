@@ -13,12 +13,12 @@ F1（完成）：数织（发布面第一种）+ 数独（基线，不打包发�
 
 ## 公开分发（2026-12-25）
 
-- 线上地址：<https://xyykmkefke.github.io/level-forge/>（GitHub Pages，Source = `master` 的 `/site`）。
+- 线上地址：<https://xyykmkefke.github.io/level-forge/>（GitHub Pages，Source = `master` 的 `/docs`）。
 - 三个可玩入口，均为单文件、零外链、离线可玩：
   - `nonogram.html` — 数织 200 关（pack-01 / pack-02，内联题面与答案）；
   - `nonogram-multi.html` — 多解数织 86 关（四包，按线索判定、不内联答案）；
   - `sokoban.html` — 推箱子 972 关（十一包，含九个 100 关 D4 专包，内联题面与最优推法）。
-- `site/` 由 `node tools/build-site.mjs`（`npm run build:site`）从 `app/` 原样复制并生成首页，CI 第 4 步 `npm run check:site` 防产物过期；`node tools/build-site.mjs --check` 可本地复核。
+- `docs/` 下的公开页面由 `node tools/build-site.mjs`（`npm run build:site`）从 `app/` 原样复制并生成首页，CI 第 4 步 `npm run check:site` 防产物过期；`node tools/build-site.mjs --check` 可本地复核。
 - **未做**：真机触摸（需真机）；难度阈值真人计时校准（缺真人数据）；立项 §7.1「20 族」目标按止损条款记未达标。
 
 ## 依赖与运行环境
@@ -103,7 +103,7 @@ levels/<type>/pack-XX/report.json     门禁报告（block / warn / info）
 answers/<type>/pack-XX.json           答案，仅本地校验用，不进发布包
 index/solution-hashes.json            跨包解哈希索引（查重用）
 levels/calibration/                   难度标定样本清单（12 关 11×11 三箱，20→37 推七档）
-app/nonogram.html                     数织单文件 PWA（200 关，内联题面与答案；已公开发布至 /site）
+app/nonogram.html                     数织单文件 PWA（200 关，内联题面与答案；已公开发布至 /docs）
 app/nonogram-multi.html               多解数织样板（四个包 86 关，按行/列线索判定，无答案内联）
 app/calibrate-multi.html              12 关人工计时校准页（计时/检查/放弃/CSV 导出，无答案内联）
 app/calibrate-sokoban.html            推箱子 12 关计时校准页（11×11 三箱，20→37 推七档，完成前隐藏最优）

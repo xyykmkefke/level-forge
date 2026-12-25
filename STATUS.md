@@ -12,7 +12,7 @@
 | F1 | 唯一解 / 无猜 / 极小化三证 | **完成**：三证按类型能力位落地，单测 41 项，三包 verify 0 问题（见 `docs/F1-执行记录.md`） |
 | F2 | 难度模型 + 人工计时校准 | 指标已出，阈值未校准；多解与推箱子各有 12 关计时页 + CSV 分析器，缺真人数据 |
 | F3 | 集级门禁 + 资产包 + diff | **完成**：门禁与 two-level manifest、curve.csv 已落地；新增 `tools/export-pack.mjs` 导出版本化 bundle（含 SHA256 校验）与 `tools/diff-pack.mjs`（含 level_id 复用/删除违规检查，自测 PASS；`--additive` 支持并存包增量发布）；`pack-02` 真实发布演练跑通（保留 70 / 退役 30 / 新增 30，diff 0 违规）；多解 p01→p02、p02→p03 增量 diff 均 0 违规；推箱子 D4 p03 对 p01 / p02 增量 diff 新增 100、复用 0、跨包同解 0、违规 0，见 `docs/发布演练-推箱子-D4-2026-12-03.md` |
-| F4 | PWA + 公开分发 | **完成（2026-12-25）**：三份单文件 PWA（数织 200 关 / 多解 86 关 / 推箱子 972 关）原为私有 dogfood 并真实截图验收；2026-12-25 公开发布至 <https://xyykmkefke.github.io/level-forge/>（GitHub Pages，`master` 的 `/site`），`tools/build-site.mjs` 生成、CI 加 `--check` 守卫；真机触摸仍未测 |
+| F4 | PWA + 公开分发 | **完成（2026-12-25）**：三份单文件 PWA（数织 200 关 / 多解 86 关 / 推箱子 972 关）原为私有 dogfood 并真实截图验收；2026-12-25 公开发布至 <https://xyykmkefke.github.io/level-forge/>（GitHub Pages，`master` 的 `/docs`），`tools/build-site.mjs` 生成、CI 加 `--check` 守卫；真机触摸仍未测 |
 
 ## 当前可交付
 
@@ -83,9 +83,9 @@
 
 ## 当前状态（2026-12-25 F4 公开分发）
 
-- **线上地址**：<https://xyykmkefke.github.io/level-forge/>（GitHub Pages，Source = `master` 的 `/site`；仓库由私有转公开）。
-- **站点产物**：新增 `tools/build-site.mjs`（零依赖，`npm run build:site`）——把 `app/nonogram.html`（200 关）、`app/nonogram-multi.html`（86 关）、`app/sokoban.html`（972 关）原样复制到 `site/` 并生成首页 `site/index.html`（三入口卡片、零外链、说明未校准与真机触摸未测）。CI 加第 4 步 `node tools/build-site.mjs --check` 防产物过期。
-- **验证**：`npm test` 39 项全过；`node tools/build-site.mjs --check` 一致；本机 headless Edge 逐页打开 `site/index.html` + 三份 PWA，均 0 JS 异常、首页 3 卡片链接正确；无绝对路径/令牌/邮箱/外链泄漏（公开前全仓扫描）。
+- **线上地址**：<https://xyykmkefke.github.io/level-forge/>（GitHub Pages，Source = `master` 的 `/docs`；仓库由私有转公开）。
+- **站点产物**：新增 `tools/build-site.mjs`（零依赖，`npm run build:site`）——把 `app/nonogram.html`（200 关）、`app/nonogram-multi.html`（86 关）、`app/sokoban.html`（972 关）原样复制到 `docs/` 并生成首页 `docs/index.html`（三入口卡片、零外链、说明未校准与真机触摸未测）。CI 加第 4 步 `node tools/build-site.mjs --check` 防产物过期。
+- **验证**：`npm test` 39 项全过；`node tools/build-site.mjs --check` 一致；本机 headless Edge 逐页打开 `docs/index.html` + 三份 PWA，均 0 JS 异常、首页 3 卡片链接正确；无绝对路径/令牌/邮箱/外链泄漏（公开前全仓扫描）。
 - **边界**：只做公开分发，未改任何谜题生成/门禁逻辑（20 族结构性欠定、三条路线零增量的结论不变）；真机触摸、难度阈值真人计时校准仍为 D。
 
 ## 封存遗留项（2026-12-18 复核）

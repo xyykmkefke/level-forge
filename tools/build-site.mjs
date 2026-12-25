@@ -1,17 +1,17 @@
 #!/usr/bin/env node
-// 生成公开分发的静态站点目录 site/（零第三方依赖）。
+// 生成公开分发的静态页面到 docs/（GitHub Pages 只支持 / 或 /docs 作为 Pages 源目录，零第三方依赖）。
 //
-// 把 app/ 下三份单文件 PWA 原样复制到 site/，并生成首页 site/index.html。
-// GitHub Pages 从 master 的 /site 目录发布，站点地址 https://xyykmkefke.github.io/level-forge/。
+// 把 app/ 下三份单文件 PWA 原样复制到 docs/，并生成首页 docs/index.html。
+// GitHub Pages 从 master 的 /docs 目录发布，站点地址 https://xyykmkefke.github.io/level-forge/。
 // 用法：node tools/build-site.mjs [--check]
-//   --check：只比对 site/ 是否与当前生成结果逐字节一致（供 CI 防产物过期），不写文件。
+//   --check：只比对 docs/ 下的公开页面是否与当前生成结果逐字节一致（供 CI 防产物过期），不写文件。
 
 import fs from "node:fs";
 import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const APP = path.join(ROOT, "app");
-const SITE = path.join(ROOT, "site");
+const SITE = path.join(ROOT, "docs");
 const PAGES = [
   { file: "nonogram.html", title: "数织 · 唯一解", desc: "200 关（数织 100 + 多解 86 在另一页），单文件离线可玩，内联题面与答案。", tag: "200 关" },
   { file: "nonogram-multi.html", title: "数织 · 多解样板", desc: "四个包 86 关，按行/列线索判定、不内联答案；解数上限 12，支持线索校验。", tag: "86 关" },
@@ -84,13 +84,13 @@ for (const [name, data] of files) {
   const target = path.join(SITE, name);
   if (check) {
     const cur = fs.existsSync(target) ? fs.readFileSync(target) : Buffer.alloc(0);
-    if (!cur.equals(data)) { console.error("site/" + name + " 已过期，运行 node tools/build-site.mjs"); bad = true; }
+    if (!cur.equals(data)) { console.error("docs/" + name + " 已过期，运行 node tools/build-site.mjs"); bad = true; }
   } else {
     fs.writeFileSync(target, data);
-    console.log("site/" + name + "  " + data.length + " B");
+    console.log("docs/" + name + "  " + data.length + " B");
   }
 }
 if (check) {
   if (bad) process.exit(1);
-  console.log("site/ 与 app/ 一致");
+  console.log("docs/ 页面与 app/ 一致");
 }
