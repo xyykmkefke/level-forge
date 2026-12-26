@@ -2,6 +2,7 @@
   "name": "level-forge",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "谜题关卡工厂：唯一解/无猜/极小化/难度 + 集级发行门禁",
   "scripts": {

@@ -129,6 +129,10 @@ tools/           build-corpus / forge（check·verify·build）/ bench / probe-*
 
 创建 2026-12-02，最后更新 2026-12-25（F4 公开分发）。
 
+## 开源协议
+
+本项目以 [MIT License](LICENSE) 开源。
+
 
 
 
